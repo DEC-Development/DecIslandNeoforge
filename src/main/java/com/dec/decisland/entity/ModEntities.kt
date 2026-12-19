@@ -43,6 +43,7 @@ import com.dec.decisland.entity.projectile.ThrownAshPufferfish
 import com.dec.decisland.entity.projectile.ThrownStickyAsh
 import com.dec.decisland.entity.projectile.WaveEnergy
 import com.dec.decisland.entity.projectile.WinterEnergy
+import com.dec.decisland.entity.projectile.UtilityProjectile
 import com.dec.decisland.entity.projectile.dart.DartDefinition
 import com.dec.decisland.entity.projectile.dart.DartEntity
 import com.dec.decisland.entity.projectile.dart.ModDarts
@@ -69,6 +70,19 @@ object ModEntities {
     @JvmField
     val ENTITY_TYPES: DeferredRegister<EntityType<*>> =
         DeferredRegister.create(Registries.ENTITY_TYPE, DecIsland.MOD_ID)
+
+    @JvmField val HOOK_ROPE: Supplier<EntityType<UtilityProjectile>> =
+        registerEntity("hook_rope", { type, level -> UtilityProjectile(type, level, UtilityProjectile.Kind.ROPE) }, MobCategory.MISC) {
+            sized(0.25f, 0.25f).clientTrackingRange(64).updateInterval(1)
+        }
+    @JvmField val ICE_HOOK_ROPE: Supplier<EntityType<UtilityProjectile>> =
+        registerEntity("ice_hook_rope", { type, level -> UtilityProjectile(type, level, UtilityProjectile.Kind.ICE_ROPE) }, MobCategory.MISC) {
+            sized(0.25f, 0.25f).clientTrackingRange(64).updateInterval(1)
+        }
+    @JvmField val LEVITATION_DIRT_WALL: Supplier<EntityType<UtilityProjectile>> =
+        registerEntity("levitation_dirt_wall", { type, level -> UtilityProjectile(type, level, UtilityProjectile.Kind.WALL) }, MobCategory.MISC) {
+            sized(0.31f, 0.31f).clientTrackingRange(64).updateInterval(1)
+        }
 
     private fun <T : Entity> registerEntity(
         name: String,

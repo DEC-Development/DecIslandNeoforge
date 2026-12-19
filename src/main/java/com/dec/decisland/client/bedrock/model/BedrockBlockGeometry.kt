@@ -30,6 +30,9 @@ import java.util.function.Function
 class BedrockBlockGeometry(
     private val geometryLocation: ResourceLocation,
     private val textureName: String,
+    private val geometryIdentifier: String? = null,
+    private val boneNames: Set<String>? = null,
+    private val cubeIndices: Set<Int>? = null,
 ) : IUnbakedGeometry<BedrockBlockGeometry> {
     override fun bake(
         context: IGeometryBakingContext,
@@ -38,7 +41,8 @@ class BedrockBlockGeometry(
         modelState: ModelState,
         overrides: ItemOverrides,
     ): BakedModel {
-        val geometry = BedrockEntityAssets.geometry(geometryLocation)
+        val geometry = geometryIdentifier?.let { BedrockEntityAssets.geometry(geometryLocation, it) }
+            ?: BedrockEntityAssets.geometry(geometryLocation)
         val material = if (textureName.startsWith("#")) {
             context.getMaterial(textureName)
         } else {
@@ -56,7 +60,10 @@ class BedrockBlockGeometry(
                 ?: net.neoforged.neoforge.client.RenderTypeGroup.EMPTY,
         )
 
-        geometry.bones.flatMap { bone -> bone.cubes.map { cube -> cube to bone } }
+        geometry.bones.filter { boneNames == null || it.name in boneNames }
+            .flatMap { bone -> bone.cubes.withIndex()
+                .filter { cubeIndices == null || it.index in cubeIndices }
+                .map { it.value to bone } }
             .forEach { (cube, bone) ->
                 bakeCubeQuads(cube, bone, geometry, sprite, modelState)
                     .forEach(builder::addUnculledFace)
@@ -311,7 +318,9 @@ class BedrockBlockGeometry(
         fun read(json: JsonObject, context: JsonDeserializationContext): BedrockBlockGeometry {
             val geometry = ResourceLocation.parse(json.get("geometry").asString)
             val texture = json.get("texture")?.asString ?: "#texture"
-            return BedrockBlockGeometry(geometry, texture)
+            val bones = json.getAsJsonArray("bones")?.map { it.asString }?.toSet()
+            val cubes = json.getAsJsonArray("cube_indices")?.map { it.asInt }?.toSet()
+            return BedrockBlockGeometry(geometry, texture, json.get("geometry_identifier")?.asString, bones, cubes)
         }
     }
 }

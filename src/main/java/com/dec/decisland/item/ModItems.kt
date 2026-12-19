@@ -285,6 +285,7 @@ object ModItems {
     @JvmField
     val HUNTER_BOOK: DeferredItem<Item> = registerItem(
             ItemConfig.Builder("hunter_book", mapOf("en_us" to "Book of Hunter", "zh_cn" to "猎人之书"))
+                    .func(::HunterBookItem)
                     .props { Item.Properties().stacksTo(1) }
                     .modelTemplate(ModelTemplates.FLAT_ITEM)
                     .creativeTab(ModCreativeModeTabs.DECISLAND_MISC_TAB)

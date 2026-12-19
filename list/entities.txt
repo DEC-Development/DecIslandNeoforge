@@ -38,6 +38,8 @@ gold_dart
 golden_energy_ball
 growing_energy_ray
 hard_bubble
+hook_rope
+ice_hook_rope
 iron_dart
 jellyfish_by_jellyfish_staff
 lapis_bullet
@@ -45,6 +47,7 @@ lava_dart
 leaves_golem
 leaves_knife
 levitation_cloud
+levitation_dirt_wall
 mind_controller
 muddy_ball
 netherite_dart

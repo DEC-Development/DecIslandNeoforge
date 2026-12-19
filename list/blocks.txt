@@ -109,6 +109,7 @@ nether_redstone_ore
 nether_stick_flower
 nightmare_block
 nuke_block
+patterned_vase_red_block
 pink_dandelion
 pink_fan_flower
 pink_flower_block
@@ -150,6 +151,8 @@ sunny_summoner
 sweet_berries_block
 thin_rope_block
 thyme
+trellis
+trellis_cover
 uranium_block
 uranium_ore
 white_flower_block

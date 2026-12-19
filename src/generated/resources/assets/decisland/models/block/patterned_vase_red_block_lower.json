@@ -1,0 +1,8 @@
+{
+  "geometry": "decisland:bedrock/models/blocks/patterned_vase_red.geo.json",
+  "loader": "decisland:bedrock_block",
+  "textures": {
+    "particle": "decisland:block/patterned_vase_red_block",
+    "texture": "decisland:block/patterned_vase_red_block"
+  }
+}

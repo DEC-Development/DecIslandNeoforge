@@ -30,6 +30,9 @@ import com.dec.decisland.particles.bedrock.ColorStop
 import com.dec.decisland.particles.custom.AbsoluteZeroSmokeSeedParticle
 import com.dec.decisland.particles.custom.AbsoluteZeroSmokeSingleParticle
 import com.dec.decisland.particles.custom.BlizzardWakeParticle
+import com.dec.decisland.particles.custom.BloodMareSweepParticle
+import com.dec.decisland.particles.custom.BloodSporeSweepParticle
+import com.dec.decisland.particles.custom.BloodSporeSweepSeed
 import com.dec.decisland.particles.custom.ImperialTotemParticle
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
@@ -62,6 +65,27 @@ object ModParticles {
     val BLIZZARD_WAKE_PARTICLE: Supplier<SimpleParticleType> = registerParticle(
         ParticleConfig.Builder("blizzard_wake_particle")
             .factoryProvider { event, particleType -> event.registerSpriteSet(particleType, BlizzardWakeParticle::Provider) }
+            .build(),
+    )
+
+    @JvmField
+    val BLOOD_MARE_SWEEP_PARTICLE: Supplier<SimpleParticleType> = registerParticle(
+        ParticleConfig.Builder("blood_mare_sweep_particle")
+            .factoryProvider { event, particleType -> event.registerSpriteSet(particleType, BloodMareSweepParticle::Provider) }
+            .build(),
+    )
+
+    @JvmField
+    val BLOOD_SPORE_SWEEP_SEED_PARTICLE: Supplier<SimpleParticleType> = registerParticle(
+        ParticleConfig.Builder("blood_spore_sweep_seed_particle")
+            .factoryProvider { event, particleType -> event.registerSpecial(particleType, BloodSporeSweepSeed.Provider()) }
+            .build(),
+    )
+
+    @JvmField
+    val BLOOD_SPORE_SWEEP_PARTICLE: Supplier<SimpleParticleType> = registerParticle(
+        ParticleConfig.Builder("blood_spore_sweep_native_particle")
+            .factoryProvider { event, particleType -> event.registerSpriteSet(particleType, BloodSporeSweepParticle::Provider) }
             .build(),
     )
 

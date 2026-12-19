@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.CustomData
 
 open class BambooKatana(properties: Properties) : Katana(properties) {
+    override val skillCooldownTicks: Int = 50
     override fun getMaxAttackCount(): Int = 7
 
     override fun getResetTimeMs(): Long = 5000

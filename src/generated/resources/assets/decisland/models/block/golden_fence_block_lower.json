@@ -1,0 +1,8 @@
+{
+  "geometry": "decisland:bedrock/models/blocks/golden_fence_block.geo.json",
+  "loader": "decisland:bedrock_block",
+  "textures": {
+    "particle": "decisland:block/golden_fence_block",
+    "texture": "decisland:block/golden_fence_block"
+  }
+}

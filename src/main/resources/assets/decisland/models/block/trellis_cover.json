@@ -1,0 +1,11 @@
+{
+  "loader": "decisland:bedrock_block",
+  "geometry": "decisland:bedrock/models/blocks/trellis_cover.geo.json",
+  "textures": {
+    "texture": "decisland:block/trellis_cover",
+    "particle": "decisland:block/trellis_cover"
+  },
+  "cube_indices": [
+    0
+  ]
+}

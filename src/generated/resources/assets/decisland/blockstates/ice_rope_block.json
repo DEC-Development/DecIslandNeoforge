@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "decisland:block/ice_rope_block"
+    "stage=0": {
+      "model": "decisland:block/ice_rope_block_0"
+    },
+    "stage=1": {
+      "model": "decisland:block/ice_rope_block_1"
+    },
+    "stage=2": {
+      "model": "decisland:block/ice_rope_block_2"
     }
   }
 }

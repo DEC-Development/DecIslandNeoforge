@@ -538,12 +538,32 @@ class ShadowZombiePuppetGeneratedRenderer(context: EntityRendererProvider.Contex
         val TEXTURE: ResourceLocation = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "textures/entity/shadow_zombie_puppet.png")
     }
 }
-class SimpleGliderGeneratedRenderer(context: EntityRendererProvider.Context) : ChickenRenderer(context) {
-    override fun getTextureLocation(entity: Chicken): ResourceLocation = TEXTURE
+class SimpleGliderGeneratedRenderer(context: EntityRendererProvider.Context) : BedrockMobRenderer<Chicken>(
+    context,
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/models/entity/simple_glider.geo.json"),
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/animations/simple_glider.animation.json"),
+    "animation.simple_glider.idle",
+    "animation.simple_glider.idle",
+    TEXTURE,
+) {
     companion object {
         val TEXTURE: ResourceLocation = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "textures/entity/simple_glider.png")
     }
 }
+class SimpleCarGeneratedRenderer(context: EntityRendererProvider.Context) : BedrockMobRenderer<Chicken>(
+    context,
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/models/entity/simple_car.geo.json"),
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/animations/simple_glider.animation.json"),
+    "animation.simple_glider.idle", "animation.simple_glider.idle",
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "textures/entity/simple_car.png"),
+)
+class ScarecrowGeneratedRenderer(context: EntityRendererProvider.Context) : BedrockMobRenderer<Chicken>(
+    context,
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/models/entity/scarecrow.geo.json"),
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/animations/simple_glider.animation.json"),
+    "animation.simple_glider.idle", "animation.simple_glider.idle",
+    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "textures/entity/scarecrow.png"),
+)
 class SkeletonAssassinGeneratedRenderer(context: EntityRendererProvider.Context) : SkeletonRenderer<AbstractSkeleton>(context) {
     override fun getTextureLocation(entity: AbstractSkeleton): ResourceLocation = TEXTURE
     companion object {
@@ -785,6 +805,8 @@ object GeneratedMobClient {
         EntityRenderers.register<Zombie>(GeneratedMobs.SHADOW_ZOMBIE.get(), ::ShadowZombieGeneratedRenderer)
         EntityRenderers.register<Zombie>(GeneratedMobs.SHADOW_ZOMBIE_PUPPET.get(), ::ShadowZombiePuppetGeneratedRenderer)
         EntityRenderers.register<Chicken>(GeneratedMobs.SIMPLE_GLIDER.get(), ::SimpleGliderGeneratedRenderer)
+        EntityRenderers.register<Chicken>(GeneratedMobs.SIMPLE_CAR.get(), ::SimpleCarGeneratedRenderer)
+        EntityRenderers.register<Chicken>(GeneratedMobs.SCARECROW.get(), ::ScarecrowGeneratedRenderer)
         EntityRenderers.register<AbstractSkeleton>(GeneratedMobs.SKELETON_ASSASSIN.get(), ::SkeletonAssassinGeneratedRenderer)
         EntityRenderers.register<AbstractSkeleton>(GeneratedMobs.SKELETON_KNIGHT.get(), ::SkeletonKnightGeneratedRenderer)
         EntityRenderers.register<AbstractSkeleton>(GeneratedMobs.SKELETON_KNIGHT_COMMANDER.get(), ::SkeletonKnightCommanderGeneratedRenderer)

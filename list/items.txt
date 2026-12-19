@@ -62,6 +62,7 @@ blizzard_staff
 blizzard_sword
 blood_bullet_bag
 blood_mare
+blood_meat
 blood_sickle
 blood_worm
 blue_cat_ears
@@ -104,6 +105,7 @@ chocolate_cookie
 chocolates
 christmas_cap
 christmas_gift_block
+christmas_sock
 cloud_flower
 coal_fish
 coal_nugget
@@ -173,6 +175,7 @@ dirt_helmet
 dirt_leggings
 dolphin_mask
 dragon_fireball_by_player
+drift_bottle
 drowned_mask
 dust_destroyer
 dust_ring
@@ -222,6 +225,7 @@ ender_substance
 ender_witch_mask
 enderman_mask
 energy_ray_staff
+energy_totem
 enriched_uranium
 entity_soul
 entity_soul_mask
@@ -234,6 +238,7 @@ everlasting_winter_dagger
 everlasting_winter_dart
 everlasting_winter_flintlock
 everlasting_winter_ghast_mask
+everlasting_winter_heart
 everlasting_winter_helmet
 everlasting_winter_ingot
 everlasting_winter_leggings
@@ -256,6 +261,7 @@ farmer_hat
 final_crystal_nucleus
 fire_heart
 fire_ring
+fire_totem
 firefly_bottle
 flare_magic_book
 flesh_block
@@ -294,6 +300,7 @@ gargoyle_mask
 gas_bomb
 ghast_mask
 ghost_dagger
+ghost_dirt_wall
 ghost_essence
 ghost_flintlock
 ghost_ice
@@ -306,6 +313,7 @@ giant_ivy
 gingerbread_man
 gingerbread_man_mask
 gingerbread_sword
+gingerbread_totem
 glamor_clothes
 glamor_pants
 glamor_shoes
@@ -326,6 +334,7 @@ golden_bookshelf
 golden_bookshelf_frame
 golden_chain
 golden_dagger
+golden_fence
 golden_fence_block
 golden_lamp
 golden_staff
@@ -350,6 +359,7 @@ heart_ring
 hemp_rope
 herb_bag
 high_concentration_uranium
+hook_rope
 host_of_deep_mask
 houttuynia
 houttuynia_seeds
@@ -362,6 +372,7 @@ ice_brick
 ice_brick_block
 ice_cream
 ice_heart
+ice_hook_rope
 ice_ingot
 ice_lantern
 ice_mixed_brick
@@ -430,6 +441,7 @@ lester_clothes
 lester_pants
 lester_shoes
 levitation_cloud
+levitation_dirt_wall
 light_obsidian
 lightning_stone
 lightning_summoner
@@ -449,7 +461,9 @@ magic_chest_debris
 magic_crystal
 magic_ice_cream
 magic_letter_box
+magic_mask_bag
 magic_powder
+magic_scroll_blue
 magic_surge_core
 magma_cube_mask
 maple_flower
@@ -497,8 +511,12 @@ night_sword
 nightmare
 nuke_block
 obsidian_golem_mask
+ocean_totem
 old_book
 old_monster_mask
+paraffin_bucket
+patterned_vase_red
+patterned_vase_red_block
 perch
 perch_cooked
 phantom_mask
@@ -539,6 +557,7 @@ radiate_stonebrick
 radiate_sword
 raining_summoner
 rapier
+red_bag
 red_flower_block
 red_gem
 red_gem_debris
@@ -566,6 +585,7 @@ russet_grass
 sardine
 scale_block
 scale_sword
+scarecrow
 scimitar
 sea_turtle_mask
 sea_urchin
@@ -580,6 +600,8 @@ shell
 short_flintlock
 shulker_helmet
 shulker_mask
+simple_car
+simple_glider
 skeleton_assassin_mask
 skeleton_fish
 skeleton_knight_mask
@@ -680,6 +702,8 @@ thyme
 time_compass
 tnt_creeper_mask
 tofu
+trellis
+trellis_cover
 tropical_fish
 tropical_fish_cooked
 turtle_boots
@@ -688,6 +712,7 @@ turtle_leggings
 turtle_sword
 uniform_clothes
 uniform_pants
+unknow_book
 uranium
 uranium_apple
 uranium_block

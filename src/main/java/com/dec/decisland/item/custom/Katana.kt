@@ -1,6 +1,7 @@
 package com.dec.decisland.item.custom
 
 import com.dec.decisland.api.ModItemEventTrigger
+import com.dec.decisland.item.ModItems
 import com.dec.decisland.network.Networking
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.core.component.DataComponents
@@ -31,6 +32,18 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 abstract class Katana(properties: Properties) : Item(properties), IItemExtension, ModItemEventTrigger {
+    protected open val skillCooldownTicks: Int = 40
+
+    protected fun isSkillOnCooldown(player: Player): Boolean = player.cooldowns.isOnCooldown(this)
+
+    protected fun startSkillCooldown(player: Player) {
+        // Bedrock uses one "katana" cooldown category for every katana.
+        ModItems.ITEMS.getEntries().forEach { entry ->
+            val item = entry.get()
+            if (item is Katana) player.cooldowns.addCooldown(item, skillCooldownTicks)
+        }
+    }
+
     protected open fun getMaxAttackCount(): Int = 7
 
     protected open fun getResetTimeMs(): Long = 5000
@@ -68,6 +81,7 @@ abstract class Katana(properties: Properties) : Item(properties), IItemExtension
     open fun getAttackSkillBonusDamage(): Float = 0.0f
 
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+        if (isSkillOnCooldown(player)) return InteractionResultHolder.fail(player.getItemInHand(hand))
         sweepAttack(
             level,
             player,
@@ -80,6 +94,7 @@ abstract class Katana(properties: Properties) : Item(properties), IItemExtension
             { lvl, x, y, z -> useSpawnParticle(lvl, x, y, z) },
             { server, source -> useServer(server, source) },
         )
+        if (!level.isClientSide) startSkillCooldown(player)
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
     }
 

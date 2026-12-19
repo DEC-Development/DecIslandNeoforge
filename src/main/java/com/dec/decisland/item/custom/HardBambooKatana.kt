@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 
 class HardBambooKatana(properties: Properties) : BambooKatana(properties) {
+    override val skillCooldownTicks: Int = 44
     override fun getMaxAttackCount(): Int = 6
 
     override fun useSpawnParticle(serverLevel: ServerLevel, x: Double, y: Double, z: Double) {

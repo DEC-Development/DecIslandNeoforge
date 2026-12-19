@@ -89,6 +89,7 @@ object ManaSystem {
         if (prevMagic > currentMana && abs(prevMagic - currentMana) > 0.001f) {
             PacketDistributor.sendToPlayer(player as ServerPlayer, ManaSyncPayload(currentMana, maxMana))
             player.setData(ModAttachments.MANA_RECKON.get(), 0)
+            player.setData(ModAttachments.MAGIC_GAP.get(), WAIT_TICK)
             if (magicReckon >= WAIT_TICK) {
                 spawnManaParticle(player, "decrease")
             }

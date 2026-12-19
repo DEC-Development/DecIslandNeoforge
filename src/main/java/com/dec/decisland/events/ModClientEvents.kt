@@ -61,6 +61,9 @@ object ModClientEvents {
             EntityRenderers.register(definition.entityType(), ::DartRenderer)
         }
         EntityRenderers.register(ModEntities.THROWN_ASH_PUFFERFISH.get(), ::ThrownItemRenderer)
+        EntityRenderers.register(ModEntities.HOOK_ROPE.get(), ::ThrownItemRenderer)
+        EntityRenderers.register(ModEntities.ICE_HOOK_ROPE.get(), ::ThrownItemRenderer)
+        EntityRenderers.register(ModEntities.LEVITATION_DIRT_WALL.get(), ::ThrownItemRenderer)
         EntityRenderers.register(ModEntities.STICKY_ASH.get()) { context ->
             ThrownItemRenderer(context, 1.35f, false)
         }

@@ -3,6 +3,7 @@ package com.dec.decisland.network
 import com.dec.decisland.client.RecoilClient
 import com.dec.decisland.client.bedrock.BedrockEmitterManager
 import com.dec.decisland.client.gui.ClientManaOverlay
+import com.dec.decisland.client.gui.BookInteractionScreen
 import com.dec.decisland.item.custom.RapierItem
 import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
@@ -10,6 +11,11 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.network.handling.IPayloadContext
 
 object ClientPayloadHandler {
+    fun handleBookScreen(payload: BookScreenPayload, context: IPayloadContext) {
+        context.enqueueWork {
+            Minecraft.getInstance().setScreen(BookInteractionScreen(payload))
+        }
+    }
     fun handleAttack(payload: AttackPayload, context: IPayloadContext) {
     }
 

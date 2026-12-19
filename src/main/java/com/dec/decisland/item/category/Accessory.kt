@@ -26,6 +26,7 @@ object Accessory {
         name: String,
         durability: Int? = null,
         cooldownBonus: CooldownBonus? = null,
+        burnTime: Int = 0,
         func: Function<Item.Properties, out Item> = Function(::Item),
     ): DeferredItem<Item> =
         ModItems.registerItem(
@@ -40,6 +41,7 @@ object Accessory {
                 }
                 .customProp(
                     CustomItemProperties.Builder()
+                        .burnTime(burnTime)
                         .accessoryCooldownBonus(cooldownBonus)
                         .build(),
                 )
@@ -111,6 +113,11 @@ object Accessory {
         "tear_from_dream",
         cooldownBonus = CooldownBonus(WeaponCooldownCategory.STAFF, 8.0f),
     )
+
+    @JvmField val ENERGY_TOTEM: DeferredItem<Item> = registerAccessory("energy_totem")
+    @JvmField val FIRE_TOTEM: DeferredItem<Item> = registerAccessory("fire_totem", burnTime = 180 * 20)
+    @JvmField val OCEAN_TOTEM: DeferredItem<Item> = registerAccessory("ocean_totem")
+    @JvmField val GINGERBREAD_TOTEM: DeferredItem<Item> = registerAccessory("gingerbread_totem")
 
     @JvmField
     val HERB_BAG: DeferredItem<Item> =

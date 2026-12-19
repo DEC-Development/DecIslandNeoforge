@@ -13,19 +13,25 @@ import java.util.concurrent.ConcurrentHashMap
 
 object BedrockEntityAssets {
     private val geometryCache = ConcurrentHashMap<ResourceLocation, BedrockGeometry>()
+    private val namedGeometryCache = ConcurrentHashMap<Pair<ResourceLocation, String>, BedrockGeometry>()
     private val animationCache = ConcurrentHashMap<ResourceLocation, Map<String, BedrockAnimationClip>>()
 
     fun geometry(resourceId: ResourceLocation): BedrockGeometry =
         geometryCache.computeIfAbsent(resourceId) { loadGeometry(it) }
 
+    fun geometry(resourceId: ResourceLocation, identifier: String): BedrockGeometry =
+        namedGeometryCache.computeIfAbsent(resourceId to identifier) { loadGeometry(resourceId, identifier) }
+
     fun animation(resourceId: ResourceLocation, animationName: String): BedrockAnimationClip =
         animationCache.computeIfAbsent(resourceId) { loadAnimations(it) }[animationName]
             ?: error("Missing Bedrock animation '$animationName' in $resourceId")
 
-    private fun loadGeometry(resourceId: ResourceLocation): BedrockGeometry {
+    private fun loadGeometry(resourceId: ResourceLocation, identifier: String? = null): BedrockGeometry {
         val root = parseJson(resourceId)
         val geometryObject = root.getAsJsonArrayOrNull("minecraft:geometry")
-            ?.firstOrNull()
+            ?.firstOrNull { candidate -> identifier == null ||
+                candidate.isJsonObject && candidate.asJsonObject.getAsJsonObjectOrNull("description")
+                    ?.getAsJsonPrimitiveOrNull("identifier")?.asString == identifier }
             ?.takeIf(JsonElement::isJsonObject)
             ?.asJsonObject
 

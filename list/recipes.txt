@@ -10,6 +10,7 @@ blast_furnace_emerald_dagger
 blast_furnace_golden_dagger
 blast_furnace_steel_battleaxe
 blast_furnace_steel_dagger
+blood_meat
 bomber_bullet
 copper_battleaxe
 copper_dagger
@@ -45,6 +46,7 @@ glass_axe
 glass_pickaxe
 gold_dagger
 growth
+hook_rope
 iron_dagger
 lapis_dagger
 leaves_dagger
@@ -53,13 +55,18 @@ leek_cooked_from_campfire_cooking
 leek_cooked_from_smelting
 leek_cooked_from_smoking
 levitation_cloud
+levitation_dirt_wall
 netherite_dagger
+paraffin_bucket
 perch_cooked_from_campfire_cooking
 perch_cooked_from_smelting
 perch_cooked_from_smoking
 poison_bag
 rice
 rice_wine
+scarecrow
+simple_car
+simple_glider
 slime_axe
 slime_pickaxe
 steel_battleaxe

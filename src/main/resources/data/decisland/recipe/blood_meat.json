@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["CAC", "#X#", "ABA"],
+  "key": {
+    "C": "decisland:intestine",
+    "#": "decisland:health_nugget",
+    "X": "minecraft:rotten_flesh",
+    "A": "decisland:zombie_brain",
+    "B": "decisland:pollution_algae"
+  },
+  "result": {"id": "decisland:blood_meat", "count": 1},
+  "category": "misc"
+}

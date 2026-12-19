@@ -1,0 +1,14 @@
+{
+  "loader": "decisland:bedrock_block",
+  "geometry": "decisland:bedrock/models/blocks/trellis.bottom.geo.json",
+  "textures": {
+    "texture": "decisland:block/trellis",
+    "particle": "decisland:block/trellis"
+  },
+  "bones": [
+    "main",
+    "trellis",
+    "top",
+    "vertical"
+  ]
+}

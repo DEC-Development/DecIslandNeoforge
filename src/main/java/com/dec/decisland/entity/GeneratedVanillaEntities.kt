@@ -29,6 +29,18 @@ import net.minecraft.world.entity.monster.Vindicator
 import net.minecraft.world.entity.monster.Witch
 import net.minecraft.world.entity.monster.WitherSkeleton
 import net.minecraft.world.entity.monster.Zombie
+import net.minecraft.world.entity.monster.Monster
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.network.syncher.EntityDataAccessor
+import net.minecraft.network.syncher.EntityDataSerializers
+import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.world.item.Items
+import com.dec.decisland.item.category.Gift
+import com.dec.decisland.item.category.Material
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal
 import net.minecraft.world.entity.npc.Villager
 import net.minecraft.world.level.Level
 
@@ -148,6 +160,17 @@ class Gargoyle(entityType: EntityType<out Bat>, level: Level) : Bat(entityType, 
 }
 
 class GingerbreadManByTotem(entityType: EntityType<out Zombie>, level: Level) : Zombie(entityType, level) {
+    override fun isSunSensitive(): Boolean = false
+    override fun registerGoals() {
+        super.registerGoals()
+        targetSelector.removeAllGoals { true }
+        targetSelector.addGoal(2, NearestAttackableTargetGoal(this, Monster::class.java, 10, true, false) { target -> target !is GingerbreadManByTotem })
+    }
+
+    override fun aiStep() {
+        super.aiStep()
+        if (!level().isClientSide && tickCount >= 7 * 20) discard()
+    }
 }
 
 class IceBat(entityType: EntityType<out Bat>, level: Level) : Bat(entityType, level) {
@@ -293,7 +316,94 @@ class ShadowZombie(entityType: EntityType<out Zombie>, level: Level) : Zombie(en
 class ShadowZombiePuppet(entityType: EntityType<out Zombie>, level: Level) : Zombie(entityType, level) {
 }
 
-class SimpleGlider(entityType: EntityType<out Chicken>, level: Level) : Chicken(entityType, level) {
+open class SimpleGlider(entityType: EntityType<out Chicken>, level: Level) : Chicken(entityType, level) {
+    private var boostTicks = 0
+
+    override fun defineSynchedData(builder: SynchedEntityData.Builder) {
+        super.defineSynchedData(builder)
+        builder.define(DATA_BOOSTING, false)
+    }
+
+    override fun getControllingPassenger(): LivingEntity? = firstPassenger as? LivingEntity
+
+    override fun registerGoals() {
+        super.registerGoals()
+        goalSelector.removeAllGoals { true }
+        targetSelector.removeAllGoals { true }
+    }
+
+    override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
+        val stack = player.getItemInHand(hand)
+        if (stack.`is`(Gift.PARAFFIN_BUCKET.get())) {
+            if (!level().isClientSide) {
+                boostTicks = 200
+                entityData.set(DATA_BOOSTING, true)
+                if (!player.abilities.instabuild) {
+                    if (stack.damageValue + 1 >= stack.maxDamage) player.setItemInHand(hand, net.minecraft.world.item.ItemStack(Items.BUCKET))
+                    else stack.damageValue = stack.damageValue + 1
+                }
+            }
+            return InteractionResult.SUCCESS
+        }
+        val healing = when {
+            stack.`is`(Material.STEEL_INGOT.get()) -> 20f
+            stack.`is`(Items.IRON_INGOT) || stack.`is`(Items.COPPER_INGOT) -> 4f
+            else -> 0f
+        }
+        if (healing > 0f && health < maxHealth) {
+            if (!level().isClientSide) { heal(healing); stack.consume(1, player) }
+            return InteractionResult.SUCCESS
+        }
+        if (!level().isClientSide) player.startRiding(this)
+        return InteractionResult.SUCCESS
+    }
+
+    override fun aiStep() {
+        eggTime = Int.MAX_VALUE
+        super.aiStep()
+        if (!level().isClientSide && boostTicks > 0 && --boostTicks == 0) entityData.set(DATA_BOOSTING, false)
+        val rider = firstPassenger as? Player ?: return
+        yRot = rider.yRot
+        yBodyRot = yRot
+        val forward = rider.zza.toDouble()
+        val strafe = rider.xxa.toDouble()
+        val yaw = Math.toRadians(yRot.toDouble())
+        val speed = (if (entityData.get(DATA_BOOSTING)) 0.24 else 0.2) * if (forward < 0) 0.5 else 1.0
+        val dx = (-kotlin.math.sin(yaw) * forward + kotlin.math.cos(yaw) * strafe) * speed
+        val dz = (kotlin.math.cos(yaw) * forward + kotlin.math.sin(yaw) * strafe) * speed
+        setDeltaMovement(dx, deltaMovement.y.coerceAtLeast(-0.08), dz)
+        hasImpulse = true
+    }
+
+    companion object {
+        private val DATA_BOOSTING: EntityDataAccessor<Boolean> =
+            SynchedEntityData.defineId(SimpleGlider::class.java, EntityDataSerializers.BOOLEAN)
+    }
+}
+
+class SimpleCar(entityType: EntityType<out Chicken>, level: Level) : SimpleGlider(entityType, level)
+
+class Scarecrow(entityType: EntityType<out Chicken>, level: Level) : Chicken(entityType, level) {
+    override fun aiStep() {
+        eggTime = Int.MAX_VALUE
+        super.aiStep()
+    }
+    override fun registerGoals() {
+        super.registerGoals()
+        goalSelector.removeAllGoals { true }
+        targetSelector.removeAllGoals { true }
+    }
+
+    override fun mobInteract(player: Player, hand: InteractionHand): InteractionResult {
+        val stack = player.getItemInHand(hand)
+        if (!stack.`is`(Items.SHEARS)) return InteractionResult.PASS
+        if (!level().isClientSide) {
+            stack.hurtAndBreak(1, player, if (hand == InteractionHand.MAIN_HAND) net.minecraft.world.entity.EquipmentSlot.MAINHAND else net.minecraft.world.entity.EquipmentSlot.OFFHAND)
+            spawnAtLocation(Gift.SCARECROW.get())
+            discard()
+        }
+        return InteractionResult.SUCCESS
+    }
 }
 
 class SkeletonAssassin(entityType: EntityType<out Skeleton>, level: Level) : Skeleton(entityType, level) {

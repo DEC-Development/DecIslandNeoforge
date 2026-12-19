@@ -1,0 +1,12 @@
+{
+  "loader": "decisland:bedrock_block",
+  "geometry": "decisland:bedrock/models/blocks/trellis.geo.json",
+  "bones": [
+    "crop",
+    "crop_top"
+  ],
+  "textures": {
+    "texture": "decisland:block/grape_crop_0",
+    "particle": "decisland:block/grape_crop_0"
+  }
+}

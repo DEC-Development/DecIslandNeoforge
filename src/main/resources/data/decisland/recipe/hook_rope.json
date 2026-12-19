@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " #B",
+    "XBB",
+    "AX "
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "#": "minecraft:iron_nugget",
+    "B": "decisland:hemp_rope",
+    "X": "decisland:magic_powder"
+  },
+  "result": {
+    "id": "decisland:hook_rope",
+    "count": 2
+  },
+  "category": "misc"
+}

@@ -894,7 +894,7 @@ object Weapon {
         ItemConfig.Builder("absolute_zero")
             .func(::AbsoluteZero)
             .props { Item.Properties().sword(ModToolMaterial.ABSOLUTE_ZERO, 3.0f, -2.4f).useCooldown(3.0f).stacksTo(1) }
-            .tags(swordWeaponTags)
+            .tags(swordWeaponTags + ModItemTags.KATANA)
             .modelTemplate(ModelTemplates.FLAT_HANDHELD_ITEM)
             .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
             .build(),

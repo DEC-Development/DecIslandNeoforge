@@ -1,7 +1,6 @@
 package com.dec.decisland.item.custom
 
 import com.dec.decisland.entity.projectile.BlizzardEnergy
-import com.dec.decisland.item.compat.ModProjectileUtil
 import com.dec.decisland.mana.ManaManager
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
@@ -20,19 +19,8 @@ class BlizzardStaff(properties: Properties) : BedrockProjectileStaff(properties)
             return
         }
 
-        val view = source.getViewVector(0.0f)
         repeat(PROJECTILE_COUNT) {
-            ModProjectileUtil.spawnUsingShoot(
-                ::BlizzardEnergy,
-                serverLevel,
-                stack,
-                source,
-                view.x,
-                view.y,
-                view.z,
-                0.02f,
-                30.0f,
-            )
+            BlizzardEnergy.launch(serverLevel, source, stack)
         }
 
         ManaManager.reduceMana(source, manaCost)

@@ -1,6 +1,7 @@
 package com.dec.decisland.item.custom
 
 import com.dec.decisland.DecIsland
+import com.dec.decisland.particles.ModParticles
 import net.minecraft.core.component.DataComponents
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
@@ -31,13 +32,17 @@ class BloodMare(properties: Properties) : Katana(properties) {
 
     override fun useSpawnParticle(serverLevel: ServerLevel, x: Double, y: Double, z: Double) {
         sendBedrockKatanaEmitter(serverLevel, BLOOD_MARE_PARTICLE_ID, x, y, z)
+        sendBedrockKatanaEmitter(serverLevel, BLOOD_SPORE_SWEEP_PARTICLE_ID, x, y, z, durationTicks = 20)
+        serverLevel.sendParticles(ModParticles.BLOOD_MARE_SWEEP_PARTICLE.get(), x, y, z, 1, 0.0, 0.0, 0.0, 0.0)
+        serverLevel.sendParticles(ModParticles.BLOOD_SPORE_SWEEP_SEED_PARTICLE.get(), x, y, z, 1, 0.0, 0.0, 0.0, 0.0)
     }
 
     override fun attackSpawnParticle(serverLevel: ServerLevel, x: Double, y: Double, z: Double) {
-        sendBedrockKatanaEmitter(serverLevel, BLOOD_MARE_PARTICLE_ID, x, y, z)
+        useSpawnParticle(serverLevel, x, y, z)
     }
 
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+        if (isSkillOnCooldown(player)) return InteractionResultHolder.fail(player.getItemInHand(hand))
         val hitCount = sweepAttack(
             level,
             player,
@@ -52,6 +57,7 @@ class BloodMare(properties: Properties) : Katana(properties) {
         )
         if (!level.isClientSide) {
             healFromHits(player, hitCount)
+            startSkillCooldown(player)
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide)
     }
@@ -136,8 +142,8 @@ class BloodMare(properties: Properties) : Katana(properties) {
     }
 
     companion object {
-        private val BLOOD_MARE_PARTICLE_ID: ResourceLocation =
-            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "blood_mare_particle")
+        private val BLOOD_MARE_PARTICLE_ID = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "blood_mare_particle")
+        private val BLOOD_SPORE_SWEEP_PARTICLE_ID = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "blood_spore_sweep_particle")
         private const val LOW_HEALTH_THRESHOLD: Float = 2.0f
         private const val LOW_HEALTH_ATTACK_BONUS_DAMAGE: Float = 6.0f
         private const val MAX_HEAL_PER_SWEEP: Float = 4.0f

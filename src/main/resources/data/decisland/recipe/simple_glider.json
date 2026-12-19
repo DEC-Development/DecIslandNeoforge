@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#X#",
+    " A "
+  ],
+  "key": {
+    "#": "decisland:steel_ingot",
+    "X": "decisland:simple_car",
+    "A": "minecraft:flint_and_steel"
+  },
+  "result": {
+    "id": "decisland:simple_glider",
+    "count": 1
+  }
+}

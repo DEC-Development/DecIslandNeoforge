@@ -41,6 +41,10 @@ object ManaManager {
         }
 
         setMana(player, newMana)
+        if (adjustedMana > 0.0f) {
+            player.setData(ModAttachments.MANA_RECKON.get(), 0)
+            player.setData(ModAttachments.MAGIC_GAP.get(), ManaSystem.WAIT_TICK)
+        }
         PacketDistributor.sendToPlayer(
             player as ServerPlayer,
             ManaSyncPayload(newMana, getMaxMana(player)),

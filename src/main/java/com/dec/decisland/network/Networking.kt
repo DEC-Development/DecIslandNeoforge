@@ -47,6 +47,11 @@ object Networking {
             DashPayload.STREAM_CODEC,
             ClientPayloadHandler::handleDash,
         )
+        registrar.playToClient(
+            BookScreenPayload.TYPE,
+            BookScreenPayload.STREAM_CODEC,
+            ClientPayloadHandler::handleBookScreen,
+        )
     }
 
     @JvmStatic

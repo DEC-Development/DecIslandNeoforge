@@ -1,0 +1,35 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "decisland:block/trellis_cover"
+      }
+    },
+    {
+      "when": {
+        "crop": 1,
+        "growth": 0
+      },
+      "apply": {
+        "model": "decisland:block/trellis_cover_grape_0"
+      }
+    },
+    {
+      "when": {
+        "crop": 1,
+        "growth": 1
+      },
+      "apply": {
+        "model": "decisland:block/trellis_cover_grape_1"
+      }
+    },
+    {
+      "when": {
+        "crop": 2
+      },
+      "apply": {
+        "model": "decisland:block/trellis_cover_wither"
+      }
+    }
+  ]
+}

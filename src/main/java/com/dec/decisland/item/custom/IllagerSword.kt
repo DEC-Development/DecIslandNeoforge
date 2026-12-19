@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level
 import java.util.Random
 
 class IllagerSword(properties: Properties) : Katana(properties) {
+    override val skillCooldownTicks: Int = 46
     override fun getUseSkillRadius(): Float = 1.4f
 
     override fun getUseSkillBreakAmount(): Int = 1

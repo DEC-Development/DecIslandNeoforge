@@ -52,6 +52,17 @@ class ModBlockLootTablesProvider(registries: HolderLookup.Provider) :
         super.add(block, createSingleItemTable(item))
     }
 
+    fun addTallDrop(block: Block, item: ItemLike, min: Float = 1.0f, max: Float = 1.0f) {
+        super.add(
+            block,
+            LootTable.lootTable().withPool(
+                LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f))
+                    .add(LootItem.lootTableItem(item)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)))),
+            ),
+        )
+    }
+
     fun addRangeDrop(
         block: Block,
         item: ItemLike,

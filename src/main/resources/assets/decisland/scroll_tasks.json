@@ -1,0 +1,2882 @@
+[
+  {
+    "id": "000",
+    "xp": 1213,
+    "title": "不再寒冷！",
+    "body": "穿上一整套熔岩盔甲。岩浆锭、粒可以打一部分地狱怪物掉落，或一些遗迹中可以找到。奖励：1岩浆桶，32个岩浆手里剑，1213点经验。",
+    "complete": "任务完成！迸发蛋的合成也需要岩浆粒哦！",
+    "requirements": [
+      {
+        "item": "decisland:lava_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:lava_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:lava_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:lava_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "minecraft:lava_bucket",
+        "count": 1
+      },
+      {
+        "item": "decisland:lava_dart",
+        "count": 32
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "001",
+    "xp": 1321,
+    "title": "不再炎热！",
+    "body": "穿上一整套霜冻盔甲。很多雪地怪物可以掉落冰锭，特别是永冬塔中的怪物。奖励：1冰锭，1霜冻能量碎片，1321点经验。",
+    "complete": "任务完成！你需要七个霜冻能量碎片，才能合成一个完整的霜冻能量以解开塔上召唤者的锁。",
+    "requirements": [
+      {
+        "item": "decisland:frozen_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:frozen_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:frozen_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:frozen_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:ice_ingot",
+        "count": 1
+      },
+      {
+        "item": "decisland:frozen_power_debris",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "002",
+    "xp": 1422,
+    "title": "最坚硬的装备？",
+    "body": "穿上一整套鲁伯特盔甲。可以在地狱搜集材料。奖励：1灵魂之息，15个灵魂烈焰弹，1422点经验。",
+    "complete": "任务完成！你可以在绯红森林里找到深渊花园，并在那里挑战深渊之主。",
+    "requirements": [
+      {
+        "item": "decisland:rupert_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:rupert_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:rupert_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:rupert_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:soul_staff",
+        "count": 1
+      },
+      {
+        "item": "decisland:soul_fireball",
+        "count": 15
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "003",
+    "xp": 961,
+    "title": "折射！",
+    "body": "穿上一整套紫水晶盔甲。奖励：1蓝宝石，7魔法晶核，1钻石晶核，961点经验。",
+    "complete": "任务完成！平原上的高大哨塔似乎有主人。",
+    "requirements": [
+      {
+        "item": "decisland:amethyst_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:amethyst_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:amethyst_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:amethyst_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:blue_gem",
+        "count": 1
+      },
+      {
+        "item": "decisland:crystal_nucleus",
+        "count": 7
+      },
+      {
+        "item": "decisland:diamond_crystal_nucleus",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "004",
+    "xp": 381,
+    "title": "大地的重量！",
+    "body": "穿上一整套铜盔甲。奖励：53橡木原木，1自然之眼，381点经验。",
+    "complete": "任务完成！你可以在森林里找到巨大的树，用铁钥匙点击树顶召唤者即可召唤绿叶之精华。",
+    "requirements": [
+      {
+        "item": "minecraft:copper_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "minecraft:copper_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "minecraft:copper_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "minecraft:copper_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "minecraft:log",
+        "count": 46
+      },
+      {
+        "item": "decisland:eye_of_nature",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "005",
+    "xp": 1623,
+    "title": "浸入",
+    "body": "穿上一整套哭泣盔甲。奖励：46魔法粉末，7末影珍珠，3生命石，2岩浆锭，1623点经验。",
+    "complete": "任务完成！不过小心带来的负面效果。",
+    "requirements": [
+      {
+        "item": "decisland:crying_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:crying_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:crying_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:crying_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:magic_powder",
+        "count": 46
+      },
+      {
+        "item": "minecraft:ender_pearl",
+        "count": 7
+      },
+      {
+        "item": "decisland:health_stone",
+        "count": 3
+      },
+      {
+        "item": "decisland:lava_ingot",
+        "count": 2
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "006",
+    "xp": 1724,
+    "title": "财富外漏",
+    "body": "穿上一整套绿宝石盔甲。奖励：5玻璃锭，3铁棍，1724点经验。",
+    "complete": "任务完成！传说有一把叫做村庄守卫者的剑，望向天空可以感受到远古之力。",
+    "requirements": [
+      {
+        "item": "decisland:emerald_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:emerald_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:emerald_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:emerald_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:iron_stick",
+        "count": 3
+      },
+      {
+        "item": "decisland:glass_ingot",
+        "count": 5
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "007",
+    "xp": 2310,
+    "title": "麻木躯体",
+    "body": "穿上一整套永冬盔甲。奖励：165冰霜魔法球，31霰弹冰霜魔法球，5永冬锭，1尚方宝剑，2310点经验。",
+    "complete": "任务完成！不过你真的击败永冬恶魂了吗？",
+    "requirements": [
+      {
+        "item": "decisland:everlasting_winter_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "decisland:everlasting_winter_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "decisland:everlasting_winter_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "decisland:everlasting_winter_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:frozen_ball",
+        "count": 165
+      },
+      {
+        "item": "decisland:grapeshot_frozen_ball",
+        "count": 31
+      },
+      {
+        "item": "decisland:everlasting_winter_ingot",
+        "count": 5
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "008",
+    "xp": 945,
+    "title": "骑士之力",
+    "body": "戴上骑士头盔，穿上铁胸甲，护腿，靴子。只有在骷髅之夜时骷髅骑士长才会出现。奖励：1血腥的肉，1骨剑，945点经验。",
+    "complete": "任务完成！迷雾来临之时即是危险来临之时。",
+    "requirements": [
+      {
+        "item": "decisland:knight_helmet",
+        "count": 1,
+        "slot": "slot.armor.head"
+      },
+      {
+        "item": "minecraft:iron_chestplate",
+        "count": 1,
+        "slot": "slot.armor.chest"
+      },
+      {
+        "item": "minecraft:iron_leggings",
+        "count": 1,
+        "slot": "slot.armor.legs"
+      },
+      {
+        "item": "minecraft:iron_boots",
+        "count": 1,
+        "slot": "slot.armor.feet"
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:blood_meat",
+        "count": 1
+      },
+      {
+        "item": "decisland:bone_sword",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "009",
+    "xp": 423,
+    "title": "女巫？",
+    "body": "戴上女巫帽。奖励：5药水，423点经验。",
+    "complete": "任务完成！宝箱怪喜欢矿物块。",
+    "requirements": [
+      {
+        "item": "decisland:witch_hat",
+        "count": 1,
+        "slot": "slot.armor.head"
+      }
+    ],
+    "cost": [],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "010",
+    "xp": 72,
+    "title": "魔法邮件NO:99W 归档00",
+    "body": "我不晓得谁会收到这份邮件，物件传输我第一次用，但。。。收到的人，能传输一张纸作为回复吗? 任务要求:提交1纸。奖励：72点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:paper",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:paper",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "011",
+    "xp": 71,
+    "title": "魔法邮件NO:99W 归档01",
+    "body": "噢！非常感谢你上一次的回信，谢谢你！毕竟是我的第一次传输魔法作业！先生还表扬了我呢！嗯。。。应该没有传错人吧？错了可就尴尬了。。。总之！感谢收到这两封信的陌生人们！ 点击完成任务。奖励：71经验。",
+    "complete": "任务完成！",
+    "requirements": [],
+    "cost": [],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "012",
+    "xp": 0,
+    "title": "魔法邮件NO:99W 归档02",
+    "body": "送陌生人们一本书，那是我朋友送我的，不过我不需要两本！ 任务要求:点击完成任务。奖励：1青金石魔法书。",
+    "complete": "任务完成！",
+    "requirements": [],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:lapis_magic_book",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "013",
+    "xp": 751,
+    "title": "魔法邮件NO:99W 归档35",
+    "body": "那个，看到这封信的好心人，能给我口吃的吗！任务要求:提交长面包16个和巧克力8个。奖励：3蓝魔法卷轴，751点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:chocolates",
+        "count": 8,
+        "slot": ""
+      },
+      {
+        "item": "decisland:long_bread",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:long_bread",
+        "count": 16
+      },
+      {
+        "item": "decisland:chocolates",
+        "count": 8
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:magic_scroll_blue",
+        "count": 3
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "014",
+    "xp": 68,
+    "title": "魔法邮件NO:99W 归档36",
+    "body": "同志们！收到魔法邮件的，无论您是外面的义乌军，还是村南的，就在我身边的已经干瘪的，失去心跳的孩子们，放下吧，没有意义的争执，没有意义啊！提交1铁剑。奖励：68点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:iron_sword",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:iron_sword",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "015",
+    "xp": 142,
+    "title": "魔法邮件NO:9#%",
+    "body": "这蓝魔法卷轴上面的字迹看不清，虽然像从灶台里捡出来的，但起初的手笔一定干劲有力，“迷迷糊糊......没事，真的。”提交14蒲公英。奖励：142点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:dandelion",
+        "count": 14,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:dandelion",
+        "count": 14
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "016",
+    "xp": 471,
+    "title": "木头紧缺！",
+    "body": "哎呀！冬天缺木头啊！木材全被雪打湿了！舅啊!你说我怎么那么又倒霉又蠢的！提交64木炭。奖励：671点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:spruce_log",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:spruce_log",
+        "count": 64
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "017",
+    "xp": 512,
+    "title": "给老天爷的诅咒！",
+    "body": "他乖乖的！老天爷你就是不服我是吧！东西卖贵几十个绿宝石又怎么了！凭什么生意那么差劲！有种现在就下暴雨带暴雪给我！提交1水桶和12雪块。奖励:512点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:snow",
+        "count": 12,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:water_bucket",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:snow",
+        "count": 12
+      },
+      {
+        "item": "minecraft:water_bucket",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "018",
+    "xp": 224,
+    "title": "啦啦啦!糖果糖果！",
+    "body": "要糖果，要糖果。提交3糖果。奖励：224点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:candy",
+        "count": 3,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:candy",
+        "count": 3
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "019",
+    "xp": 375,
+    "title": "酿酒技术",
+    "body": "酒精是一级致癌物！喝酒……诶诶诶，让我把话说完！我知道触及了你们的利益!提交16米酒。奖励:375点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:rice_wine",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:rice_wine",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "020",
+    "xp": 1213,
+    "title": "矿物交易！",
+    "body": "提交4下界合金锭。奖励1-3星体碎片，1213点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 4,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 4
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:star_debris",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "021",
+    "xp": 742,
+    "title": "矿物交易！",
+    "body": "提交1冰锭，35金锭，62铁锭。奖励：1-2下界合金碎片，742点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:ice_ingot",
+        "count": 1,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 35,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:gold_ingot",
+        "count": 62,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:ice_ingot",
+        "count": 1
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 35
+      },
+      {
+        "item": "minecraft:gold_ingot",
+        "count": 62
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:netherite_scrap",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "022",
+    "xp": 941,
+    "title": "矿物交易！",
+    "body": "提交42紫水晶碎片，31溪流石。奖励：1-2岩浆锭，941点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:amethyst_shard",
+        "count": 42,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31
+      },
+      {
+        "item": "minecraft:amethyst_shard",
+        "count": 42
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:lava_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "023",
+    "xp": 421,
+    "title": "矿物交易！",
+    "body": "提交1冰锭。奖励：8-20紫水晶碎片，421点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:ice_ingot",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:ice_ingot",
+        "count": 1
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:amethyst_shard",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "024",
+    "xp": 761,
+    "title": "矿物交易！",
+    "body": "提交4珊瑚锭。奖励：13-31铁锭，761点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:coral_ingot",
+        "count": 4,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:coral_ingot",
+        "count": 4
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "025",
+    "xp": 761,
+    "title": "矿物交易！",
+    "body": "提交34海晶碎片14溪流石。奖励：2-4玻璃锭，842点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 14,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:prismarine_shard",
+        "count": 34,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 14
+      },
+      {
+        "item": "minecraft:prismarine_shard",
+        "count": 34
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:glass_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "026",
+    "xp": 1231,
+    "title": "矿物交易！",
+    "body": "提交2幽魂锭。奖励：2-4下界合金碎片，1231点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:ghost_ingot",
+        "count": 2,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:ghost_ingot",
+        "count": 2
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:netherite_scrap",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "027",
+    "xp": 541,
+    "title": "矿物交易！",
+    "body": "提交1纯洁之锭。奖励：12-25铁锭，24-31金锭，541点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:pure_ingot",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:pure_ingot",
+        "count": 1
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 1
+      },
+      {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "028",
+    "xp": 1342,
+    "title": "矿物交易！",
+    "body": "提交41钢锭。奖励：1-2下界合金锭，2-3玻璃锭，1342点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:steel_ingot",
+        "count": 41,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:steel_ingot",
+        "count": 41
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      },
+      {
+        "item": "decisland:glass_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "029",
+    "xp": 1433,
+    "title": "矿物交易！",
+    "body": "提交2星体碎片，1岩浆锭。奖励：2-4下界合金锭。1433点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:star_debris",
+        "count": 2,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:star_debris",
+        "count": 2
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "030",
+    "xp": 978,
+    "title": "矿物交易！",
+    "body": "提交2影击碎片。奖励：21-48铁锭，978点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:echo_shard",
+        "count": 2,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:echo_shard",
+        "count": 2
+      }
+    ],
+    "reward": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "031",
+    "xp": 134,
+    "title": "黑市交易单",
+    "body": "提交13溪流石。奖励：1神秘钥匙碎片，134点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 13,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 13
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:mysterious_key_debris",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "032",
+    "xp": 134,
+    "title": "黑市交易单",
+    "body": "提交32溪流石，26青金石。奖励：1-4污染海藻，164点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 32,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 26,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 32
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 26
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:pollution_algae",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "033",
+    "xp": 432,
+    "title": "黑市交易单",
+    "body": "提交21溪流石，42青金石。奖励：9-13魔法晶核，432点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 21,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 21
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:crystal_nucleus",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "034",
+    "xp": 331,
+    "title": "黑市交易单",
+    "body": "提交14溪流石。奖励：1-4末影骨，331点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 14,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 14
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:ender_bone",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "035",
+    "xp": 451,
+    "title": "黑市交易单",
+    "body": "提交31溪流石，42青金石。奖励：5-11自然之眼，451点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:eye_of_nature",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "036",
+    "xp": 433,
+    "title": "黑市交易单",
+    "body": "提交34溪流石，13青金石。奖励：1-3花之精华，433点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 34,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 13,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 34
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 13
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:flower_essence",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "037",
+    "xp": 264,
+    "title": "黑市交易单",
+    "body": "提交21溪流石，41青金石。奖励：31魔法粉末，264点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 21,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 41,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 21
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 41
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:magic_powder",
+        "count": 31
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "038",
+    "xp": 612,
+    "title": "黑市交易单",
+    "body": "提交31溪流石，44青金石。奖励：3-8灵魂烈焰棒，612点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 44,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 44
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:soul_blaze_rod",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "039",
+    "xp": 951,
+    "title": "黑市交易单",
+    "body": "提交71溪流石，42青金石。奖励：3-7凋零物质，951点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 71,
+        "slot": ""
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 71
+      },
+      {
+        "item": "minecraft:lapis_lazuli",
+        "count": 42
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:wither_substance",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "040",
+    "xp": 541,
+    "title": "黑市交易单",
+    "body": "提交31溪流石。奖励：2灵魂，541点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 31
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:soul",
+        "count": 2
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "041",
+    "xp": 845,
+    "title": "黑市交易单",
+    "body": "提交72溪流石。奖励：1血腥肉块，845点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 72,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:stream_stone",
+        "count": 72
+      }
+    ],
+    "reward": [
+      {
+        "item": "decisland:blood_meat",
+        "count": 2
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "042",
+    "xp": 421,
+    "title": "木材收购",
+    "body": "提交64白桦木原木。奖励：3绿宝石，421点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:birch_log",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "minecraft:emerald",
+        "count": 3
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "043",
+    "xp": 562,
+    "title": "木材收购",
+    "body": "提交73橡木原木。奖励：1蓝宝石，562点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:oak_log",
+        "count": 73,
+        "slot": ""
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:blue_gem",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "044",
+    "xp": 741,
+    "title": "木材收购",
+    "body": "提交134橡木原木。奖励：1红宝石，741点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:oak_log",
+        "count": 134,
+        "slot": ""
+      }
+    ],
+    "cost": [],
+    "reward": [
+      {
+        "item": "decisland:red_gem",
+        "count": 1
+      }
+    ],
+    "minLevel": 0
+  },
+  {
+    "id": "045",
+    "xp": 854,
+    "title": "农田大亨",
+    "body": "提交85大米。奖励：854点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:rice",
+        "count": 85,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:rice",
+        "count": 85
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "046",
+    "xp": 951,
+    "title": "农田大亨",
+    "body": "提交75大豆。奖励：951点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:soybean",
+        "count": 75,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:soybean",
+        "count": 75
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "047",
+    "xp": 1034,
+    "title": "农田大亨",
+    "body": "提交76韭菜。奖励：1034点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:leek",
+        "count": 76,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:leek",
+        "count": 76
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "048",
+    "xp": 1045,
+    "title": "农田大亨",
+    "body": "提交73蕨菜。奖励：1045点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:bracken",
+        "count": 73,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:bracken",
+        "count": 73
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "049",
+    "xp": 1641,
+    "title": "农田大亨",
+    "body": "提交93折耳根。奖励：1641点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:houttuynia",
+        "count": 93,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:houttuynia",
+        "count": 93
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "050",
+    "xp": 1241,
+    "title": "农田大亨",
+    "body": "提交64贝母。奖励：1241点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:fritillary",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:fritillary",
+        "count": 64
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "051",
+    "xp": 1541,
+    "title": "农田大亨",
+    "body": "提交95奇异椒。奖励：1541点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:brizarre_chilli",
+        "count": 95,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:brizarre_chilli",
+        "count": 95
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "052",
+    "xp": 375,
+    "title": "食物订单",
+    "body": "提交4一碗饭。奖励：375点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:a_bowl_of_rice",
+        "count": 4,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:a_bowl_of_rice",
+        "count": 4
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "053",
+    "xp": 498,
+    "title": "食物订单",
+    "body": "提交4土豆焖饭。奖励：498点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:potato_rice",
+        "count": 4,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:potato_rice",
+        "count": 4
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "054",
+    "xp": 783,
+    "title": "食物订单",
+    "body": "提交17米酒。奖励：783点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:rice_wine",
+        "count": 17,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:rice_wine",
+        "count": 17
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "055",
+    "xp": 273,
+    "title": "食物订单",
+    "body": "提交27煮熟的大脑。奖励：273点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:cooked_brain",
+        "count": 27,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:cooked_brain",
+        "count": 27
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "056",
+    "xp": 751,
+    "title": "食物订单",
+    "body": "提交4海胆。奖励：751点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:sea_urchin",
+        "count": 4,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:sea_urchin",
+        "count": 4
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "057",
+    "xp": 482,
+    "title": "食物订单",
+    "body": "提交3贝壳。奖励：482点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:shell",
+        "count": 3,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:shell",
+        "count": 3
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "058",
+    "xp": 754,
+    "title": "食物订单",
+    "body": "提交78西瓜片。奖励：754点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:melon_piece",
+        "count": 78,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:melon_piece",
+        "count": 78
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "059",
+    "xp": 751,
+    "title": "食物订单",
+    "body": "提交64炒瓜子。奖励：751点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:fried_melon_seed",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:fried_melon_seed",
+        "count": 64
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "060",
+    "xp": 1752,
+    "title": "食物订单",
+    "body": "提交74苹果派。奖励：1752点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:apple_pie",
+        "count": 74,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:apple_pie",
+        "count": 74
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "061",
+    "xp": 1342,
+    "title": "食物订单",
+    "body": "提交32巧克力饼干。奖励：1342点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:chocolate_cookie",
+        "count": 32,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:chocolate_cookie",
+        "count": 32
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "062",
+    "xp": 754,
+    "title": "食物订单",
+    "body": "提交18煎蛋。奖励：754点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:fried_egg",
+        "count": 18,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:fried_egg",
+        "count": 18
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "063",
+    "xp": 571,
+    "title": "食物订单",
+    "body": "提交6末影鱼。奖励：571点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:ender_fish",
+        "count": 6,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:ender_fish",
+        "count": 6
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "064",
+    "xp": 751,
+    "title": "食物订单",
+    "body": "提交16狮子鱼。奖励：751点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:snailfish",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:snailfish",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "065",
+    "xp": 1375,
+    "title": "食物订单",
+    "body": "提交7螺蛳。奖励：1375点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:spiral_shell",
+        "count": 7,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:spiral_shell",
+        "count": 7
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "066",
+    "xp": 1243,
+    "title": "食物订单",
+    "body": "提交2剑鱼。奖励：1243点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:sword_fish",
+        "count": 2,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:sword_fish",
+        "count": 2
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "067",
+    "xp": 1243,
+    "title": "食物订单",
+    "body": "提交72热带鱼。奖励：1375点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:tropical_fish",
+        "count": 72,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:tropical_fish",
+        "count": 72
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "068",
+    "xp": 1471,
+    "title": "食物订单",
+    "body": "提交76烤熟的热带鱼。奖励：1471点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:tropical_fish_cooked",
+        "count": 76,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:tropical_fish_cooked",
+        "count": 76
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "069",
+    "xp": 1471,
+    "title": "食物订单",
+    "body": "提交75糖果。奖励：791点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:candy",
+        "count": 75,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:candy",
+        "count": 75
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "070",
+    "xp": 1672,
+    "title": "食物订单",
+    "body": "提交14棒棒糖。奖励：1672点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:lollipop",
+        "count": 14,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:lollipop",
+        "count": 14
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "071",
+    "xp": 1851,
+    "title": "食物订单",
+    "body": "提交17硬化棒棒糖。奖励：1851点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:hard_lollipop",
+        "count": 17,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:hard_lollipop",
+        "count": 17
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "072",
+    "xp": 214,
+    "title": "食物订单",
+    "body": "提交1长面包。奖励：214点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:long_bread",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:long_bread",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "073",
+    "xp": 985,
+    "title": "食物订单",
+    "body": "提交64豆腐。奖励：985点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:tofu",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:tofu",
+        "count": 64
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "074",
+    "xp": 276,
+    "title": "食物订单",
+    "body": "提交1苹果汁。奖励：276点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:apple_juice",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:apple_juice",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "075",
+    "xp": 457,
+    "title": "食物订单",
+    "body": "提交6螃蟹腿。奖励：375点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:crab_leg_cooked",
+        "count": 6,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:crab_leg_cooked",
+        "count": 6
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "077",
+    "xp": 384,
+    "title": "食物订单",
+    "body": "提交1松果。奖励：384点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:pine_cone",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:pine_cone",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "078",
+    "xp": 572,
+    "title": "食物订单",
+    "body": "提交15人造肉。奖励：572点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:artificial_meat",
+        "count": 15,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:artificial_meat",
+        "count": 15
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "079",
+    "xp": 427,
+    "title": "食物订单",
+    "body": "提交1活的鹦鹉螺。奖励：427点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:nautilus_alive",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:nautilus_alive",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "080",
+    "xp": 432,
+    "title": "食物订单",
+    "body": "提交16三文鱼片。奖励：432点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:a_piece_of_salmon",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:a_piece_of_salmon",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "081",
+    "xp": 1864,
+    "title": "食物订单",
+    "body": "提交16七鳃鳗。奖励：1864点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:lamprey",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:lamprey",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "082",
+    "xp": 675,
+    "title": "食物订单",
+    "body": "提交16鲈鱼。奖励：675点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:perch",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:perch",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "083",
+    "xp": 791,
+    "title": "食物订单",
+    "body": "提交17烤鲈鱼。奖励：791点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:perch_cooked",
+        "count": 17,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:perch",
+        "count": 17
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "084",
+    "xp": 754,
+    "title": "食物订单",
+    "body": "提交1蓝水母。奖励：754点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:blue_jellyfish",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:blue_jellyfish",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "085",
+    "xp": 473,
+    "title": "食物订单",
+    "body": "提交1粉水母。奖励：473点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:pink_jellyfish",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:pink_jellyfish",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "086",
+    "xp": 521,
+    "title": "食物订单",
+    "body": "提交1黄水母。奖励：521点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:yellow_jellyfish",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:yellow_jellyfish",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "087",
+    "xp": 1427,
+    "title": "食物订单",
+    "body": "提交64巧克力。奖励：1427点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:chocolates",
+        "count": 64,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:chocolates",
+        "count": 64
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "088",
+    "xp": 1213,
+    "title": "食物订单",
+    "body": "提交16姜饼人。奖励：1213点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:gingerbread_man",
+        "count": 16,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:gingerbread_man",
+        "count": 16
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "089",
+    "xp": 746,
+    "title": "食物订单",
+    "body": "提交1姜饼剑。奖励：746点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:gingerbread_sword",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:gingerbread_sword",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "090",
+    "xp": 754,
+    "title": "食物订单",
+    "body": "提交1拐棍糖。奖励：754点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:candy_cane",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:candy_cane",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "091",
+    "xp": 781,
+    "title": "食物订单",
+    "body": "提交1姜饼图腾。奖励：781点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:gingerbread_totem",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:gingerbread_totem",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "092",
+    "xp": 542,
+    "title": "食物订单",
+    "body": "提交15沙丁鱼。奖励：542点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:sardine",
+        "count": 15,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:sardine",
+        "count": 15
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "093",
+    "xp": 1312,
+    "title": "食物订单",
+    "body": "提交81熟韭菜。奖励：1312点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:leek_cooked",
+        "count": 81,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:leek_cooked",
+        "count": 81
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "094",
+    "xp": 572,
+    "title": "食物订单",
+    "body": "提交3冰淇淋。奖励：572点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:ice_cream",
+        "count": 3,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:ice_cream",
+        "count": 3
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "095",
+    "xp": 711,
+    "title": "食物订单",
+    "body": "提交1魔法冰淇淋。奖励：711点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "decisland:magic_ice_cream",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "decisland:magic_ice_cream",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "096",
+    "xp": 157,
+    "title": "食物订单",
+    "body": "提交1烤马铃薯。奖励：157点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:baked_potato",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:baked_potato",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "097",
+    "xp": 1170,
+    "title": "食物订单",
+    "body": "提交77甜菜根。奖励：1170点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:beetroot",
+        "count": 77,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:beetroot",
+        "count": 77
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "098",
+    "xp": 312,
+    "title": "食物订单",
+    "body": "提交18面包。奖励：312点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:bread",
+        "count": 18,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:bread",
+        "count": 18
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "099",
+    "xp": 127,
+    "title": "食物订单",
+    "body": "提交1蛋糕。奖励：127点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cake",
+        "count": 1,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cake",
+        "count": 1
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "100",
+    "xp": 1210,
+    "title": "食物订单",
+    "body": "提交72胡萝卜。奖励：1210点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:carrot",
+        "count": 72,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:carrot",
+        "count": 72
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "101",
+    "xp": 1241,
+    "title": "食物订单",
+    "body": "提交251紫颂果。奖励：1241点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:chorus_fruit",
+        "count": 251,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:chorus_fruit",
+        "count": 251
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "102",
+    "xp": 1512,
+    "title": "食物订单",
+    "body": "提交73熟鸡肉。奖励：1512点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cooked_chicken",
+        "count": 73,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cooked_chicken",
+        "count": 73
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "103",
+    "xp": 1572,
+    "title": "食物订单",
+    "body": "提交72熟鳕鱼。奖励：1572点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cooked_salmon",
+        "count": 72,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cooked_cod",
+        "count": 72
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "104",
+    "xp": 1542,
+    "title": "食物订单",
+    "body": "提交72熟羊肉。奖励：1542点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cooked_cod",
+        "count": 72,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cooked_cod",
+        "count": 72
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "105",
+    "xp": 1542,
+    "title": "食物订单",
+    "body": "提交71熟猪排。奖励：1531点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cooked_porkchop",
+        "count": 71,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cooked_porkchop",
+        "count": 71
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "106",
+    "xp": 741,
+    "title": "食物订单",
+    "body": "提交31熟兔肉。奖励：741点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:rabbit",
+        "count": 71,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:rabbit",
+        "count": 71
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "107",
+    "xp": 1513,
+    "title": "食物订单",
+    "body": "提交214熟鲑鱼 。奖励：1513点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cooked_salmon",
+        "count": 217,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cooked_salmon",
+        "count": 217
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "108",
+    "xp": 774,
+    "title": "食物订单",
+    "body": "提交71曲奇。奖励：774点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:cookie",
+        "count": 71,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:cookie",
+        "count": 71
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "109",
+    "xp": 794,
+    "title": "食物订单",
+    "body": "提交81干海带。奖励：794点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 81,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:dried_kelp",
+        "count": 81
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "110",
+    "xp": 721,
+    "title": "食物订单",
+    "body": "提交21南瓜派。奖励：721点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:pumpkin_pie",
+        "count": 21,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:pumpkin_pie",
+        "count": 21
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "111",
+    "xp": 711,
+    "title": "食物订单",
+    "body": "提交417甜浆果。奖励：711点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:sweet_berries",
+        "count": 417,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:sweet_berries",
+        "count": 417
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "112",
+    "xp": 320,
+    "title": "食物订单",
+    "body": "提交423发光浆果。奖励：320点经验。",
+    "complete": "任务完成！",
+    "requirements": [
+      {
+        "item": "minecraft:glow_berries",
+        "count": 423,
+        "slot": ""
+      }
+    ],
+    "cost": [
+      {
+        "item": "minecraft:glow_berries",
+        "count": 423
+      }
+    ],
+    "reward": [],
+    "minLevel": 0
+  },
+  {
+    "id": "113",
+    "xp": 300,
+    "title": "来自地府的经验收割货单",
+    "body": "玩家经验等级达到40级。奖励：300点经验。",
+    "complete": "任务完成！",
+    "requirements": [],
+    "cost": [],
+    "reward": [],
+    "minLevel": 40
+  }
+]

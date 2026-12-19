@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X",
+    "#"
+  ],
+  "key": {
+    "X": "decisland:ghost_dirt_wall",
+    "#": "decisland:levitation_cloud"
+  },
+  "result": {
+    "id": "decisland:levitation_dirt_wall",
+    "count": 1
+  },
+  "category": "misc"
+}

@@ -1717,6 +1717,16 @@ object GeneratedMobs {
             DeferredSpawnEggItem(Supplier { SIMPLE_GLIDER.get() }, 7830655, 11713213, Item.Properties())
         })
 
+    @JvmField val SIMPLE_CAR: Supplier<EntityType<SimpleCar>> =
+        registerEntity("simple_car", { type, level -> SimpleCar(type, level) }, MobCategory.CREATURE) {
+            sized(0.98f, 0.70f)
+        }
+
+    @JvmField val SCARECROW: Supplier<EntityType<Scarecrow>> =
+        registerEntity("scarecrow", { type, level -> Scarecrow(type, level) }, MobCategory.CREATURE) {
+            sized(0.6f, 1.8f)
+        }
+
     @JvmField
     val SKELETON_ASSASSIN: Supplier<EntityType<SkeletonAssassin>> =
         registerEntity("skeleton_assassin", { type, level -> SkeletonAssassin(type, level) }, MobCategory.MONSTER) {
@@ -2297,6 +2307,10 @@ object GeneratedMobs {
 
     @JvmStatic
     fun registerAttributes(event: EntityAttributeCreationEvent) {
+        event.put(SIMPLE_CAR.get(), net.minecraft.world.entity.animal.Chicken.createAttributes()
+            .add(Attributes.MAX_HEALTH, 40.0).build())
+        event.put(SCARECROW.get(), net.minecraft.world.entity.animal.Chicken.createAttributes()
+            .add(Attributes.MAX_HEALTH, 100000.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0).build())
         for ((type, builder) in ATTRIBUTE_ENTRIES) {
             // Builder 必须在事件回调期构建：<clinit> 时 NeoForge 扩展属性（swim_speed 等）尚未绑定会 NPE
             event.put(@Suppress("UNCHECKED_CAST") (type.get() as EntityType<out LivingEntity>), builder.get().build())

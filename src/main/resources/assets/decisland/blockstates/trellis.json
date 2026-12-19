@@ -1,0 +1,46 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "bottom": false
+      },
+      "apply": {
+        "model": "decisland:block/trellis"
+      }
+    },
+    {
+      "when": {
+        "bottom": true
+      },
+      "apply": {
+        "model": "decisland:block/trellis_bottom"
+      }
+    },
+    {
+      "when": {
+        "crop": 1,
+        "growth": 0
+      },
+      "apply": {
+        "model": "decisland:block/trellis_grape_0"
+      }
+    },
+    {
+      "when": {
+        "crop": 1,
+        "growth": 1
+      },
+      "apply": {
+        "model": "decisland:block/trellis_grape_1"
+      }
+    },
+    {
+      "when": {
+        "crop": 2
+      },
+      "apply": {
+        "model": "decisland:block/trellis_wither"
+      }
+    }
+  ]
+}

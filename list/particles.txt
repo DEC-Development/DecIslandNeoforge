@@ -2,4 +2,7 @@ absolute_zero_smoke_big_particle
 absolute_zero_smoke_single_particle
 absolute_zero_smoke_small_particle
 blizzard_wake_particle
+blood_mare_sweep_particle
+blood_spore_sweep_native_particle
+blood_spore_sweep_seed_particle
 imperial_totem_particle

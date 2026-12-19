@@ -11,6 +11,10 @@ import com.dec.decisland.block.custom.ShapedBlock
 import com.dec.decisland.block.custom.HorizontalShapedBlock
 import com.dec.decisland.block.custom.SnowPortalBlock
 import com.dec.decisland.block.custom.CornCropBlock
+import com.dec.decisland.block.custom.TallDecorationBlock
+import com.dec.decisland.block.custom.TrellisBlock
+import com.dec.decisland.block.custom.DirtGhostBlock
+import com.dec.decisland.block.custom.IceRopeBlock
 import com.dec.decisland.datagen.ModBlockLootTablesProvider
 import com.dec.decisland.item.ModCreativeModeTabs
 import com.dec.decisland.item.ModItems
@@ -1013,6 +1017,7 @@ object ModBlocks {
             name = "dirt_ghost_block",
             destroyTime = 0.01f, explosionResistance = 0.0f,
             sound = SoundType.GRAVEL, noOcclusion = true,
+            factory = Function(::DirtGhostBlock),
             loot = LootSpec.none(),
         ),
     )
@@ -1078,6 +1083,7 @@ object ModBlocks {
             name = "ice_rope_block",
             destroyTime = 0.01f, explosionResistance = 0.0f,
             sound = SoundType.GLASS, noOcclusion = true,
+            factory = Function(::IceRopeBlock),
             model = BlockModelSpec.cubeAll("ice_rope_block_0"),
             loot = LootSpec.none(),
         ),
@@ -1124,7 +1130,40 @@ object ModBlocks {
             sound = SoundType.METAL,
             requiresCorrectTool = true,
             tags = pickaxeTags(),
+            noOcclusion = true,
+            factory = Function { properties -> TallDecorationBlock(properties, true) },
+            loot = LootSpec.drop(Supplier { ModItems.ITEMS.getEntries().first { it.id.path == "golden_fence" }.get() }),
         ),
+    )
+
+    @JvmField
+    val PATTERNED_VASE_RED_BLOCK: DeferredBlock<Block> = registerSimpleBedrockBlock(
+        SimpleBlockSpec(
+            name = "patterned_vase_red_block",
+            destroyTime = 0.01f, explosionResistance = 0.0f,
+            sound = SoundType.STONE, noOcclusion = true,
+            tags = pickaxeTags(),
+            factory = Function { properties -> TallDecorationBlock(properties, false) },
+            loot = LootSpec.drop(Supplier { Items.BRICK }, 2.0f, 7.0f),
+        ),
+    )
+
+    @JvmField val TRELLIS: DeferredBlock<Block> = registerBlock(
+        BlockConfig.Builder("trellis")
+            .func(Function { properties -> TrellisBlock(properties, false) })
+            .props { BlockBehaviour.Properties.of().strength(0.7f).sound(SoundType.WOOD).noOcclusion() }
+            .creativeTab(ModCreativeModeTabs.DECISLAND_BLOCKS_TAB)
+            .blockModelGenerator { }
+            .build(),
+    )
+
+    @JvmField val TRELLIS_COVER: DeferredBlock<Block> = registerBlock(
+        BlockConfig.Builder("trellis_cover")
+            .func(Function { properties -> TrellisBlock(properties, true) })
+            .props { BlockBehaviour.Properties.of().strength(0.7f).sound(SoundType.WOOD).noOcclusion() }
+            .creativeTab(ModCreativeModeTabs.DECISLAND_BLOCKS_TAB)
+            .blockModelGenerator { }
+            .build(),
     )
 
     @JvmField
@@ -1543,6 +1582,16 @@ object ModBlocks {
             builder.tags(spec.tags)
         }
 
+        if (spec.name == "golden_fence_block" || spec.name == "patterned_vase_red_block") {
+            builder.blockLootTableGenerator { tables ->
+                val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
+                if (spec.name == "golden_fence_block") {
+                    tables.addTallDrop(block, ModItems.ITEMS.getEntries().first { it.id.path == "golden_fence" }.get())
+                } else {
+                    tables.addTallDrop(block, Items.BRICK, 2.0f, 7.0f)
+                }
+            }
+        }
         return registerBlock(builder.build())
     }
 
@@ -1628,6 +1677,9 @@ object ModBlocks {
         if (spec.lightLevel > 0) {
             properties.lightLevel { spec.lightLevel }
         }
+        if (spec.name == "ice_rope_block") {
+            properties.lightLevel { state -> 7 - state.getValue(IceRopeBlock.STAGE) * 2 }
+        }
         if (spec.friction != null) {
             properties.friction(spec.friction)
         }
@@ -1662,6 +1714,79 @@ object ModBlocks {
         blockModels: BlockModelGenerators,
     ) {
         val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
+        if (block is IceRopeBlock) {
+            val variants = (0..2).associateWith { stage ->
+                ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/ice_rope_block_$stage")
+            }
+            variants.forEach { (stage, location) ->
+                blockModels.modelOutput.accept(location) {
+                    JsonObject().apply {
+                        addProperty("parent", "minecraft:block/cube_all")
+                        add("textures", JsonObject().apply { addProperty("all", "${DecIsland.MOD_ID}:block/ice_rope_block_$stage") })
+                    }
+                }
+            }
+            blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(block).with(
+                    PropertyDispatch.property(IceRopeBlock.STAGE).generate { stage ->
+                        Variant.variant().with(VariantProperties.MODEL, variants.getValue(stage))
+                    },
+                ),
+            )
+            delegateItemModel(blockModels, block, variants.getValue(0))
+            return
+        }
+        if (block is TallDecorationBlock) {
+            val lower = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/${spec.name}_lower")
+            val upper = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/${spec.name}_upper")
+            val geometryName = if (spec.name == "patterned_vase_red_block") "patterned_vase_red" else spec.name
+            val geometry = "${DecIsland.MOD_ID}:bedrock/models/blocks/$geometryName.geo.json"
+            val texture = "${DecIsland.MOD_ID}:block/${spec.name}"
+            blockModels.modelOutput.accept(lower) {
+                JsonObject().apply {
+                    addProperty("loader", "${DecIsland.MOD_ID}:bedrock_block")
+                    addProperty("geometry", geometry)
+                    add("textures", JsonObject().apply {
+                        addProperty("texture", texture)
+                        addProperty("particle", texture)
+                    })
+                }
+            }
+            blockModels.modelOutput.accept(upper) {
+                if (spec.name == "patterned_vase_red_block") {
+                    JsonObject().apply {
+                        addProperty("loader", "${DecIsland.MOD_ID}:bedrock_block")
+                        addProperty("geometry", geometry)
+                        addProperty("geometry_identifier", "geometry.patterned_vase_red_up")
+                        add("textures", JsonObject().apply {
+                            addProperty("texture", texture)
+                            addProperty("particle", texture)
+                        })
+                    }
+                } else {
+                    JsonObject().apply {
+                        addProperty("parent", "minecraft:block/block")
+                        add("textures", JsonObject().apply { addProperty("particle", texture) })
+                    }
+                }
+            }
+            blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(block).with(
+                    PropertyDispatch.properties(DoublePlantBlock.HALF, TallDecorationBlock.FACING).generate { half, facing ->
+                        val variant = Variant.variant().with(VariantProperties.MODEL, if (half == DoubleBlockHalf.UPPER) upper else lower)
+                        val rotation = when (facing) {
+                            Direction.SOUTH -> VariantProperties.Rotation.R180
+                            Direction.WEST -> VariantProperties.Rotation.R90
+                            Direction.EAST -> VariantProperties.Rotation.R270
+                            else -> VariantProperties.Rotation.R0
+                        }
+                        variant.with(VariantProperties.Y_ROT, rotation)
+                    },
+                ),
+            )
+            if (block.asItem() != Items.AIR) delegateItemModel(blockModels, block, lower)
+            return
+        }
         when (spec.model.kind) {
             BlockModelSpec.Kind.CUBE_ALL -> {
                 val texture = spec.model.texture

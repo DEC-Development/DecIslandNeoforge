@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBX",
+    "BAB",
+    "#BB"
+  ],
+  "key": {
+    "#": "minecraft:oak_log",
+    "X": "minecraft:carved_pumpkin",
+    "A": "minecraft:hay_block",
+    "B": "decisland:soul"
+  },
+  "result": {
+    "id": "decisland:scarecrow",
+    "count": 1
+  }
+}

@@ -3,7 +3,6 @@ package com.dec.decisland.item.custom
 import com.dec.decisland.DecIsland
 import com.dec.decisland.entity.projectile.BlizzardEnergy
 import com.dec.decisland.item.compat.ItemCompat
-import com.dec.decisland.item.compat.ModProjectileUtil
 import com.dec.decisland.particles.ModParticles
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
@@ -14,6 +13,7 @@ import net.minecraft.world.level.Level
 import java.util.Random
 
 class AbsoluteZero(properties: Properties) : Katana(properties) {
+    override val skillCooldownTicks: Int = 60
     override fun getUseSkillRadius(): Float = 2.0f
 
     override fun getUseSkillBreakAmount(): Int = 5
@@ -27,17 +27,7 @@ class AbsoluteZero(properties: Properties) : Katana(properties) {
 
     override fun useServer(serverLevel: ServerLevel, source: LivingEntity) {
         repeat(5) {
-            ModProjectileUtil.spawnUsingShoot(
-                ::BlizzardEnergy,
-                serverLevel,
-                source.useItem,
-                source,
-                source.getViewVector(0.0f).x,
-                source.getViewVector(0.0f).y,
-                source.getViewVector(0.0f).z,
-                0.02f,
-                30.0f,
-            )
+            BlizzardEnergy.launch(serverLevel, source, source.useItem)
         }
     }
 
@@ -58,17 +48,7 @@ class AbsoluteZero(properties: Properties) : Katana(properties) {
 
     override fun attackServer(serverLevel: ServerLevel, source: LivingEntity) {
         repeat(3) {
-            ModProjectileUtil.spawnUsingShoot(
-                ::BlizzardEnergy,
-                serverLevel,
-                source.useItem,
-                source,
-                source.getViewVector(0.0f).x,
-                source.getViewVector(0.0f).y,
-                source.getViewVector(0.0f).z,
-                0.02f,
-                30.0f,
-            )
+            BlizzardEnergy.launch(serverLevel, source, source.useItem)
         }
     }
 

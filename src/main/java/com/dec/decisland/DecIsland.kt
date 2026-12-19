@@ -12,6 +12,7 @@ import com.dec.decisland.item.category.Armor
 import com.dec.decisland.item.category.Fashion
 import com.dec.decisland.item.category.Food
 import com.dec.decisland.item.category.Fish
+import com.dec.decisland.item.category.Gift
 import com.dec.decisland.item.category.Mask
 import com.dec.decisland.item.category.Material
 import com.dec.decisland.item.category.Crop
@@ -45,6 +46,7 @@ class DecIsland(modEventBus: IEventBus, modContainer: ModContainer) {
             Fashion.load()
             Food.load()
             Fish.load()
+            Gift.load()
             Crop.load()
             Weapon.load()
             Tool.load()

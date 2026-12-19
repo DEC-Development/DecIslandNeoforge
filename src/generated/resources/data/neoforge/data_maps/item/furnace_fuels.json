@@ -24,6 +24,12 @@
         "burn_time": 10
       }
     },
+    "decisland:fire_totem": {
+      "replace": true,
+      "value": {
+        "burn_time": 3600
+      }
+    },
     "decisland:flare_magic_book": {
       "replace": true,
       "value": {
@@ -46,6 +52,12 @@
       "replace": true,
       "value": {
         "burn_time": 10
+      }
+    },
+    "decisland:paraffin_bucket": {
+      "replace": true,
+      "value": {
+        "burn_time": 2000
       }
     },
     "decisland:snowball_magic_book": {
