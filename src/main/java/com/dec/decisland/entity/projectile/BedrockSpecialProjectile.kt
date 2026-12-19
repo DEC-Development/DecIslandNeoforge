@@ -2,6 +2,10 @@ package com.dec.decisland.entity.projectile
 
 import com.dec.decisland.DecIsland
 import com.dec.decisland.network.Networking
+import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
@@ -13,12 +17,18 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.AreaEffectCloud
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.damagesource.DamageSource
+import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.entity.projectile.ProjectileDeflection
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.GameRules
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.Vec3
@@ -46,6 +56,9 @@ class BedrockSpecialProjectile(
     private val profile: Profile
         get() = profileFor(entityTypeRef, profileVariant)
 
+    private val isSoulFireball: Boolean
+        get() = BuiltInRegistries.ENTITY_TYPE.getKey(entityTypeRef).path == "soul_fireball"
+
     init {
         setNoGravity(false)
         setItem(profile.renderItem?.let(::ItemStack) ?: ItemStack.EMPTY)
@@ -55,6 +68,7 @@ class BedrockSpecialProjectile(
     fun selectVariant(variant: String): BedrockSpecialProjectile {
         profileVariant = variant
         bouncesRemaining = profile.bounceCount
+        if (isSoulFireball) noPhysics = true
         setItem(profile.renderItem?.let(::ItemStack) ?: ItemStack.EMPTY)
         initializeFuse()
         return this
@@ -74,6 +88,25 @@ class BedrockSpecialProjectile(
 
     override fun getDefaultGravity(): Double = profile.gravity
 
+    override fun hurt(source: DamageSource, amount: Float): Boolean {
+        if (!profile.reflectOnHurt) {
+            return super.hurt(source, amount)
+        }
+
+        if (!level().isClientSide) {
+            val attacker = source.entity
+            if (attacker != null && attacker !== owner) {
+                deflect(ProjectileDeflection.AIM_DEFLECT, attacker, owner, true)
+            } else {
+                setDeltaMovement(deltaMovement.scale(-1.0))
+                updateRotation()
+            }
+            noPhysics = false
+            stuckInGround = false
+        }
+        return true
+    }
+
     override val airInertia: Float
         get() = profile.airInertia
 
@@ -86,6 +119,25 @@ class BedrockSpecialProjectile(
     }
 
     override fun tick() {
+        if (isSoulFireball && !level().isClientSide) {
+            val remaining = 15.0 - traveledDistance
+            val motion = deltaMovement
+            // Finish the final segment before vanilla collision handling. The
+            // generic distance clamp can leave a tiny remainder due to float
+            // precision, causing the projectile to wait for its fuse instead.
+            if (remaining <= 1.0E-4) {
+                discard()
+                return
+            }
+            if (motion.length() >= remaining - 1.0E-4) {
+                val start = position()
+                val end = start.add(motion.normalize().scale(remaining))
+                igniteAlongPath(level() as ServerLevel, start, end)
+                setPos(end.x, end.y, end.z)
+                discard()
+                return
+            }
+        }
         if (!level().isClientSide && fuseTicksRemaining > 0) {
             fuseTicksRemaining--
             if (fuseTicksRemaining == 0) {
@@ -124,6 +176,9 @@ class BedrockSpecialProjectile(
         }
         val previousPosition = position()
         super.tick()
+        if (isSoulFireball && !level().isClientSide && isAlive) {
+            igniteAlongPath(level() as ServerLevel, previousPosition, position())
+        }
         if (!level().isClientSide && isAlive) {
             profile.maxTravelDistance?.let { maxDistance ->
                 traveledDistance += previousPosition.distanceTo(position())
@@ -182,18 +237,29 @@ class BedrockSpecialProjectile(
             if (profile.poisonTicks > 0 && target is LivingEntity) {
                 target.addEffect(MobEffectInstance(MobEffects.POISON, profile.poisonTicks, profile.poisonAmplifier), owner)
             }
+            profile.effect?.let { effect ->
+                if (target is LivingEntity && profile.effectTicks > 0) {
+                    target.addEffect(MobEffectInstance(effect, profile.effectTicks, profile.effectAmplifier), owner)
+                }
+            }
         }
         profile.hitSound?.let { sound ->
             level().playSound(null, x, y, z, sound, SoundSource.PLAYERS, 1.0f, 1.0f)
         }
-        if (profile.explosionPower > 0.0f) {
-            explode(serverLevel, target.position())
+        if (profile.areaCloud != null) {
+            spawnAreaCloud(serverLevel, result.location)
+        }
+        if (profile.explosionPower > 0.0f && profile.explodeOnEntityHit) {
+            explode(serverLevel, result.location)
         }
         emitHit(serverLevel, target.position())
         if (profile.stopOnHurt && wasHurt) {
             setDeltaMovement(Vec3.ZERO)
             stuckInGround = true
             stuckTicks = 0
+        } else if (profile.stopAfterEntityHit && wasHurt) {
+            noPhysics = true
+            setDeltaMovement(Vec3.ZERO)
         } else if (profile.destroyOnEntityHit) {
             discard()
         }
@@ -202,11 +268,19 @@ class BedrockSpecialProjectile(
     override fun onHitBlock(result: BlockHitResult) {
         if (level().isClientSide) return
         val serverLevel = level() as? ServerLevel ?: return
+        if (isSoulFireball) {
+            // Keep the projectile's motion so it passes through the wall.
+            tryPlaceFire(serverLevel, result.blockPos.relative(result.direction))
+            return
+        }
         val pos = result.location
         profile.hitGroundSound?.let { sound ->
             level().playSound(null, pos.x, pos.y, pos.z, sound, SoundSource.PLAYERS, 1.0f, 1.0f)
         }
-        if (profile.explosionPower > 0.0f) {
+        if (profile.areaCloud != null) {
+            spawnAreaCloud(serverLevel, pos)
+        }
+        if (profile.explosionPower > 0.0f && profile.explodeOnBlockHit) {
             explode(serverLevel, pos)
         }
         emitHit(serverLevel, pos)
@@ -233,6 +307,55 @@ class BedrockSpecialProjectile(
         }
     }
 
+    private fun igniteAlongPath(level: ServerLevel, start: Vec3, end: Vec3) {
+        if (!level.gameRules.getBoolean(GameRules.RULE_MOBGRIEFING)) return
+        val travel = end.subtract(start)
+        val steps = kotlin.math.ceil(travel.length() * 4.0).toInt().coerceIn(1, 32)
+        for (step in 0..steps) {
+            val pos = BlockPos.containing(start.add(travel.scale(step.toDouble() / steps)))
+            // Ignite exposed surfaces along the route, including after the
+            // projectile has crossed through solid blocks.
+            for (direction in Direction.entries) {
+                tryPlaceFire(level, pos.relative(direction))
+            }
+        }
+    }
+
+    private fun tryPlaceFire(level: ServerLevel, pos: BlockPos) {
+        if (!level.gameRules.getBoolean(GameRules.RULE_MOBGRIEFING)) return
+        if (!level.isEmptyBlock(pos)) return
+        val fire = Blocks.FIRE.defaultBlockState()
+        if (fire.canSurvive(level, pos)) level.setBlockAndUpdate(pos, fire)
+    }
+
+    private fun spawnAreaCloud(serverLevel: ServerLevel, center: Vec3) {
+        val config = profile.areaCloud ?: return
+        val cloud = AreaEffectCloud(serverLevel, center.x, center.y, center.z)
+        cloud.owner = owner as? LivingEntity
+        cloud.radius = config.radius
+        cloud.radiusOnUse = 0.0f
+        cloud.radiusPerTick = 0.0f
+        cloud.duration = config.durationTicks
+        cloud.durationOnUse = 0
+        cloud.waitTime = 0
+        // NeoForge 1.21.1's AreaEffectCloud already uses a 20-tick
+        // reapplication delay, matching Bedrock's value. Keep the Bedrock
+        // color in PotionContents as well; dragon-breath itself supplies the
+        // purple cloud renderer used by the source pack.
+        cloud.setPotionContents(
+            PotionContents(
+                java.util.Optional.empty(),
+                java.util.Optional.of(config.color),
+                emptyList(),
+            ),
+        )
+        cloud.setParticle(ParticleTypes.DRAGON_BREATH)
+        config.effect?.let { effect ->
+            cloud.addEffect(MobEffectInstance(effect, config.effectTicks, config.effectAmplifier))
+        }
+        serverLevel.addFreshEntity(cloud)
+    }
+
     private fun explode(serverLevel: ServerLevel, pos: Vec3) {
         serverLevel.explode(
             owner,
@@ -240,7 +363,7 @@ class BedrockSpecialProjectile(
             pos.y,
             pos.z,
             profile.explosionPower,
-            false,
+            profile.causesFire,
             profile.explosionInteraction,
         )
     }
@@ -266,6 +389,9 @@ class BedrockSpecialProjectile(
         val poisonAmplifier: Int = 0,
         val explosionPower: Float = 0.0f,
         val explosionInteraction: Level.ExplosionInteraction = Level.ExplosionInteraction.NONE,
+        val causesFire: Boolean = false,
+        val explodeOnEntityHit: Boolean = true,
+        val explodeOnBlockHit: Boolean = true,
         val bounceCount: Int = 0,
         val renderItem: Item? = Items.SNOWBALL,
         val hitParticle: net.minecraft.core.particles.ParticleOptions? = null,
@@ -282,6 +408,22 @@ class BedrockSpecialProjectile(
         val spawnForwardOffset: Double = 0.85,
         val fuseMinTicks: Int = 0,
         val fuseMaxTicks: Int = 0,
+        val stopAfterEntityHit: Boolean = false,
+        val effect: Holder<net.minecraft.world.effect.MobEffect>? = null,
+        val effectTicks: Int = 0,
+        val effectAmplifier: Int = 0,
+        val areaCloud: AreaCloudProfile? = null,
+        val reflectOnHurt: Boolean = false,
+    )
+
+    data class AreaCloudProfile(
+        val radius: Float,
+        val durationTicks: Int,
+        val reapplicationDelayTicks: Int,
+        val color: Int,
+        val effect: Holder<net.minecraft.world.effect.MobEffect>? = null,
+        val effectTicks: Int = 0,
+        val effectAmplifier: Int = 0,
     )
 
     companion object {
@@ -309,6 +451,110 @@ class BedrockSpecialProjectile(
         private fun profileFor(type: EntityType<BedrockSpecialProjectile>, variant: String?): Profile {
             val path = BuiltInRegistries.ENTITY_TYPE.getKey(type).path
             return when (path) {
+                "fake_fireball" -> Profile(
+                    damage = 0.0f,
+                    gravity = 0.0,
+                    airInertia = 1.0f,
+                    waterInertia = 1.0f,
+                    maxLifetime = Int.MAX_VALUE,
+                    explosionPower = 1.0f,
+                    explosionInteraction = Level.ExplosionInteraction.MOB,
+                    causesFire = true,
+                    renderItem = Items.FIRE_CHARGE,
+                )
+                "dragon_fireball_by_player" -> Profile(
+                    damage = 0.0f,
+                    gravity = 0.0,
+                    airInertia = 1.0f,
+                    waterInertia = 1.0f,
+                    maxLifetime = Int.MAX_VALUE,
+                    hitSound = SoundEvents.GENERIC_EXPLODE.value(),
+                    reflectOnHurt = true,
+                    renderItem = Items.SNOWBALL,
+                    fuseMinTicks = 60,
+                    fuseMaxTicks = 60,
+                    areaCloud = AreaCloudProfile(
+                        radius = 4.0f,
+                        durationTicks = 200,
+                        reapplicationDelayTicks = 20,
+                        color = 0xDC00EF,
+                        effect = MobEffects.SATURATION,
+                        effectTicks = 200,
+                    ),
+                )
+                "frozen_ball_inaccurated" -> Profile(
+                    damage = 5.0f,
+                    gravity = 0.0,
+                    airInertia = 1.0f,
+                    waterInertia = 1.0f,
+                    maxLifetime = Int.MAX_VALUE,
+                    renderItem = Items.SNOWBALL,
+                    // Bedrock's `snowballpoof` maps to the vanilla snowball
+                    // impact particle, not a generic item-fragment particle.
+                    hitParticle = ParticleTypes.ITEM_SNOWBALL,
+                    trailParticleId = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "everlasting_winter_wake_particle"),
+                    trailIntervalTicks = 6,
+                    fuseMinTicks = 60,
+                    fuseMaxTicks = 60,
+                )
+                "leaves_knife" -> Profile(
+                    damage = 6.0f,
+                    gravity = 0.03,
+                    airInertia = 1.1f,
+                    waterInertia = 1.1f,
+                    maxLifetime = Int.MAX_VALUE,
+                    knockback = true,
+                    renderItem = null,
+                    hitSound = SoundEvents.AZALEA_LEAVES_BREAK,
+                    hitGroundSound = SoundEvents.AZALEA_LEAVES_BREAK,
+                )
+                "levitation_cloud" -> Profile(
+                    damage = 4.0f,
+                    gravity = 0.0,
+                    airInertia = 1.0f,
+                    waterInertia = 1.0f,
+                    maxLifetime = Int.MAX_VALUE,
+                    knockback = true,
+                    reflectOnHurt = true,
+                    effect = MobEffects.LEVITATION,
+                    effectTicks = 100,
+                    effectAmplifier = 1,
+                    renderItem = Items.SNOWBALL,
+                    hitSound = SoundEvents.SHULKER_BULLET_HIT,
+                    fuseMinTicks = 60,
+                    fuseMaxTicks = 60,
+                )
+                "poison_powder" -> Profile(
+                    damage = 3.0f,
+                    gravity = 0.1,
+                    airInertia = 1.01f,
+                    waterInertia = 1.01f,
+                    maxLifetime = Int.MAX_VALUE,
+                    knockback = true,
+                    poisonTicks = 100,
+                    poisonAmplifier = 0,
+                    renderItem = null,
+                    trailParticleId = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "poison_spit_particle"),
+                )
+                "soul_fireball" -> Profile(
+                    damage = 6.0f,
+                    gravity = 0.0,
+                    airInertia = 1.0f,
+                    waterInertia = 1.0f,
+                    maxLifetime = Int.MAX_VALUE,
+                    maxTravelDistance = 15.0,
+                    ignite = true,
+                    explosionPower = 2.0f,
+                    explosionInteraction = Level.ExplosionInteraction.MOB,
+                    explodeOnEntityHit = false,
+                    explodeOnBlockHit = false,
+                    destroyOnEntityHit = false,
+                    stopAfterEntityHit = false,
+                    reflectOnHurt = false,
+                    renderItem = Items.SNOWBALL,
+                    fuseMinTicks = 60,
+                    fuseMaxTicks = 60,
+                )
                 "angel_purification_blade" -> Profile(
                     damage = 7.0f,
                     gravity = 0.0,

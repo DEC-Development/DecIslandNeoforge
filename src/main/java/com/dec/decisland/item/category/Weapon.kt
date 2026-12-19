@@ -14,7 +14,9 @@ import com.dec.decisland.item.custom.*
 import com.dec.decisland.entity.ModEntities
 import com.dec.decisland.entity.GeneratedMobs
 import com.dec.decisland.entity.projectile.BedrockSpecialProjectile
+import com.dec.decisland.entity.projectile.FrozenBallProjectile
 import com.dec.decisland.item.custom.dart.Dart
+import com.dec.decisland.network.Networking
 import com.dec.decisland.item.gun.EverlastingWinterFlintlock
 import com.dec.decisland.item.gun.Flintlock
 import com.dec.decisland.item.gun.FlintlockBullet
@@ -40,11 +42,15 @@ import com.dec.decisland.item.compat.sword
 import com.dec.decisland.item.compat.useCooldown
 import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.effect.MobEffect
+import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items.STICK
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.component.Unbreakable
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.neoforged.neoforge.registries.DeferredItem
 import java.util.function.Function
 import java.util.function.Supplier
@@ -166,12 +172,35 @@ object Weapon {
         cooldown: Float,
         tags: List<TagKey<Item>> = staffWeaponTags,
         lifetimeTicks: Int = 200,
+        spawnVerticalOffset: Double = 0.0,
+        spawnForwardOffset: Double = 0.9,
+        launchPower: Double = 0.18,
+        spawnParticleId: ResourceLocation? = null,
+        despawnParticleId: ResourceLocation? = null,
+        castSound: net.minecraft.sounds.SoundEvent = SoundEvents.AMETHYST_BLOCK_BREAK,
+        enchantability: Int = 15,
         entityFactory: (net.minecraft.server.level.ServerLevel) -> net.minecraft.world.entity.Mob,
         lang: Map<String, String>,
+        spawnEffects: (net.minecraft.world.entity.Mob) -> Unit = {},
     ): DeferredItem<Item> = ModItems.registerItem(
         ItemConfig.Builder(name, lang)
-            .func { properties -> BedrockSummonWeapon(properties, manaCost, entityFactory, lifetimeTicks, (cooldown * 20.0f).toInt()) }
-            .props { Item.Properties().stacksTo(1).durability(durability).useCooldown(cooldown).enchantable(15) }
+            .func { properties ->
+                BedrockSummonWeapon(
+                    properties,
+                    manaCost,
+                    entityFactory,
+                    lifetimeTicks,
+                    (cooldown * 20.0f).toInt(),
+                    spawnVerticalOffset,
+                    spawnForwardOffset,
+                    launchPower,
+                    spawnParticleId,
+                    despawnParticleId,
+                    castSound,
+                    spawnEffects,
+                )
+            }
+            .props { Item.Properties().stacksTo(1).durability(durability).useCooldown(cooldown).enchantable(enchantability) }
             .tags(tags)
             .modelTemplate(ModelTemplates.FLAT_HANDHELD_ITEM)
             .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
@@ -183,6 +212,17 @@ object Weapon {
         variant: String? = null,
     ): (net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack) -> net.minecraft.world.entity.projectile.Projectile =
         { level, owner, stack -> BedrockSpecialProjectile.create(level, owner, stack, entityType.get(), variant) }
+
+    private fun bedrockShot(
+        entityType: Supplier<net.minecraft.world.entity.EntityType<BedrockSpecialProjectile>>,
+        power: Float,
+        inaccuracy: Float,
+    ): BedrockConfiguredProjectileItem.Shot =
+        BedrockConfiguredProjectileItem.Shot(
+            factory = { level, owner, stack -> BedrockSpecialProjectile.create(level, owner, stack, entityType.get()) },
+            power = power,
+            inaccuracy = inaccuracy,
+        )
 
     @JvmField
     val AMETHYST_DART: DeferredItem<Item> = registerDart(ModDarts.AMETHYST_DART)
@@ -469,6 +509,73 @@ object Weapon {
     @JvmField val SPIDER_STAFF = configuredSummon("spider_staff", 1.0f, 34, 0.4f, lifetimeTicks = 160, entityFactory = { GeneratedMobs.FRIENDLY_SPIDER.get().create(it)!! }, lang = mapOf("en_us" to "Spider Staff", "zh_cn" to "蜘蛛法杖"))
     @JvmField val WOODEN_ENCHANT_BOOK = configuredSummon("wooden_enchant_book", 5.0f, 189, 1.0f, tags = magicBookWeaponTags, entityFactory = { GeneratedMobs.GHOST_WOODEN_SWORD.get().create(it)!! }, lang = mapOf("en_us" to "Wooden Enchant Book", "zh_cn" to "木制附魔书"))
 
+    @JvmField val BOMBER_BULLET: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("bomber_bullet", mapOf("en_us" to "Bomber Bullet", "zh_cn" to "轰炸弹"))
+            .props { Item.Properties().stacksTo(64) }
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+    @JvmField val BOMBER: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("bomber", mapOf("en_us" to "Bomber", "zh_cn" to "轰炸者"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> List(3) { bedrockShot(ModEntities.FAKE_FIREBALL, 3.0f, 5.0f) } },
+                    cooldownTicks = 40,
+                    consumeSelf = false,
+                    durabilityCost = 1,
+                    findAmmo = { player ->
+                        when {
+                            player.offhandItem.`is`(BOMBER_BULLET.get()) -> player.offhandItem
+                            else -> player.inventory.items.firstOrNull { it.`is`(BOMBER_BULLET.get()) }
+                        }
+                    },
+                    consumeAmmo = true,
+                    beforeLaunch = { level, player ->
+                        Networking.sendBedrockEmitterToNearby(
+                            level,
+                            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "flintlock_smoke_particle"),
+                            player.eyePosition.add(player.getViewVector(0.0f)),
+                            64.0,
+                            2,
+                        )
+                    },
+                    afterLaunch = { _, player ->
+                        if (player is net.minecraft.server.level.ServerPlayer) {
+                            Networking.sendRecoil(player, 2.0f, 0.0f)
+                        }
+                    },
+                    launchSound = SoundEvents.GENERIC_EXPLODE.value(),
+                )
+            }
+            .props { Item.Properties().stacksTo(1).durability(352).useCooldown(2.0f).enchantable(10) }
+            .tags(gunWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_HANDHELD_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField val GHOST_SUMMONER = configuredSummon(
+        "ghost_summoner",
+        10.0f,
+        2144,
+        0.2f,
+        lifetimeTicks = 200,
+        spawnVerticalOffset = 1.6,
+        spawnForwardOffset = 1.3,
+        launchPower = 1.0,
+        spawnParticleId = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "summon_staff_spawn"),
+        despawnParticleId = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "summon_staff_spawn_disappear"),
+        enchantability = 27,
+        entityFactory = { GeneratedMobs.FRIENDLY_LITTLE_SOUL.get().create(it)!! },
+        spawnEffects = { mob ->
+            mob.addEffect(MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 5))
+            mob.addEffect(MobEffectInstance(MobEffects.INVISIBILITY, 140, 0))
+        },
+        lang = mapOf("en_us" to "Ghost Summoner", "zh_cn" to "唤魂者"),
+    )
+
     @JvmField
     val FLINTLOCK_BULLET: DeferredItem<Item> = ModItems.registerItem(
         ItemConfig.Builder("flintlock_bullet")
@@ -493,6 +600,136 @@ object Weapon {
     val FROZEN_BALL: DeferredItem<Item> = ModItems.registerItem(
         ItemConfig.Builder("frozen_ball")
             .func(::FrozenBall)
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val DRAGON_FIREBALL_BY_PLAYER: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("dragon_fireball_by_player", mapOf("en_us" to "Dragon Fireball", "zh_cn" to "龙息弹"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> listOf(bedrockShot(ModEntities.DRAGON_FIREBALL_BY_PLAYER, 1.3f, 10.0f)) },
+                    cooldownTicks = 60,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(3.0f) }
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val GRAPESHOT_FROZEN_BALL: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("grapeshot_frozen_ball", mapOf("en_us" to "Grapeshot Frozen Ball", "zh_cn" to "霰弹冰霜魔法球"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ ->
+                        listOf(
+                            BedrockConfiguredProjectileItem.Shot(
+                                factory = { level, player, stack ->
+                                    FrozenBallProjectile(level, player, ItemStack(FROZEN_BALL.get())).also {
+                                        val view = player.getViewVector(0.0f)
+                                        val position = player.eyePosition.add(view.scale(1.5))
+                                        it.setPos(position.x, position.y, position.z)
+                                    }
+                                },
+                                power = 1.9f,
+                                inaccuracy = 3.0f,
+                            ),
+                        ) + List(5) { bedrockShot(ModEntities.FROZEN_BALL_INACCURATED, 1.8f, 40.0f) }
+                    },
+                    cooldownTicks = 20,
+                    beforeLaunch = { level, player ->
+                        Networking.sendBedrockEmitterToNearby(
+                            level,
+                            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "everlasting_winter_seep_particle"),
+                            player.position(),
+                            64.0,
+                            6,
+                        )
+                    },
+                    launchSound = SoundEvents.SNOW_GOLEM_SHOOT,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(1.0f) }
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val LEAVES_KNIFE: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("leaves_knife", mapOf("en_us" to "Leaves Knife", "zh_cn" to "绿叶飞刀"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> listOf(bedrockShot(ModEntities.LEAVES_KNIFE, 1.9f, 10.0f)) },
+                    cooldownTicks = 10,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(0.5f) }
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val LEVITATION_CLOUD: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("levitation_cloud", mapOf("en_us" to "Levitation Cloud", "zh_cn" to "悬浮云"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> listOf(bedrockShot(ModEntities.LEVITATION_CLOUD, 0.75f, 15.0f)) },
+                    cooldownTicks = 40,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(2.0f) }
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val POISON_BAG: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("poison_bag", mapOf("en_us" to "Poison Bag", "zh_cn" to "毒囊"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> List(20) { bedrockShot(ModEntities.POISON_POWDER, 0.9f, 20.0f) } },
+                    cooldownTicks = 50,
+                    beforeLaunch = { level, player ->
+                        level.playSound(null, player.x, player.y, player.z, SoundEvents.SNOW_GOLEM_SHOOT, SoundSource.PLAYERS, 1.0f, 1.0f)
+                    },
+                    launchSound = null,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(2.5f) }
+            .tags(sundriesThrownWeaponTags)
+            .modelTemplate(ModelTemplates.FLAT_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)
+            .build(),
+    )
+
+    @JvmField
+    val SOUL_FIREBALL: DeferredItem<Item> = ModItems.registerItem(
+        ItemConfig.Builder("soul_fireball", mapOf("en_us" to "Soul Fireball", "zh_cn" to "灵魂烈焰弹"))
+            .func { properties ->
+                BedrockConfiguredProjectileItem(
+                    properties,
+                    shots = { _, _, _ -> listOf(bedrockShot(ModEntities.SOUL_FIREBALL, 1.3f, 15.0f)) },
+                    cooldownTicks = 30,
+                )
+            }
+            .props { Item.Properties().stacksTo(64).useCooldown(1.5f) }
             .tags(sundriesThrownWeaponTags)
             .modelTemplate(ModelTemplates.FLAT_ITEM)
             .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB)

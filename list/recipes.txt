@@ -10,6 +10,7 @@ blast_furnace_emerald_dagger
 blast_furnace_golden_dagger
 blast_furnace_steel_battleaxe
 blast_furnace_steel_dagger
+bomber_bullet
 copper_battleaxe
 copper_dagger
 coral_axe
@@ -19,6 +20,7 @@ crab_leg_cooked_from_campfire_cooking
 crab_leg_cooked_from_smelting
 crab_leg_cooked_from_smoking
 diamond_dagger
+dragon_fireball_by_player
 emerald_axe
 emerald_dagger
 emerald_pickaxe
@@ -37,6 +39,7 @@ furnace_golden_dagger
 furnace_steel_battleaxe
 furnace_steel_dagger
 ghost_dagger
+ghost_summoner
 ghost_sword
 glass_axe
 glass_pickaxe
@@ -45,13 +48,16 @@ growth
 iron_dagger
 lapis_dagger
 leaves_dagger
+leaves_knife
 leek_cooked_from_campfire_cooking
 leek_cooked_from_smelting
 leek_cooked_from_smoking
+levitation_cloud
 netherite_dagger
 perch_cooked_from_campfire_cooking
 perch_cooked_from_smelting
 perch_cooked_from_smoking
+poison_bag
 rice
 rice_wine
 slime_axe

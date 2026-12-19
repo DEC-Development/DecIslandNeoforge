@@ -88,6 +88,89 @@ object WeaponRecipes {
     fun build(context: RecipeContext) {
         RecipeDsl.save(
             context,
+            com.dec.decisland.datagen.RecipeProvider.ShapelessRecipeConfig.Builder("bomber_bullet")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.BOMBER_BULLET.get())
+                .count(3)
+                .require(Items.FIRE_CHARGE)
+                .require(Items.BLAZE_POWDER)
+                .unlockedBy(Items.FIRE_CHARGE)
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
+            com.dec.decisland.datagen.RecipeProvider.ShapelessRecipeConfig.Builder("dragon_fireball_by_player")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.DRAGON_FIREBALL_BY_PLAYER.get())
+                .count(2)
+                .require(Material.ENDER_BREATH.get())
+                .require(Items.FIRE_CHARGE)
+                .unlockedBy(Material.ENDER_BREATH.get())
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
+            ShapedRecipeConfig.Builder("ghost_summoner")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.GHOST_SUMMONER.get())
+                .pattern(
+                    " AB",
+                    " XA",
+                    "X  ",
+                )
+                .define('X', Material.ICE_ROD.get())
+                .define('A', Material.GHOST_INGOT.get())
+                .define('B', Material.ICE_HEART.get())
+                .unlockedBy(Material.GHOST_INGOT.get())
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
+            ShapedRecipeConfig.Builder("leaves_knife")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.LEAVES_KNIFE.get())
+                .count(16)
+                .pattern(
+                    "X",
+                    "A",
+                )
+                .define('X', ItemTags.LOGS)
+                .define('A', Material.EYE_OF_NATURE.get())
+                .unlockedBy(Material.EYE_OF_NATURE.get())
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
+            ShapedRecipeConfig.Builder("levitation_cloud")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.LEVITATION_CLOUD.get())
+                .count(3)
+                .pattern(
+                    "X ",
+                    "# ",
+                )
+                .define('X', Items.SHULKER_SHELL)
+                .define('#', Items.POTION)
+                .unlockedBy(Items.SHULKER_SHELL)
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
+            ShapedRecipeConfig.Builder("poison_bag")
+                .category(RecipeCategory.COMBAT)
+                .result(Weapon.POISON_BAG.get())
+                .count(2)
+                .pattern(
+                    "A",
+                    "X",
+                )
+                .define('A', Material.POISON_GLAND.get())
+                .define('X', Items.LEATHER)
+                .unlockedBy(Material.POISON_GLAND.get())
+                .build(),
+        )
+        RecipeDsl.save(
+            context,
             daggerRecipe("wooden_dagger", Weapon.WOODEN_DAGGER.get(), RecipeIngredient.tag(ItemTags.PLANKS), Items.STICK),
         )
         RecipeDsl.save(

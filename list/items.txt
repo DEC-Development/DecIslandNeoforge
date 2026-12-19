@@ -73,6 +73,8 @@ blue_gem_ore
 blue_ice_brick_block
 blue_jellyfish
 blue_of_the_sea
+bomber
+bomber_bullet
 bone_sword
 book_of_deep
 boomber_mask
@@ -170,6 +172,7 @@ dirt_ghost_block
 dirt_helmet
 dirt_leggings
 dolphin_mask
+dragon_fireball_by_player
 drowned_mask
 dust_destroyer
 dust_ring
@@ -251,6 +254,7 @@ fan_flower
 fang_mace
 farmer_hat
 final_crystal_nucleus
+fire_heart
 fire_ring
 firefly_bottle
 flare_magic_book
@@ -295,6 +299,7 @@ ghost_flintlock
 ghost_ice
 ghost_ingot
 ghost_sickle
+ghost_summoner
 ghost_sword
 giant_bat_wings
 giant_ivy
@@ -324,6 +329,7 @@ golden_dagger
 golden_fence_block
 golden_lamp
 golden_staff
+grapeshot_frozen_ball
 gray_shoes
 growth
 guardian_elder_mask
@@ -416,12 +422,14 @@ lava_sword
 leaves_dagger
 leaves_flower
 leaves_golem_mask
+leaves_knife
 leek
 leek_cooked
 leek_seeds
 lester_clothes
 lester_pants
 lester_shoes
+levitation_cloud
 light_obsidian
 lightning_stone
 lightning_summoner
@@ -506,6 +514,7 @@ pink_jellyfish
 pirate_bullet_bag
 plain_tower_summoner
 player_ghost_mask
+poison_bag
 poison_dart
 poison_fish
 poison_gland
@@ -593,6 +602,7 @@ solidified_lava_block
 soul
 soul_blaze_mask
 soul_blaze_rod
+soul_fireball
 soul_key
 soul_skeleton_mask
 soul_soil_diamond_ore
@@ -659,6 +669,7 @@ sword_fish
 sword_of_deep
 sword_of_guard
 sword_of_halloween
+tear_from_dream
 the_blade
 the_imperial_sword
 thin_rope_block

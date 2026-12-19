@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item
 import net.neoforged.neoforge.registries.DeferredItem
 import java.util.function.Function
 import java.util.function.Supplier
+import net.minecraft.world.entity.EquipmentSlot
 
 object Accessory {
     @JvmField
@@ -98,6 +99,18 @@ object Accessory {
     @JvmField
     val ENDER_RING: DeferredItem<Item> =
         registerAccessory("ender_ring", cooldownBonus = CooldownBonus(WeaponCooldownCategory.MISSILE, 7.0f))
+
+    @JvmField
+    val FIRE_HEART: DeferredItem<Item> = registerAccessory(
+        "fire_heart",
+        cooldownBonus = CooldownBonus(WeaponCooldownCategory.KATANA, 6.0f),
+    )
+
+    @JvmField
+    val TEAR_FROM_DREAM: DeferredItem<Item> = registerAccessory(
+        "tear_from_dream",
+        cooldownBonus = CooldownBonus(WeaponCooldownCategory.STAFF, 8.0f),
+    )
 
     @JvmField
     val HERB_BAG: DeferredItem<Item> =

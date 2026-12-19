@@ -1,6 +1,8 @@
 package com.dec.decisland.item.custom.accessory
 
-import net.minecraft.core.particles.ParticleTypes
+import com.dec.decisland.DecIsland
+import com.dec.decisland.network.Networking
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
@@ -18,27 +20,12 @@ class HeartRingItem(properties: Properties) : Item(properties), AccessoryProcIte
             player.addEffect(MobEffectInstance(MobEffects.DAMAGE_BOOST, 100, 0))
         }
 
-        serverLevel.sendParticles(
-            ParticleTypes.HEART,
-            player.x,
-            player.y + 1.0,
-            player.z,
-            6,
-            0.35,
-            0.2,
-            0.35,
-            0.01,
-        )
-        serverLevel.sendParticles(
-            ParticleTypes.ENCHANT,
-            player.x,
-            player.y + 1.0,
-            player.z,
-            12,
-            0.4,
-            0.25,
-            0.4,
-            0.02,
+        Networking.sendBedrockEmitterToNearby(
+            serverLevel,
+            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "blood_spore_sweep_particle"),
+            player.position(),
+            64.0,
+            2,
         )
     }
 }

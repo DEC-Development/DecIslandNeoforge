@@ -67,6 +67,38 @@ object ModClientEvents {
         EntityRenderers.register(ModEntities.FROZEN_BALL.get()) { context ->
             ThrownItemRenderer(context, 1.2f, false)
         }
+        EntityRenderers.register(ModEntities.FAKE_FIREBALL.get()) { context ->
+            BedrockSpriteProjectileRenderer(
+                context,
+                ResourceLocation.fromNamespaceAndPath("minecraft", "textures/item/fire_charge.png"),
+                0.35f,
+            )
+        }
+        EntityRenderers.register(ModEntities.DRAGON_FIREBALL_BY_PLAYER.get()) { context ->
+            BedrockSpriteProjectileRenderer(context, itemTexture("dragon_fireball_by_player"), 0.35f)
+        }
+        EntityRenderers.register(ModEntities.FROZEN_BALL_INACCURATED.get()) { context ->
+            BedrockSpriteProjectileRenderer(context, itemTexture("frozen_ball"), 0.35f)
+        }
+        EntityRenderers.register(ModEntities.LEAVES_KNIFE.get()) { context ->
+            BedrockProjectileRenderer<BedrockSpecialProjectile>(
+                context,
+                ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/models/entity/dart.geometry.json"),
+                ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "bedrock/animations/entity/facing.animation.json"),
+                "animation.facing.direct",
+                itemTexture("leaves_knife"),
+                1.0f,
+                useEnergySwirl = false,
+                renderWithoutCulling = true,
+            )
+        }
+        EntityRenderers.register(ModEntities.LEVITATION_CLOUD.get()) { context ->
+            BedrockSpriteProjectileRenderer(context, itemTexture("levitation_cloud"), 0.35f)
+        }
+        EntityRenderers.register(ModEntities.POISON_POWDER.get(), ::EmptyRenderer)
+        EntityRenderers.register(ModEntities.SOUL_FIREBALL.get()) { context ->
+            BedrockSpriteProjectileRenderer(context, itemTexture("soul_fireball"), 0.35f)
+        }
         EntityRenderers.register(ModEntities.MIND_CONTROLLER.get()) { context ->
             ThrownItemRenderer(context, 1.15f, false)
         }

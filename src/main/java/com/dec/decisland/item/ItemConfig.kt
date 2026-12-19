@@ -7,6 +7,7 @@ import net.minecraft.data.models.model.ModelTemplates
 import net.minecraft.tags.TagKey
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Item
+import net.minecraft.world.entity.EquipmentSlot
 import java.util.function.Function
 import java.util.function.Supplier
 
@@ -17,6 +18,7 @@ class ItemConfig private constructor(builder: Builder) {
         MAGIC_BOOK,
         STAFF,
         MISSILE,
+        KATANA,
     }
 
     @JvmField

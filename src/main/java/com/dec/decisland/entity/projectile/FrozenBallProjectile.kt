@@ -1,12 +1,10 @@
 package com.dec.decisland.entity.projectile
 
-import com.dec.decisland.DecIsland
 import com.dec.decisland.entity.ModEntities
 import com.dec.decisland.item.category.Weapon
 import com.dec.decisland.network.Networking
-import net.minecraft.core.particles.ItemParticleOption
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
@@ -20,6 +18,8 @@ import net.minecraft.world.phys.HitResult
 
 class FrozenBallProjectile(entityType: EntityType<FrozenBallProjectile>, level: Level) :
     CustomInertiaProjectile(entityType, level) {
+    private var fuseTicksRemaining = 60
+
     constructor(level: Level, owner: LivingEntity, item: ItemStack) : this(ModEntities.FROZEN_BALL.get(), level) {
         setOwner(owner)
         setItem(item.copyWithCount(1))
@@ -33,15 +33,38 @@ class FrozenBallProjectile(entityType: EntityType<FrozenBallProjectile>, level: 
     override fun getDefaultItem(): Item = Weapon.FROZEN_BALL.get()
 
     override fun tick() {
+        if (!level().isClientSide && fuseTicksRemaining > 0) {
+            fuseTicksRemaining--
+            if (fuseTicksRemaining == 0) {
+                discard()
+                return
+            }
+        }
         super.tick()
-        val serverLevel = level() as? ServerLevel ?: return
-        Networking.sendBedrockEmitterToNearby(serverLevel, TRAIL_PARTICLE_ID, position(), 64.0, 2)
+        // The Bedrock behavior animation controller emits one wake particle
+        // on every entity tick (the inaccurate variant uses its own 0.3 s
+        // timer and is handled by BedrockSpecialProjectile's interval).
+        if (!level().isClientSide && isAlive) {
+            val serverLevel = level() as? ServerLevel ?: return
+            Networking.sendBedrockEmitterToNearby(
+                serverLevel,
+                ResourceLocation.fromNamespaceAndPath(
+                    com.dec.decisland.DecIsland.MOD_ID,
+                    "everlasting_winter_wake_particle",
+                ),
+                position(),
+                64.0,
+                2,
+            )
+        }
     }
 
     override fun onHitEntity(result: EntityHitResult) {
         super.onHitEntity(result)
         val entity: Entity = result.entity
         entity.hurt(damageSources().thrown(this, getOwner()), 5.0f)
+        spawnHitParticles()
+        discard()
     }
 
     override fun onHit(result: HitResult) {
@@ -50,9 +73,15 @@ class FrozenBallProjectile(entityType: EntityType<FrozenBallProjectile>, level: 
             return
         }
 
+        if (level() !is ServerLevel) return
+        spawnHitParticles()
+        discard()
+    }
+
+    private fun spawnHitParticles() {
         val serverLevel = level() as? ServerLevel ?: return
         serverLevel.sendParticles(
-            ItemParticleOption(ParticleTypes.ITEM, ItemStack(Items.SNOWBALL)),
+            ParticleTypes.ITEM_SNOWBALL,
             x,
             y,
             z,
@@ -62,7 +91,6 @@ class FrozenBallProjectile(entityType: EntityType<FrozenBallProjectile>, level: 
             0.15,
             0.0,
         )
-        discard()
     }
 
     override fun getDefaultGravity(): Double = 0.0
@@ -73,8 +101,4 @@ class FrozenBallProjectile(entityType: EntityType<FrozenBallProjectile>, level: 
     override val waterInertia: Float
         get() = 1.0f
 
-    companion object {
-        private val TRAIL_PARTICLE_ID: ResourceLocation =
-            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "everlasting_winter_wake_particle")
-    }
 }

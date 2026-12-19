@@ -180,6 +180,34 @@ object ModEntities {
         }
 
     @JvmField
+    val FAKE_FIREBALL: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("fake_fireball")
+
+    @JvmField
+    val DRAGON_FIREBALL_BY_PLAYER: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("dragon_fireball_by_player")
+
+    @JvmField
+    val FROZEN_BALL_INACCURATED: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("frozen_ball_inaccurated")
+
+    @JvmField
+    val LEAVES_KNIFE: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("leaves_knife", width = 0.25f, height = 0.25f)
+
+    @JvmField
+    val LEVITATION_CLOUD: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("levitation_cloud")
+
+    @JvmField
+    val POISON_POWDER: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("poison_powder", width = 0.1f, height = 0.1f)
+
+    @JvmField
+    val SOUL_FIREBALL: Supplier<EntityType<BedrockSpecialProjectile>> =
+        registerSpecialProjectile("soul_fireball")
+
+    @JvmField
     val MIND_CONTROLLER: Supplier<EntityType<MindControllerProjectile>> =
         registerEntity("mind_controller", { type, level -> MindControllerProjectile(type, level) }, MobCategory.MISC) {
             sized(0.25f, 0.25f).clientTrackingRange(64).updateInterval(1)

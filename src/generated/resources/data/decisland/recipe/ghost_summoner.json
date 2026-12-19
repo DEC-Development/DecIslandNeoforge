@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:ghost_ingot"
+    },
+    "B": {
+      "item": "decisland:ice_heart"
+    },
+    "X": {
+      "item": "decisland:ice_rod"
+    }
+  },
+  "pattern": [
+    " AB",
+    " XA",
+    "X  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ghost_summoner"
+  }
+}

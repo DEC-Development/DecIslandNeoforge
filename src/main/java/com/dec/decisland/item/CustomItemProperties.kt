@@ -1,9 +1,12 @@
 package com.dec.decisland.item
 
+import net.minecraft.world.entity.EquipmentSlot
+
 class CustomItemProperties private constructor(builder: Builder) {
     data class CooldownBonus(
         val category: ItemConfig.WeaponCooldownCategory,
         val ticksPerFourTicks: Float,
+        val slot: EquipmentSlot = EquipmentSlot.OFFHAND,
     )
 
     @JvmField
@@ -13,12 +16,13 @@ class CustomItemProperties private constructor(builder: Builder) {
     val compostableChance: Float = builder.compostableChance
 
     @JvmField
-    val accessoryCooldownBonus: CooldownBonus? = builder.accessoryCooldownBonus
+    val accessoryCooldownBonuses: List<CooldownBonus> = builder.accessoryCooldownBonuses
+    val accessoryCooldownBonus: CooldownBonus? = accessoryCooldownBonuses.firstOrNull()
 
     class Builder {
         internal var burnTime: Int = 0
         internal var compostableChance: Float = 0.0f
-        internal var accessoryCooldownBonus: CooldownBonus? = null
+        internal var accessoryCooldownBonuses: List<CooldownBonus> = emptyList()
 
         fun burnTime(burnTime: Int): Builder = apply {
             this.burnTime = burnTime
@@ -29,7 +33,11 @@ class CustomItemProperties private constructor(builder: Builder) {
         }
 
         fun accessoryCooldownBonus(accessoryCooldownBonus: CooldownBonus?): Builder = apply {
-            this.accessoryCooldownBonus = accessoryCooldownBonus
+            this.accessoryCooldownBonuses = accessoryCooldownBonus?.let(::listOf) ?: emptyList()
+        }
+
+        fun accessoryCooldownBonuses(accessoryCooldownBonuses: List<CooldownBonus>): Builder = apply {
+            this.accessoryCooldownBonuses = accessoryCooldownBonuses
         }
 
         fun build(): CustomItemProperties = CustomItemProperties(this)

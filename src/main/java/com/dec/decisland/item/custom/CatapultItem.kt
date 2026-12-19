@@ -2,6 +2,7 @@ package com.dec.decisland.item.custom
 
 import com.dec.decisland.entity.ModEntities
 import com.dec.decisland.entity.projectile.BedrockSpecialProjectile
+import com.dec.decisland.entity.projectile.shootFromRotationAtBedrockSpeed
 import com.dec.decisland.item.category.Material
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
@@ -25,7 +26,7 @@ class CatapultItem(properties: Properties) : Item(properties) {
             ModEntities.BULLET_BY_CATAPULT_NORMAL.get()
         }
         val projectile = BedrockSpecialProjectile.create(serverLevel, player, stack, entityType)
-        projectile.shootFromRotation(player, player.xRot, player.yRot, 0.0f, 0.9f, 3.0f)
+        projectile.shootFromRotationAtBedrockSpeed(player, player.xRot, player.yRot, 0.0f, 0.9f, 3.0f)
         serverLevel.addFreshEntity(projectile)
         if (!player.abilities.instabuild) ammo.second.shrink(1)
         stack.hurtAndBreak(1, player, if (usedHand == InteractionHand.MAIN_HAND) net.minecraft.world.entity.EquipmentSlot.MAINHAND else net.minecraft.world.entity.EquipmentSlot.OFFHAND)

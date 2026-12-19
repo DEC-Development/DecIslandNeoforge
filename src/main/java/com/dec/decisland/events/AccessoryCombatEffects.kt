@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel
 import com.dec.decisland.tag.ModItemTags
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemCooldowns
 import net.minecraft.world.item.ItemStack
@@ -107,6 +108,7 @@ object AccessoryCombatEffects {
             stack.hasAllTags(ModItemTags.RANGE_WEAPON, ModItemTags.CATAPULT) -> WeaponCooldownCategory.CATAPULT
             stack.hasAllTags(ModItemTags.MAGIC_WEAPON, ModItemTags.MAGIC_BOOK) -> WeaponCooldownCategory.MAGIC_BOOK
             stack.hasAllTags(ModItemTags.MAGIC_WEAPON, ModItemTags.STAFF) -> WeaponCooldownCategory.STAFF
+            stack.`is`(ModItemTags.KATANA) -> WeaponCooldownCategory.KATANA
             stack.`is`(ModItemTags.THROWN_WEAPON) -> WeaponCooldownCategory.MISSILE
             else -> null
         }
@@ -180,17 +182,22 @@ object AccessoryCombatEffects {
                 }
 
                 val path = itemPath(stack)
-                val bonus = ItemConfig.getConfigByRegisteredName(path)?.customProp?.accessoryCooldownBonus ?: return@mapNotNull null
-                if (bonus.category != category) {
-                    return@mapNotNull null
-                }
-
-                EquippedAccessory(hand, stack, bonus)
+                val bonuses = ItemConfig.getConfigByRegisteredName(path)?.customProp?.accessoryCooldownBonuses ?: return@mapNotNull emptyList()
+                bonuses.filter { it.category == category && isEquippedInRequiredSlot(player, hand, it.slot) }
+                    .map { bonus -> EquippedAccessory(hand, stack, bonus) }
             }
+            .flatten()
             .maxByOrNull { it.bonus.ticksPerFourTicks }
 
     private fun ItemStack.hasAllTags(vararg tags: net.minecraft.tags.TagKey<net.minecraft.world.item.Item>): Boolean =
         tags.all(this::`is`)
 
     private fun itemPath(stack: ItemStack): String = BuiltInRegistries.ITEM.getKey(stack.item).path
+
+    private fun isEquippedInRequiredSlot(player: Player, hand: InteractionHand, slot: EquipmentSlot): Boolean =
+        when (slot) {
+            EquipmentSlot.OFFHAND -> hand == InteractionHand.OFF_HAND
+            EquipmentSlot.MAINHAND -> hand == InteractionHand.MAIN_HAND
+            else -> player.getItemBySlot(slot).item == player.getItemInHand(hand).item
+        }
 }

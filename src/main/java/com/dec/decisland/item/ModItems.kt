@@ -296,6 +296,9 @@ object ModItems {
             ItemConfig.Builder("time_compass", mapOf("en_us" to "Time Compass", "zh_cn" to "时间指针"))
                     .func(::TimeCompassItem)
                     .props { Item.Properties().stacksTo(1) }
+                    .customProp(CustomItemProperties.Builder()
+                            .accessoryCooldownBonus(CustomItemProperties.CooldownBonus(ItemConfig.WeaponCooldownCategory.STAFF, 6.0f))
+                            .build())
                     .modelTemplate(ModelTemplates.FLAT_ITEM)
                     .creativeTab(ModCreativeModeTabs.DECISLAND_ACCESSORIES_TAB)
                     .build()

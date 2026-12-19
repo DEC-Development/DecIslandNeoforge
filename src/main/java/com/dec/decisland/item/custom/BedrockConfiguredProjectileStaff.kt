@@ -1,5 +1,6 @@
 package com.dec.decisland.item.custom
 
+import com.dec.decisland.entity.projectile.shootFromRotationAtBedrockSpeed
 import com.dec.decisland.item.compat.asEquipmentSlot
 import com.dec.decisland.mana.ManaManager
 import net.minecraft.server.level.ServerLevel
@@ -27,7 +28,7 @@ class BedrockConfiguredProjectileStaff(
         if (source !is Player) return
         launchPowers.forEach { launchPower ->
             val projectile = projectileFactory(serverLevel, source, stack)
-            projectile.shootFromRotation(source, source.xRot, source.yRot, 0.0f, launchPower, inaccuracy)
+            projectile.shootFromRotationAtBedrockSpeed(source, source.xRot, source.yRot, 0.0f, launchPower, inaccuracy)
             serverLevel.addFreshEntity(projectile)
         }
         ManaManager.reduceMana(source, manaCost)

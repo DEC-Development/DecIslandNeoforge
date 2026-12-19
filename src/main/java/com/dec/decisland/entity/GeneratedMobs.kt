@@ -699,7 +699,7 @@ object GeneratedMobs {
             DeferredSpawnEggItem(Supplier { FIRE_STORM.get() }, 12684066, 16764480, Item.Properties())
         })
 
-    private val CFG_FRIENDLY_LITTLE_SOUL = MobConfig("friendly_little_soul", health = 8.0, speed = 0.200, attackDamage = 4.0, followRange = 64.0, knockbackResistance = 0.00, xp = 5, fireImmune = false, undead = false, water = false, friendly = false, melee = true, rangedInterval = 40, targets = listOf("player"))
+    private val CFG_FRIENDLY_LITTLE_SOUL = MobConfig("friendly_little_soul", health = 8.0, speed = 0.200, attackDamage = 4.0, followRange = 64.0, knockbackResistance = 0.00, xp = 5, fireImmune = false, undead = false, water = false, friendly = true, melee = true, rangedInterval = 40, targets = listOf("monster"))
 
     @JvmField
     val FRIENDLY_LITTLE_SOUL: Supplier<EntityType<BedrockMob>> =

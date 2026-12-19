@@ -1,6 +1,7 @@
 package com.dec.decisland.item.custom
 
 import com.dec.decisland.entity.projectile.EnergyBall
+import com.dec.decisland.entity.projectile.shootFromRotationAtBedrockSpeed
 import com.dec.decisland.mana.ManaManager
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
@@ -20,7 +21,7 @@ class BedrockConfiguredWeapon(
     override fun shoot(attackCounter: Int, serverLevel: ServerLevel, source: LivingEntity, stack: ItemStack) {
         if (source is Player) {
             val projectile = EnergyBall(serverLevel, source, stack)
-            projectile.shootFromRotation(source, source.xRot, source.yRot, 0.0f, velocity, inaccuracy)
+            projectile.shootFromRotationAtBedrockSpeed(source, source.xRot, source.yRot, 0.0f, velocity, inaccuracy)
             if (serverLevel.addFreshEntity(projectile)) {
                 ManaManager.reduceMana(source, manaCost)
             }

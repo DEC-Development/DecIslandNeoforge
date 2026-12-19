@@ -56,6 +56,18 @@ open class BedrockMob(
 
     override fun fireImmune(): Boolean = cfg.fireImmune || super.fireImmune()
 
+    override fun tick() {
+        super.tick()
+        SummonedMobSupport.tick(this)
+    }
+
+    override fun canAttack(target: LivingEntity): Boolean {
+        if (cfg.friendly && (target is Player || (target is BedrockMob && target.cfg.friendly))) {
+            return false
+        }
+        return super.canAttack(target)
+    }
+
     override fun registerGoals() {
         cfg.buildGoals(this)
     }
@@ -118,7 +130,7 @@ class MobConfig(
         val attackSpeed = if (water) 1.0 else 1.15
         if (rangedProjectile != null) {
             goals.addGoal(2, RangedAttackGoal(mob as RangedAttackMob, attackSpeed, rangedInterval, 15.0f))
-        } else if (!friendly && melee) {
+        } else if (melee && (!friendly || "monster" in targets)) {
             goals.addGoal(2, MeleeAttackGoal(mob, attackSpeed, true))
         }
         if (water) {
@@ -129,8 +141,13 @@ class MobConfig(
         goals.addGoal(6, LookAtPlayerGoal(mob, Player::class.java, 8.0f))
         goals.addGoal(7, RandomLookAroundGoal(mob))
 
-        if (friendly) return
         val targetGoals = mob.targetSelector
+        if (friendly) {
+            if ("monster" in targets) {
+                targetGoals.addGoal(2, NearestAttackableTargetGoal(mob, Monster::class.java, true))
+            }
+            return
+        }
         targetGoals.addGoal(1, HurtByTargetGoal(mob))
         if ("player" in targets) {
             targetGoals.addGoal(2, NearestAttackableTargetGoal(mob, Player::class.java, true))

@@ -4,6 +4,8 @@ import com.dec.decisland.item.CustomItemProperties
 import com.dec.decisland.item.ItemConfig
 import com.dec.decisland.item.ModCreativeModeTabs
 import com.dec.decisland.item.ModItems
+import com.dec.decisland.item.CustomItemProperties.CooldownBonus
+import com.dec.decisland.item.ItemConfig.WeaponCooldownCategory
 import net.minecraft.world.item.Item
 import net.neoforged.neoforge.registries.DeferredItem
 import java.util.function.Supplier
@@ -59,7 +61,12 @@ object Material {
     val ROUGH_STEEL: DeferredItem<Item> = registerMaterial("rough_steel")
 
     @JvmField
-    val ALCHEMIC_STONE: DeferredItem<Item> = registerMaterial("alchemic_stone")
+    val ALCHEMIC_STONE: DeferredItem<Item> = registerMaterial(
+        "alchemic_stone",
+        customProp = CustomItemProperties.Builder()
+            .accessoryCooldownBonus(CooldownBonus(WeaponCooldownCategory.STAFF, 3.0f))
+            .build(),
+    )
 
     @JvmField
     val COAL_NUGGET: DeferredItem<Item> = registerMaterial("coal_nugget")
@@ -167,7 +174,12 @@ object Material {
     val MAGIC_POWDER: DeferredItem<Item> = registerMaterial("magic_powder")
 
     @JvmField
-    val MAGIC_SURGE_CORE: DeferredItem<Item> = registerMaterial("magic_surge_core")
+    val MAGIC_SURGE_CORE: DeferredItem<Item> = registerMaterial(
+        "magic_surge_core",
+        customProp = CustomItemProperties.Builder()
+            .accessoryCooldownBonus(CooldownBonus(WeaponCooldownCategory.STAFF, 4.0f))
+            .build(),
+    )
 
     @JvmField
     val MYSTERIOUS_KEY_DEBRIS: DeferredItem<Item> = registerMaterial("mysterious_key_debris")
@@ -188,7 +200,12 @@ object Material {
     val SHADOW_CRYSTAL: DeferredItem<Item> = registerMaterial("shadow_crystal")
 
     @JvmField
-    val SHADOW_FEATHER: DeferredItem<Item> = registerMaterial("shadow_feather")
+    val SHADOW_FEATHER: DeferredItem<Item> = registerMaterial(
+        "shadow_feather",
+        customProp = CustomItemProperties.Builder()
+            .accessoryCooldownBonus(CooldownBonus(WeaponCooldownCategory.MAGIC_BOOK, 7.0f))
+            .build(),
+    )
 
     @JvmField
     val SHELL: DeferredItem<Item> = registerMaterial("shell")

@@ -1,5 +1,6 @@
 package com.dec.decisland.item.custom.accessory
 
+import com.dec.decisland.entity.projectile.shootFromRotationAtBedrockSpeed
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.projectile.Projectile
@@ -20,7 +21,7 @@ interface AccessoryProcItem {
         velocity: Float = 0.8f,
         inaccuracy: Float = 1.0f,
     ) {
-        projectile.shootFromRotation(player, player.xRot, player.yRot, 0.0f, velocity, inaccuracy)
+        projectile.shootFromRotationAtBedrockSpeed(player, player.xRot, player.yRot, 0.0f, velocity, inaccuracy)
         serverLevel.addFreshEntity(projectile)
     }
 }

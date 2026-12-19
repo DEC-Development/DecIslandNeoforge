@@ -1,4 +1,7 @@
 flintlock_smoke.particle.json
+poison_spit.particle.json
+summon_staff_spawn.particle.json
+summon_staff_spawn_disappear.particle.json
 everlasting_winter_wake.particle.json
 everlasting_winter_spurt.particle.json
 everlasting_winter_seep.particle.json
@@ -16,6 +19,7 @@ blood_sickle.particle.json
 blood_spore_ball.particle.json
 blood_spore_parasitic.particle.json
 blood_spore_seep.particle.json
+blood_spore_sweep.particle.json
 hard_bamboo_katana.particle.json
 copper_sickle.particle.json
 diamond_sickle.particle.json

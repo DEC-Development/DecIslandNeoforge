@@ -134,8 +134,10 @@ object BedrockEmitterManager {
 
         private fun isWithinLifetimeWindow(): Boolean {
             definition.emitterLifetimeOnce?.let { once ->
-                val seconds = Molang.evalDouble(once.activeTime, createContext(), emitterVariables) ?: once.activeTime?.toDoubleOrNull() ?: 0.0
-                val activeTicks = max(0, (seconds * 20.0).toInt())
+                // Bedrock permits an empty lifetime_once component. Instant emitters
+                // still need their first tick to create a particle.
+                val seconds = Molang.evalDouble(once.activeTime, createContext(), emitterVariables) ?: once.activeTime?.toDoubleOrNull() ?: 1.0
+                val activeTicks = max(1, (seconds * 20.0).toInt())
                 return ageTicks <= activeTicks
             }
 
@@ -251,6 +253,14 @@ object BedrockEmitterManager {
                     speed.getOrElse(1) { 0.0 } / 20.0,
                     speed.getOrElse(2) { 0.0 } / 20.0,
                 )
+                is Array<*> -> {
+                    val ctx = createContext()
+                    Vec3(
+                        evalFieldPart(speed.getOrNull(0), ctx) / 20.0,
+                        evalFieldPart(speed.getOrNull(1), ctx) / 20.0,
+                        evalFieldPart(speed.getOrNull(2), ctx) / 20.0,
+                    )
+                }
                 is String -> normalizeSafe(direction).scale((Molang.evalDouble(speed, createContext(), emitterVariables) ?: 0.0) / 20.0)
                 else -> Vec3.ZERO
             }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_eye_of_nature": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:eye_of_nature"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:leaves_knife"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_eye_of_nature"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:leaves_knife"
+    ]
+  }
+}

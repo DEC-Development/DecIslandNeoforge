@@ -38,11 +38,8 @@ abstract class CustomInertiaProjectile(
          * 基岩版投掷物惯性值大于 1 表示"保留更多速度"，
          * 而不是像原版那样每 tick 将速度乘以大于 1 的系数。
          */
-        private fun resolveInertia(configured: Float, vanilla: Float): Float =
-            if (configured <= 1.0f) {
-                configured
-            } else {
-                (vanilla + (1.0f - vanilla) * (1.0f - 1.0f / configured)).coerceAtMost(0.9999f)
-            }
+        // Bedrock's inertia is the actual per-tick velocity multiplier.
+        // Values above 1.0 are intentional and must remain accelerations.
+        private fun resolveInertia(configured: Float, vanilla: Float): Float = configured
     }
 }

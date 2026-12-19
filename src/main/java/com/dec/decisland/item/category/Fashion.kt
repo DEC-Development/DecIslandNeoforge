@@ -1,6 +1,7 @@
 package com.dec.decisland.item.category
 
 import com.dec.decisland.item.ItemConfig
+import com.dec.decisland.item.CustomItemProperties
 import com.dec.decisland.item.ModArmorMaterials
 import com.dec.decisland.item.ModArmorMaterials.ModArmorMaterial
 import com.dec.decisland.item.ModCreativeModeTabs
@@ -11,6 +12,9 @@ import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import com.dec.decisland.item.CustomItemProperties.CooldownBonus
+import com.dec.decisland.item.ItemConfig.WeaponCooldownCategory
+import net.minecraft.world.entity.EquipmentSlot
 import net.neoforged.neoforge.registries.DeferredItem
 import java.util.function.Supplier
 
@@ -47,19 +51,21 @@ object Fashion {
         definition: Definition,
         material: ModArmorMaterial,
         tab: Supplier<CreativeModeTab>,
+        cooldownBonuses: List<CooldownBonus> = emptyList(),
     ): DeferredItem<Item> {
         definitionsByName[definition.name] = definition
         return ModItems.registerItem(
             ItemConfig.Builder(definition.name)
                 .func { props -> FashionArmorItem(material.holder, definition.armorType, props, definition.name) }
                 .props { Item.Properties().durability(definition.armorType.getDurability(material.durabilityMultiplier)) }
+                .customProp(CustomItemProperties.Builder().accessoryCooldownBonuses(cooldownBonuses).build())
                 .creativeTab(tab)
                 .build(),
         ).also(registeredItems::add)
     }
 
-    private fun helmet(name: String, modelKind: ModelKind): DeferredItem<Item> =
-        register(Definition(name, ArmorItem.Type.HELMET, modelKind))
+    private fun helmet(name: String, modelKind: ModelKind, cooldownBonuses: List<CooldownBonus> = emptyList()): DeferredItem<Item> =
+        register(Definition(name, ArmorItem.Type.HELMET, modelKind), ModArmorMaterials.FASHION, creativeTab, cooldownBonuses)
 
     private fun chest(name: String, modelKind: ModelKind): DeferredItem<Item> =
         register(Definition(name, ArmorItem.Type.CHESTPLATE, modelKind))
@@ -83,7 +89,7 @@ object Fashion {
     fun definitionByName(name: String): Definition? = definitionsByName[name]
 
     @JvmField
-    val ARCHER_HAT: DeferredItem<Item> = helmet("archer_hat", ModelKind.HAT)
+    val ARCHER_HAT: DeferredItem<Item> = helmet("archer_hat", ModelKind.HAT, listOf(CooldownBonus(WeaponCooldownCategory.GUN, 2.0f, EquipmentSlot.HEAD)))
 
     @JvmField
     val BLACK_COURTESY: DeferredItem<Item> = helmet("black_courtesy", ModelKind.HAT)
@@ -92,7 +98,10 @@ object Fashion {
     val BLUE_CAT_EARS: DeferredItem<Item> = helmet("blue_cat_ears", ModelKind.CLOTHES)
 
     @JvmField
-    val BLUE_GEM_HAT: DeferredItem<Item> = helmet("blue_gem_hat", ModelKind.HAT)
+    val BLUE_GEM_HAT: DeferredItem<Item> = helmet("blue_gem_hat", ModelKind.HAT, listOf(
+        CooldownBonus(WeaponCooldownCategory.STAFF, 1.0f, EquipmentSlot.HEAD),
+        CooldownBonus(WeaponCooldownCategory.MAGIC_BOOK, 2.0f, EquipmentSlot.HEAD),
+    ))
 
     @JvmField
     val CHRISTMAS_CAP: DeferredItem<Item> = helmet("christmas_cap", ModelKind.CHRISTMAS_CAP)
@@ -107,7 +116,10 @@ object Fashion {
     val KNIGHT_HELMET: DeferredItem<Item> = helmet("knight_helmet", ModelKind.VANILLA)
 
     @JvmField
-    val RED_GEM_HAT: DeferredItem<Item> = helmet("red_gem_hat", ModelKind.HAT)
+    val RED_GEM_HAT: DeferredItem<Item> = helmet("red_gem_hat", ModelKind.HAT, listOf(
+        CooldownBonus(WeaponCooldownCategory.STAFF, 2.0f, EquipmentSlot.HEAD),
+        CooldownBonus(WeaponCooldownCategory.MAGIC_BOOK, 2.0f, EquipmentSlot.HEAD),
+    ))
 
     @JvmField
     val STRAY_HELMET: DeferredItem<Item> = helmet("stray_helmet", ModelKind.CLOTHES)

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:eye_of_nature"
+    },
+    "X": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "X",
+    "A"
+  ],
+  "result": {
+    "count": 16,
+    "id": "decisland:leaves_knife"
+  }
+}
