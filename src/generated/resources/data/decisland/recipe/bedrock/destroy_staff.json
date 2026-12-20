@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:iron_stick"
+    },
+    "A": {
+      "item": "minecraft:obsidian"
+    },
+    "B": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "X": {
+      "item": "minecraft:diamond_shovel"
+    }
+  },
+  "pattern": [
+    " X ",
+    "ABA",
+    "C#C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:destroy_staff"
+  }
+}

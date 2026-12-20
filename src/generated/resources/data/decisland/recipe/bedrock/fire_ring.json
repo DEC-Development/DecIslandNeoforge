@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:magma_cream"
+    },
+    "B": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "decisland:lava_ingot"
+    },
+    "D": {
+      "item": "minecraft:magma_block"
+    },
+    "X": {
+      "item": "decisland:heart_ring"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "#X#",
+    "ADA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:fire_ring"
+  }
+}

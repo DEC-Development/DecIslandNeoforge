@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_health_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:health_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/heart_ring"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_health_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/heart_ring"
+    ]
+  }
+}

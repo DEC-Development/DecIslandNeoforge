@@ -6,18 +6,15 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
+import org.lwjgl.glfw.GLFW
 
 /** Vanilla widget styling for the two Bedrock book interactions. */
 class BookInteractionScreen(private val payload: BookScreenPayload) : Screen(
-    Component.literal(if (payload.kind == "hunter") "猎人之书" else "蓝魔法卷轴"),
+    Component.translatable(if (payload.kind == "hunter") "screen.decisland.hunter.title" else "screen.decisland.scroll.title"),
 ) {
-    private data class TaskText(val title: String, val body: String)
-    private val tasks by lazy {
+    private val taskIds by lazy {
         BookInteractionScreen::class.java.getResourceAsStream("/assets/decisland/scroll_tasks.json")!!.reader(Charsets.UTF_8).use { reader ->
-            JsonParser.parseReader(reader).asJsonArray.associate { entry ->
-                val task=entry.asJsonObject
-                task.get("id").asString to TaskText(task.get("title").asString, task.get("body").asString)
-            }
+            JsonParser.parseReader(reader).asJsonArray.map { it.asJsonObject.get("id").asString }.toSet()
         }
     }
     private var selected: String? = null
@@ -31,20 +28,20 @@ class BookInteractionScreen(private val payload: BookScreenPayload) : Screen(
         super.init()
         clearWidgets()
         if (payload.kind == "hunter") {
-            addRenderableWidget(Button.builder(Component.literal("检查地点")) {
+            addRenderableWidget(Button.builder(Component.translatable("screen.decisland.hunter.check")) {
                 minecraft?.player?.connection?.sendCommand("dechunter check")
             }.bounds(left+72,top+174,136,20).build())
         } else if (selected == null) {
-            val ids=payload.taskIds.split(',').filter { it in tasks }
+            val ids=payload.taskIds.split(',').filter { it in taskIds }
             ids.forEachIndexed { index, id ->
-                addRenderableWidget(Button.builder(Component.literal(tasks[id]!!.title)) {
+                addRenderableWidget(Button.builder(Component.translatable("task.decisland.$id.title")) {
                     selected=id
                     bodyOffset=0
                     rebuildWidgets()
                 }.bounds(left+24,top+46+index*32,panelWidth-48,20).build())
             }
         } else {
-            addRenderableWidget(Button.builder(Component.literal("返回任务列表")) {
+            addRenderableWidget(Button.builder(Component.translatable("screen.decisland.scroll.back")) {
                 selected=null
                 bodyOffset=0
                 rebuildWidgets()
@@ -55,12 +52,12 @@ class BookInteractionScreen(private val payload: BookScreenPayload) : Screen(
             addRenderableWidget(Button.builder(Component.literal("▼")) {
                 bodyOffset++
             }.bounds(left+panelWidth-25,top+143,18,18).build())
-            addRenderableWidget(Button.builder(Component.literal("完成任务")) {
+            addRenderableWidget(Button.builder(Component.translatable("screen.decisland.scroll.complete")) {
                 minecraft?.player?.connection?.sendCommand("decscroll $selected complete")
                 onClose()
             }.bounds(left+148,top+174,110,20).build())
         }
-        addRenderableWidget(Button.builder(Component.literal("完成")) { onClose() }
+        addRenderableWidget(Button.builder(Component.translatable("screen.decisland.close")) { onClose() }
             .bounds(left+panelWidth-70,top+6,58,18).build())
     }
 
@@ -75,18 +72,27 @@ class BookInteractionScreen(private val payload: BookScreenPayload) : Screen(
         renderBackground(graphics,mouseX,mouseY,partialTick)
         super.render(graphics,mouseX,mouseY,partialTick)
         graphics.drawString(font,title,left+12,top+11,0x404040,false)
+        graphics.drawCenteredString(font,Component.translatable("screen.decisland.close_hint"),left+panelWidth/2,top+202,0x404040)
         if (payload.kind == "hunter") {
-            graphics.drawCenteredString(font,"任务地点",left+panelWidth/2,top+57,0x404040)
+            graphics.drawCenteredString(font,Component.translatable("screen.decisland.hunter.location"),left+panelWidth/2,top+57,0x404040)
             graphics.drawCenteredString(font,"X: ${payload.x}    Z: ${payload.z}",left+panelWidth/2,top+78,0x202020)
             drawWrapped(graphics,payload.status,top+113)
-            drawWrapped(graphics,"到达目标坐标附近 3 格内后检查地点。",top+137)
+            drawWrapped(graphics,Component.translatable("screen.decisland.hunter.hint").string,top+137)
         } else if (selected == null) {
-            graphics.drawCenteredString(font,"选择一个任务并查看详情",left+panelWidth/2,top+33,0x404040)
+            graphics.drawCenteredString(font,Component.translatable("screen.decisland.scroll.choose"),left+panelWidth/2,top+33,0x404040)
         } else {
-            val task=tasks[selected] ?: return
-            graphics.drawCenteredString(font,task.title,left+panelWidth/2,top+38,0x303030)
-            drawWrapped(graphics,task.body,top+60,bodyOffset)
+            val id = selected ?: return
+            graphics.drawCenteredString(font,Component.translatable("task.decisland.$id.title"),left+panelWidth/2,top+38,0x303030)
+            drawWrapped(graphics,Component.translatable("task.decisland.$id.body").string,top+60,bodyOffset)
         }
+    }
+
+    override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+        if (keyCode == GLFW.GLFW_KEY_E) {
+            onClose()
+            return true
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers)
     }
 
     private fun drawWrapped(graphics: GuiGraphics, value: String, startY: Int, offset: Int = 0) {

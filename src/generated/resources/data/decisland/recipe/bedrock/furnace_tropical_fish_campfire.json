@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "decisland:tropical_fish"
+  },
+  "result": {
+    "count": 1,
+    "id": "decisland:tropical_fish_cooked"
+  }
+}

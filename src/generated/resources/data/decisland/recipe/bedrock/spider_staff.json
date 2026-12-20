@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "decisland:poison_gland"
+    },
+    "C": {
+      "item": "minecraft:stick"
+    },
+    "E": {
+      "item": "minecraft:spider_eye"
+    }
+  },
+  "pattern": [
+    "ABE",
+    "ACB",
+    "CAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:spider_staff"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:cocoa_beans"
+    },
+    "A": {
+      "item": "minecraft:sugar"
+    },
+    "X": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "###",
+    "#A#",
+    " X "
+  ],
+  "result": {
+    "count": 4,
+    "id": "decisland:chocolates"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "decisland:stream_stone"
+    },
+    "X": {
+      "item": "decisland:pollution_algae"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XAX",
+    "XXX"
+  ],
+  "result": {
+    "count": 10,
+    "id": "decisland:dark_stone"
+  }
+}

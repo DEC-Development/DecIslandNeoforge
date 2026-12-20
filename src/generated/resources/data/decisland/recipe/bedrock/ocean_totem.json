@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "A": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "B": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "C": {
+      "item": "minecraft:sponge"
+    },
+    "X": {
+      "item": "decisland:empty_totem"
+    }
+  },
+  "pattern": [
+    "B#B",
+    "AXA",
+    "C#C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ocean_totem"
+  }
+}

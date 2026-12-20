@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:high_concentration_uranium"
+    },
+    "A": {
+      "item": "minecraft:wither_rose"
+    },
+    "X": {
+      "item": "decisland:iron_apple"
+    }
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:uranium_apple"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_swamp",
+  "features": "decisland:mock_strawberry_crop_feature",
+  "step": "vegetal_decoration"
+}

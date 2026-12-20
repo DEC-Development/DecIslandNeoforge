@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ghost_essence"
+    },
+    "A": {
+      "item": "decisland:ghost_ingot"
+    },
+    "X": {
+      "item": "decisland:infinite_crystal_nucleus_2"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:infinite_crystal_nucleus_3"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_candy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:candy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/candy_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_candy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/candy_block"
+    ]
+  }
+}

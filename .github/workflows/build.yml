@@ -28,3 +28,9 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      - name: Validate generated data
+        run: ./gradlew runData
+
+      - name: Check generated resources
+        run: test -z "$(git status --porcelain -- src/generated/resources list)"

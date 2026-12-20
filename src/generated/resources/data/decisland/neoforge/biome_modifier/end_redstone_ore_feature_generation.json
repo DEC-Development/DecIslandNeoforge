@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_end",
+  "features": "decisland:end_redstone_ore_feature",
+  "step": "underground_ores"
+}

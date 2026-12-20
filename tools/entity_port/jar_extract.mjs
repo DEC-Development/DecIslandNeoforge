@@ -1,8 +1,12 @@
 // 从客户端 jar 提取：物品清单（models/item/*）+ 指定贴图。纯 Node 解析 ZIP。
 import fs from 'fs';
 import zlib from 'zlib';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const JAR = 'E:/.minecraft/versions/1.21.1-NeoForge_21.1.247/1.21.1-NeoForge_21.1.247.jar';
+const JAR = process.argv[2];
+if (!JAR || !fs.existsSync(JAR)) throw new Error('Usage: node jar_extract.mjs <minecraft-client.jar>');
+const OUT = path.dirname(fileURLToPath(import.meta.url));
 const buf = fs.readFileSync(JAR);
 
 // 定位 EOCD
@@ -43,7 +47,7 @@ function extract(name) {
 // 1) 物品清单
 const items = entries.filter((e) => /^assets\/minecraft\/models\/item\/[a-z0-9_.]+\.json$/.test(e.name))
   .map((e) => e.name.slice('assets/minecraft/models/item/'.length, -5));
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/vanilla_items.json', JSON.stringify(items.sort(), null, 0));
+fs.writeFileSync(path.join(OUT, 'vanilla_items.json'), JSON.stringify(items.sort(), null, 0));
 console.log(`物品数: ${items.length}`);
 const check = ['netherrack', 'snow', 'ice', 'tnt', 'sponge', 'music_disc_13', 'cod', 'skeleton_skull', 'lily_pad',
   'nether_quartz_ore', 'poppy', 'sweet_berries', 'amethyst_shard', 'copper_ingot', 'iron_sword', 'bow', 'crossbow',
@@ -52,12 +56,12 @@ console.log('抽检:', check.map((c) => `${c}=${items.includes(c)}`).join(' '));
 
 // 2) 提取贴图（覆盖冰刺贴图等基岩引用原版材质的情况）
 const need = {
-  'assets/minecraft/textures/block/ice.png': 'f:/DecIslandNeoforge-main/tools/entity_port/vanilla_tex/ice.png',
-  'assets/minecraft/textures/block/tnt.png': 'f:/DecIslandNeoforge-main/tools/entity_port/vanilla_tex/tnt.png',
-  'assets/minecraft/textures/block/blackstone.png': 'f:/DecIslandNeoforge-main/tools/entity_port/vanilla_tex/blackstone.png',
-  'assets/minecraft/textures/entity/skeleton/stray.png': 'f:/DecIslandNeoforge-main/tools/entity_port/vanilla_tex/stray.png',
+  'assets/minecraft/textures/block/ice.png': path.join(OUT, 'vanilla_tex/ice.png'),
+  'assets/minecraft/textures/block/tnt.png': path.join(OUT, 'vanilla_tex/tnt.png'),
+  'assets/minecraft/textures/block/blackstone.png': path.join(OUT, 'vanilla_tex/blackstone.png'),
+  'assets/minecraft/textures/entity/skeleton/stray.png': path.join(OUT, 'vanilla_tex/stray.png'),
 };
-fs.mkdirSync('f:/DecIslandNeoforge-main/tools/entity_port/vanilla_tex', { recursive: true });
+fs.mkdirSync(path.join(OUT, 'vanilla_tex'), { recursive: true });
 for (const [src, dst] of Object.entries(need)) {
   const d = extract(src);
   if (d) { fs.writeFileSync(dst, d); console.log(`提取 ${src} → ${dst} (${d.length}B)`); }

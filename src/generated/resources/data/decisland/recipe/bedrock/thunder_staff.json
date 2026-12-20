@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:lightning_stone"
+    },
+    "A": {
+      "item": "minecraft:lapis_block"
+    },
+    "B": {
+      "item": "minecraft:diamond"
+    },
+    "X": {
+      "item": "decisland:iron_stick"
+    }
+  },
+  "pattern": [
+    "BA#",
+    " XA",
+    "X B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:thunder_staff"
+  }
+}

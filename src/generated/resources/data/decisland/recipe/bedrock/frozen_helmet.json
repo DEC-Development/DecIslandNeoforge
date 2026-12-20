@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:golden_helmet"
+    },
+    "B": {
+      "item": "decisland:ice_ingot"
+    },
+    "X": {
+      "item": "decisland:ice_brick"
+    }
+  },
+  "pattern": [
+    "XBX",
+    "XAX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:frozen_helmet"
+  }
+}

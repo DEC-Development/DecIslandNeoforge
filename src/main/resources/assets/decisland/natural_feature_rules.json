@@ -1,0 +1,1506 @@
+{
+  "ore": [
+    {
+      "id": "end_coal_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 10,
+      "height": [
+        0,
+        80
+      ],
+      "targets": [
+        {
+          "block": "dec:end_coal_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_diamond_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 5,
+      "height": [
+        0,
+        30
+      ],
+      "targets": [
+        {
+          "block": "dec:end_diamond_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_emerald_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        0,
+        30
+      ],
+      "targets": [
+        {
+          "block": "dec:end_emerald_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_gold_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 7,
+      "height": [
+        0,
+        30
+      ],
+      "targets": [
+        {
+          "block": "dec:end_gold_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_iron_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 8,
+      "height": [
+        0,
+        40
+      ],
+      "targets": [
+        {
+          "block": "dec:end_iron_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_lapis_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 7,
+      "height": [
+        0,
+        40
+      ],
+      "targets": [
+        {
+          "block": "dec:end_lapis_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        0,
+        50
+      ],
+      "targets": [
+        {
+          "block": "dec:end_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end_redstone_ore_feature",
+      "biome_tags": [
+        "the_end"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 7,
+      "height": [
+        0,
+        60
+      ],
+      "targets": [
+        {
+          "block": "dec:end_redstone_ore",
+          "replace": [
+            "minecraft:end_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_coal_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 3,
+      "pass": "underground_pass",
+      "size": 10,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_coal_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_diamond_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 0.5,
+      "pass": "underground_pass",
+      "size": 5,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_diamond_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_emerald_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 0.5,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_emerald_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_iron_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 8,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_iron_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_lapis_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 7,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_lapis_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_redstone_ore_feature",
+      "biome_tags": [
+        "nether"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 2,
+      "pass": "underground_pass",
+      "size": 7,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:nether_redstone_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nether_soul_soil_diamond_ore_underground_feature",
+      "biome_tags": [
+        "soulsand_valley"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 4,
+      "pass": "underground_pass",
+      "size": 8,
+      "height": [
+        0,
+        128
+      ],
+      "targets": [
+        {
+          "block": "dec:soul_soil_diamond_ore",
+          "replace": [
+            "minecraft:netherrack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overworld_underground_blue_gem_ore_feature",
+      "biome_tags": [
+        "overworld",
+        "overworld_generation"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 6,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        -64,
+        64
+      ],
+      "targets": [
+        {
+          "block": "dec:blue_gem_ore",
+          "replace": [
+            "minecraft:deepslate",
+            "minecraft:stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overworld_underground_red_gem_ore_feature",
+      "biome_tags": [
+        "overworld",
+        "overworld_generation"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 8,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        -64,
+        32
+      ],
+      "targets": [
+        {
+          "block": "dec:red_gem_ore",
+          "replace": [
+            "minecraft:deepslate",
+            "minecraft:stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overworld_underground_stream_ore_feature",
+      "biome_tags": [
+        "overworld",
+        "overworld_generation"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 7,
+      "pass": "underground_pass",
+      "size": 5,
+      "height": [
+        0,
+        32
+      ],
+      "targets": [
+        {
+          "block": "dec:stream_ore",
+          "replace": [
+            "minecraft:stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overworld_underground_uranium_ore_feature",
+      "biome_tags": [
+        "overworld",
+        "overworld_generation"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 7,
+      "pass": "underground_pass",
+      "size": 4,
+      "height": [
+        0,
+        21
+      ],
+      "targets": [
+        {
+          "block": "dec:uranium_ore",
+          "replace": [
+            "minecraft:stone"
+          ]
+        }
+      ]
+    }
+  ],
+  "plant": [
+    {
+      "id": "baby_blue_eyes_flower_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:baby_blue_eyes_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "balloon_flower_crop_feature",
+      "biome_tags": [
+        "mountain"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:balloon_flower_crop",
+      "scatter_chance": 3,
+      "replace": [
+        "minecraft:air",
+        "minecraft:snow_layer"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "bracken_crop_feature",
+      "biome_tags": [
+        "forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 30,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:bracken_crop",
+      "scatter_chance": 40,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "breeze_flower_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:breeze_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "butter_flower_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:butter_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "butterfly_pea_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:butterfly_pea_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "cloud_flower_crop_feature",
+      "biome_tags": [
+        "mountain"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:cloud_flower_crop",
+      "scatter_chance": 3,
+      "replace": [
+        "minecraft:air",
+        "minecraft:snow_layer"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "crinum_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:crinum_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "dandelion_crop_feature",
+      "biome_tags": [
+        "savanna"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:dandelion_crop",
+      "scatter_chance": 10,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "depart_grass_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:depart_grass_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "desert_fan_flower_crop_feature",
+      "biome_tags": [
+        "desert"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:desert_fan_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "fan_flower_crop_feature",
+      "biome_tags": [
+        "lush_caves"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 50,
+      "pass": "underground_pass",
+      "kind": "multiface",
+      "block": "dec:fan_flower_crop",
+      "scatter_chance": 100,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:clay",
+        "minecraft:moss_block"
+      ],
+      "height": [
+        -63,
+        64
+      ]
+    },
+    {
+      "id": "frozen_mirror_flower_crop_feature",
+      "biome_tags": [
+        "frozen"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:frozen_mirror_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:snow"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "gold_flower_crop_feature",
+      "biome_tags": [
+        "crimson_forest"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 10,
+      "pass": "underground_pass",
+      "kind": "multiface",
+      "block": "dec:gold_flower_crop",
+      "scatter_chance": 100,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:netherrack",
+        "minecraft:nether_wart_block",
+        "minecraft:crimson_nylium"
+      ],
+      "height": [
+        0,
+        128
+      ]
+    },
+    {
+      "id": "hammer_flower_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:hammer_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "scatter_houttuynia_crop_feature",
+      "biome_tags": [
+        "forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "inner_iterations": 10,
+      "inner_scatter_chance": 20.0,
+      "kind": "single",
+      "block": "dec:houttuynia_crop",
+      "scatter_chance": 2,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass"
+      ],
+      "height": []
+    },
+    {
+      "id": "lamp_flower_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:lamp_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "leaves_flower_crop_feature",
+      "biome_tags": [
+        "lush_caves"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 50,
+      "pass": "underground_pass",
+      "kind": "multiface",
+      "block": "dec:leaves_flower_crop",
+      "scatter_chance": 100,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:clay",
+        "minecraft:moss_block"
+      ],
+      "height": [
+        -63,
+        64
+      ]
+    },
+    {
+      "id": "maple_flower_crop_feature",
+      "biome_tags": [
+        "frozen"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:maple_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:snow"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "mock_strawberry_crop_feature",
+      "biome_tags": [
+        "swamp"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:mock_strawberry_crop",
+      "scatter_chance": 9,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:mud",
+        "minecraft:muddy_mangrove_roots"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "mouth_flower_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:mouth_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "nether_dandelion_crop_feature",
+      "biome_tags": [
+        "crimson_forest"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 20,
+      "pass": "underground_pass",
+      "kind": "multiface",
+      "block": "dec:nether_dandelion_crop",
+      "scatter_chance": 100,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:netherrack",
+        "minecraft:nether_wart_block",
+        "minecraft:crimson_nylium"
+      ],
+      "height": [
+        0,
+        128
+      ]
+    },
+    {
+      "id": "nether_stick_flower_crop_feature",
+      "biome_tags": [
+        "crimson_forest"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 20,
+      "pass": "underground_pass",
+      "kind": "multiface",
+      "block": "dec:nether_stick_flower_crop",
+      "scatter_chance": 100,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:netherrack",
+        "minecraft:nether_wart_block",
+        "minecraft:crimson_nylium"
+      ],
+      "height": [
+        0,
+        128
+      ]
+    },
+    {
+      "id": "pink_dandelion_crop_feature",
+      "biome_tags": [
+        "cherry_grove"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:pink_dandelion_crop",
+      "scatter_chance": 5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "pink_fan_flower_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:pink_fan_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "rosemary_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:rosemary_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "russet_grass_crop_feature",
+      "biome_tags": [
+        "desert"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:russet_grass_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "snow_flower_crop_feature",
+      "biome_tags": [
+        "frozen"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:snow_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:snow"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "snow_lotus_crop_feature",
+      "biome_tags": [
+        "mountain"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:snow_lotus_crop",
+      "scatter_chance": 3,
+      "replace": [
+        "minecraft:air",
+        "minecraft:snow_layer"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "spark_flower_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:spark_flower_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "spell_flower_crop_feature",
+      "biome_tags": [
+        "desert"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:spell_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "star_flower_crop_feature",
+      "biome_tags": [
+        "mountain"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:star_flower_crop",
+      "scatter_chance": 3,
+      "replace": [
+        "minecraft:air",
+        "minecraft:snow_layer"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:stone",
+        "minecraft:snow",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "stick_flower_crop_feature",
+      "biome_tags": [
+        "flower_forest"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:stick_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "thyme_crop_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:thyme_crop",
+      "scatter_chance": 0.5,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "wither_cone_crop_feature",
+      "biome_tags": [
+        "desert"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:wither_cone_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "yellow_butterfly_flower_crop_feature",
+      "biome_tags": [
+        "desert"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 1,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:yellow_butterfly_flower_crop",
+      "scatter_chance": 0.6,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:dirt",
+        "minecraft:sand",
+        "minecraft:gravel"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    }
+  ],
+  "decoration": [
+    {
+      "id": "crate_feature",
+      "biome_tags": [
+        "plains"
+      ],
+      "excluded_biome_tags": [
+        "lakes",
+        "river"
+      ],
+      "iterations": 30,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:crate",
+      "scatter_chance": 2,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:sand",
+        "minecraft:stone"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "frozen_crate_feature",
+      "biome_tags": [
+        "frozen"
+      ],
+      "excluded_biome_tags": [],
+      "iterations": 30,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:frozen_crate",
+      "scatter_chance": 3,
+      "replace": [
+        "minecraft:air",
+        "minecraft:snow",
+        "minecraft:snow_layer"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:sand",
+        "minecraft:stone",
+        "minecraft:snow"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "small_stone_feature",
+      "biome_tags": [],
+      "excluded_biome_tags": [
+        "beach",
+        "lakes",
+        "nether",
+        "ocean",
+        "river",
+        "the_end"
+      ],
+      "iterations": 60,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:small_stone_block_entity",
+      "scatter_chance": 4,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:sand",
+        "minecraft:stone"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    },
+    {
+      "id": "stone_heap_feature",
+      "biome_tags": [],
+      "excluded_biome_tags": [
+        "beach",
+        "lakes",
+        "nether",
+        "ocean",
+        "river",
+        "the_end"
+      ],
+      "iterations": 40,
+      "pass": "surface_pass",
+      "kind": "single",
+      "block": "dec:stone_heap",
+      "scatter_chance": 2,
+      "replace": [
+        "minecraft:air"
+      ],
+      "attach": [
+        "minecraft:grass",
+        "minecraft:sand",
+        "minecraft:stone"
+      ],
+      "height": [
+        "query.heightmap(variable.worldx, variable.worldz)",
+        "query.heightmap(variable.worldx, variable.worldz) + 1"
+      ]
+    }
+  ]
+}

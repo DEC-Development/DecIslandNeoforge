@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:ghast_tear"
+    },
+    "A": {
+      "item": "decisland:soul_blaze_rod"
+    },
+    "X": {
+      "item": "minecraft:iron_chestplate"
+    }
+  },
+  "pattern": [
+    " A ",
+    "#X#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:rupert_chestplate"
+  }
+}

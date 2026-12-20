@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mysterious_key_debris": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:mysterious_key_debris"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/mysterious_key"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mysterious_key_debris"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/mysterious_key"
+    ]
+  }
+}

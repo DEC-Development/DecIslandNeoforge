@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/furnace_zombie_brain_smoker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_zombie_brain": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:zombie_brain"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_zombie_brain"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/furnace_zombie_brain_smoker"
+    ]
+  }
+}

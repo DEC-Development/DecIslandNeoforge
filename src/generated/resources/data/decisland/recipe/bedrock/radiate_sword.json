@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:nether_star"
+    },
+    "B": {
+      "item": "minecraft:diamond_sword"
+    },
+    "X": {
+      "item": "decisland:high_concentration_uranium"
+    }
+  },
+  "pattern": [
+    "X",
+    "A",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:radiate_sword"
+  }
+}

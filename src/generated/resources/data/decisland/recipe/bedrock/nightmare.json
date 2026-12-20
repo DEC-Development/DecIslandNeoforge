@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:god_of_sun"
+    },
+    "B": {
+      "item": "decisland:complete_bat_wing"
+    },
+    "C": {
+      "item": "decisland:diamond_staff"
+    },
+    "D": {
+      "item": "decisland:everlasting_winter_staff"
+    },
+    "E": {
+      "item": "decisland:wave_magic_book"
+    },
+    "X": {
+      "item": "decisland:dark_debris"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "BAB",
+    "CDE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:nightmare"
+  }
+}

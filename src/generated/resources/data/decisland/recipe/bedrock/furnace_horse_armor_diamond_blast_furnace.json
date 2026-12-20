@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:diamond_horse_armor"
+  },
+  "result": {
+    "count": 1,
+    "id": "decisland:diamond_nugget"
+  }
+}

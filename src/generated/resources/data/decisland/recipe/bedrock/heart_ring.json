@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:health_nugget"
+    },
+    "A": {
+      "item": "decisland:health_stone"
+    },
+    "X": {
+      "item": "decisland:gold_ring"
+    }
+  },
+  "pattern": [
+    " A ",
+    "#X#",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:heart_ring"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "decisland:magic_powder"
+    },
+    "D": {
+      "item": "minecraft:lapis_block"
+    },
+    "X": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "XCX",
+    "BDB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:magic_letter_box"
+  }
+}

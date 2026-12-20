@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "decisland:lava_ingot"
+    },
+    "X": {
+      "item": "decisland:health_stone"
+    }
+  },
+  "pattern": [
+    "B#B",
+    "#X#",
+    "C#C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:fire_heart"
+  }
+}

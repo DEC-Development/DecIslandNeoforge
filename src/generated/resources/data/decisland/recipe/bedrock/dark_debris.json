@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "decisland:star_debris"
+    },
+    "X": {
+      "item": "decisland:pollution_algae"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XAX",
+    "XXX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:dark_debris"
+  }
+}

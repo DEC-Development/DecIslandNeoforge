@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:pollution_algae"
+    },
+    "A": {
+      "item": "decisland:blue_gem_debris"
+    },
+    "X": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 10,
+    "id": "decisland:dark_pearl"
+  }
+}

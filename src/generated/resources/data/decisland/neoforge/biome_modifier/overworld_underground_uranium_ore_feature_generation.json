@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_overworld",
+  "features": "decisland:overworld_underground_uranium_ore_feature",
+  "step": "underground_ores"
+}

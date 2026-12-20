@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:ice_rod"
+    },
+    "A": {
+      "item": "minecraft:ice"
+    },
+    "B": {
+      "item": "minecraft:snow"
+    },
+    "X": {
+      "item": "decisland:ice_ingot"
+    }
+  },
+  "pattern": [
+    "BXB",
+    "BXB",
+    "A#A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ice_sword"
+  }
+}

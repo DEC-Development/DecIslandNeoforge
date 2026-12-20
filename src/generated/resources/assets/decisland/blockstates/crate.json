@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "decisland:block/crate"
+    "unlocked=false": {
+      "model": "decisland:block/crate_locked"
+    },
+    "unlocked=true": {
+      "model": "decisland:block/crate_unlocked"
     }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_conduit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:conduit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/magic_surge_core"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_conduit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/magic_surge_core"
+    ]
+  }
+}

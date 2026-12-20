@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "X": {
+      "item": "decisland:white_flower_block"
+    },
+    "Y": {
+      "item": "decisland:steel_nugget"
+    }
+  },
+  "pattern": [
+    "YX",
+    "XY"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:compress_flower_block"
+  }
+}

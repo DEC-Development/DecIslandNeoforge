@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 
-class SimplePlantBlock(
+open class SimplePlantBlock(
     properties: BlockBehaviour.Properties,
     private val placeOn: (BlockState) -> Boolean,
     selectionWidth: Double,

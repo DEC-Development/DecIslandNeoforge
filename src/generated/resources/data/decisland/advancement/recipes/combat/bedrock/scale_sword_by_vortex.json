@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scale_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:scale_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/scale_sword_by_vortex"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scale_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/scale_sword_by_vortex"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "decisland:lava_nugget"
+    },
+    {
+      "item": "decisland:heart_egg"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:spurt_egg"
+  }
+}

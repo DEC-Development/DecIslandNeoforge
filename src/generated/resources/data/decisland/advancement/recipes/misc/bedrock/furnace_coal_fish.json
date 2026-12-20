@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coal_fish": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:coal_fish"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/furnace_coal_fish"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coal_fish"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/furnace_coal_fish"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:spurt_egg"
+    },
+    "A": {
+      "item": "decisland:ender_breath"
+    },
+    "X": {
+      "item": "decisland:ender_substance"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "A#A",
+    "XAX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ender_egg"
+  }
+}

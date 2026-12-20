@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:magic_powder"
+    },
+    "A": {
+      "item": "decisland:crystal_nucleus"
+    },
+    "X": {
+      "item": "decisland:diamond_nugget"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 6,
+    "id": "decisland:diamond_crystal_nucleus"
+  }
+}

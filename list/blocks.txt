@@ -12,6 +12,7 @@ black_flower_block
 blue_flower_block
 blue_gem_ore
 blue_ice_brick_block
+bracken_crop
 breeze_flower
 broken_dirt
 butter_flower
@@ -88,6 +89,7 @@ lurk_fruit
 lurk_grass
 lurk_log
 lurk_mushroom
+lurk_mushroom_lit
 lurk_orchid
 lurk_spring
 magic_letter_box
@@ -147,6 +149,7 @@ stick_flower
 stone_heap
 stone_road
 stream_ore
+summoner
 sunny_summoner
 sweet_berries_block
 thin_rope_block

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/furnace_uranium_apple"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_uranium_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:uranium_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_uranium_apple"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/furnace_uranium_apple"
+    ]
+  }
+}

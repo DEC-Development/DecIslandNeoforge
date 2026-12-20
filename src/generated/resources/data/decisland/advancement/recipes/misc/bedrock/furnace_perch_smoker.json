@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_perch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:perch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/furnace_perch_smoker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_perch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/furnace_perch_smoker"
+    ]
+  }
+}

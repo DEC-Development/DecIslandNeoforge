@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ice_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:ice_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/soul_staff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ice_rod"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/soul_staff"
+    ]
+  }
+}

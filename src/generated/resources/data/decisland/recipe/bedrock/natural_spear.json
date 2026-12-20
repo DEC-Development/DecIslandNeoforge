@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:emerald"
+    },
+    "A": {
+      "item": "minecraft:vine"
+    },
+    "B": {
+      "item": "decisland:eye_of_nature"
+    },
+    "X": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "BAX",
+    "AXA",
+    "#AB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:natural_spear"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_star_debris": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:star_debris"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/star_sword"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_star_debris"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/star_sword"
+    ]
+  }
+}

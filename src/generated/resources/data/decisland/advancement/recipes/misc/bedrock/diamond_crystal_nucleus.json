@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magic_powder": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:magic_powder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/diamond_crystal_nucleus"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magic_powder"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/diamond_crystal_nucleus"
+    ]
+  }
+}

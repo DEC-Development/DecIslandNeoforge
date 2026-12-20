@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:flower_forest",
+  "features": "decisland:mouth_flower_crop_feature",
+  "step": "vegetal_decoration"
+}

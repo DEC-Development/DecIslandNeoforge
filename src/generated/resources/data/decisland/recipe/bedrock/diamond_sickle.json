@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:diamond"
+    },
+    "X": {
+      "item": "decisland:iron_stick"
+    }
+  },
+  "pattern": [
+    "  A",
+    " XA",
+    "X A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:diamond_sickle"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#decisland:surface_land",
+  "features": "decisland:stone_heap_feature",
+  "step": "vegetal_decoration"
+}

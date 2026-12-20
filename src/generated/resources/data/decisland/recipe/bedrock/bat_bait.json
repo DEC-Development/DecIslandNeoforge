@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:rotten_flesh_block"
+    },
+    "A": {
+      "item": "minecraft:leather"
+    },
+    "X": {
+      "item": "decisland:complete_bat_wing"
+    }
+  },
+  "pattern": [
+    " A ",
+    "X#X",
+    " A "
+  ],
+  "result": {
+    "count": 10,
+    "id": "decisland:bat_bait"
+  }
+}

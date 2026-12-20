@@ -118,7 +118,9 @@ cooked_brain
 copper_battleaxe
 copper_dagger
 copper_dart
+copper_nugget
 copper_sickle
+copper_sword
 coral_axe
 coral_dart
 coral_ingot
@@ -682,6 +684,7 @@ stream_ore
 stream_stone
 strider_mask
 striped_pants
+summoner
 sun_stone
 sunny_summoner
 swamp_drowned_mask

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "decisland:uranium"
+    },
+    "X": {
+      "item": "minecraft:stone"
+    }
+  },
+  "pattern": [
+    "# ",
+    "X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:radiate_stone"
+  }
+}

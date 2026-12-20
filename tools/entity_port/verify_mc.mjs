@@ -1,7 +1,11 @@
 // 验证 mc_sources 中渲染器/实体类签名 + 完整物品表 + 原版贴图可用性
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const MC = 'f:/DecIslandNeoforge-main/mc_sources';
+const OUT = path.dirname(fileURLToPath(import.meta.url));
+const MC = process.argv[2];
+if (!MC || !fs.existsSync(MC)) throw new Error('Usage: node verify_mc.mjs <mc_sources_dir>');
 const out = {};
 
 // 1) 渲染器类声明（是否泛型）+ getTextureLocation 签名
@@ -70,7 +74,7 @@ out.hasItems = ['netherrack','snow','ice','tnt','sponge','music_disc_13','cod','
   'nether_quartz_ore','poppy','sweet_berries','amethyst_shard','copper_ingot','iron_sword','bow','crossbow',
   'enchanted_book','iron_helmet','netherite_scrap','crimson_fungus','nether_wart_block','end_stone','coal_ore',
   'diamond_ore','redstone','end_pearl'].map((i) => [i, items.has(i)]);
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/vanilla_items.json', JSON.stringify([...items], null, 0));
+fs.writeFileSync(path.join(OUT, 'vanilla_items.json'), JSON.stringify([...items], null, 0));
 
 // 4) 原版贴图（供 fallback）
 out.vanillaTex = {};
@@ -78,7 +82,7 @@ for (const rel of ['block/ice.png','entity/skeleton/stray.png','entity/zombie/zo
   out.vanillaTex[rel] = fs.existsSync(`${MC}/assets/minecraft/textures/${rel}`);
 }
 
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/verify_mc.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(OUT, 'verify_mc.json'), JSON.stringify(out, null, 1));
 console.log('renderers:', Object.entries(out.renderers).map(([k, v]) => `${k}=${v ? (v.generic ? 'GENERIC' : 'plain') : 'MISSING'}`).join('\n  '));
 console.log('entities:', Object.entries(out.entities).map(([k, v]) => `${k}=${v ? `${v.pkg} attrs=${v.createAttributes}` : 'MISSING'}`).join('\n  '));
 console.log('vanillaItemCount:', out.vanillaItemCount);

@@ -3,6 +3,9 @@ package com.dec.decisland.datagen
 import com.dec.decisland.block.BlockConfig
 import com.dec.decisland.block.ModBlocks
 import com.dec.decisland.block.custom.CornCropBlock
+import com.dec.decisland.block.custom.CrateBlock
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.core.Holder
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.loot.BlockLootSubProvider
@@ -15,6 +18,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.entries.LootItem
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
+import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction
+import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition
@@ -27,6 +32,7 @@ import java.util.function.Function
 
 class ModBlockLootTablesProvider(registries: HolderLookup.Provider) :
     BlockLootSubProvider(setOf(), FeatureFlags.DEFAULT_FLAGS, registries) {
+    private val lootRegistries = registries
     override fun generate() {
         ModBlocks.BLOCKS.getEntries().forEach { block ->
             val config: BlockConfig = BlockConfig.getConfig(block.value()) ?: return@forEach
@@ -114,6 +120,29 @@ class ModBlockLootTablesProvider(registries: HolderLookup.Provider) :
             pool.add(entry)
         }
         super.add(block, LootTable.lootTable().withPool(pool))
+    }
+
+    fun addCrateDrop(block: Block, crate: String) {
+        val rewards = requireNotNull(CrateLootData.entries[crate]) { "Unknown crate: $crate" }
+        val unlocked = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CrateBlock.UNLOCKED, true))
+        val pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0f)).`when`(unlocked)
+        rewards.forEach { reward ->
+            val id = ResourceLocation.parse(reward.item)
+            val item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow { IllegalArgumentException("Missing crate reward: $id") }
+            val entry = LootItem.lootTableItem(item).setWeight(reward.weight)
+            if (reward.min != 1 || reward.max != 1) {
+                entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(reward.min.toFloat(), reward.max.toFloat())))
+            }
+            if (reward.damage > 0f) {
+                entry.apply(SetItemDamageFunction.setDamage(UniformGenerator.between(0.0f, reward.damage)))
+            }
+            if (reward.enchantLevel > 0) {
+                entry.apply(EnchantWithLevelsFunction.enchantWithLevels(lootRegistries, ConstantValue.exactly(reward.enchantLevel.toFloat())))
+            }
+            pool.add(entry)
+        }
+        add(block, LootTable.lootTable().withPool(pool))
     }
 
     override fun add(block: Block, factory: Function<Block, LootTable.Builder>) {

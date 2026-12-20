@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "decisland:block/flowing_block"
+    "energy=0": {
+      "model": "decisland:block/flowing_block_0"
+    },
+    "energy=1": {
+      "model": "decisland:block/flowing_block_1"
+    },
+    "energy=2": {
+      "model": "decisland:block/flowing_block_2"
+    },
+    "energy=3": {
+      "model": "decisland:block/flowing_block_3"
+    },
+    "energy=4": {
+      "model": "decisland:block/flowing_block_4"
     }
   }
 }

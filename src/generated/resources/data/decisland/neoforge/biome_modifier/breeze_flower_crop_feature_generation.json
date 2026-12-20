@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_plains",
+  "features": "decisland:breeze_flower_crop_feature",
+  "step": "vegetal_decoration"
+}

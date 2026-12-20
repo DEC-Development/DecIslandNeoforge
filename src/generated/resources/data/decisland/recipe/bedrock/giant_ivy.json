@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:iron_stick"
+    },
+    "A": {
+      "item": "minecraft:glow_berries"
+    },
+    "B": {
+      "item": "minecraft:vine"
+    },
+    "C": {
+      "item": "minecraft:emerald"
+    },
+    "X": {
+      "item": "decisland:pure_ingot"
+    }
+  },
+  "pattern": [
+    "AXA",
+    "BCB",
+    "B#B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:giant_ivy"
+  }
+}

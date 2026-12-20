@@ -38,7 +38,7 @@ class BlueMagicScrollItem(properties: Properties) : Item(properties) {
 object ScrollTasks {
     private data class Requirement(val item: String, val count: Int, val slot: String)
     private data class Reward(val item: String, val count: Int)
-    private data class Task(val id: String, val xp: Int, val title: String, val body: String, val complete: String,
+    private data class Task(val id: String, val xp: Int,
                             val requirements: List<Requirement>, val cost: List<Reward>, val reward: List<Reward>, val minLevel: Int)
     private val code = arrayOf("Ao", "Jf", "Sk", "Ch", "Om", "Bs", "Hd", "Oa", "Gx", "Xe")
     private fun encoded(id: String) = id.map { code[it.digitToInt()] }.joinToString(" ")
@@ -53,7 +53,7 @@ object ScrollTasks {
             val o = element.asJsonObject
             fun requirements() = o.getAsJsonArray("requirements").map { e -> val x=e.asJsonObject; Requirement(x.get("item").asString,x.get("count").asInt,x.get("slot").asString) }
             fun rewards(key: String) = o.getAsJsonArray(key).map { e -> val x=e.asJsonObject; Reward(x.get("item").asString,x.get("count").asInt) }
-            val t=Task(o.get("id").asString,o.get("xp").asInt,o.get("title").asString,o.get("body").asString,o.get("complete").asString,requirements(),rewards("cost"),rewards("reward"),o.get("minLevel").asInt)
+            val t=Task(o.get("id").asString,o.get("xp").asInt,requirements(),rewards("cost"),rewards("reward"),o.get("minLevel").asInt)
             t.id to t
         }
     }
@@ -88,8 +88,8 @@ object ScrollTasks {
     private fun show(player: ServerPlayer, id: String) {
         if (held(player,id)==null) return
         val t=tasks[id] ?: return
-        player.sendSystemMessage(Component.literal(t.title))
-        player.sendSystemMessage(Component.literal(t.body))
+        player.sendSystemMessage(Component.translatable("task.decisland.${t.id}.title"))
+        player.sendSystemMessage(Component.translatable("task.decisland.${t.id}.body"))
         player.sendSystemMessage(Component.literal("[完成任务]").withStyle { it.withClickEvent(ClickEvent(ClickEvent.Action.RUN_COMMAND,"/decscroll $id complete")) })
     }
     private fun count(player: ServerPlayer, target: Item): Int = (0 until player.inventory.containerSize).sumOf { i ->
@@ -147,6 +147,6 @@ object ScrollTasks {
             if (!player.addItem(prize)) player.drop(prize,false)
         }
         stack.shrink(1)
-        player.sendSystemMessage(Component.literal(t.complete))
+        player.sendSystemMessage(Component.translatable("task.decisland.${t.id}.complete"))
     }
 }

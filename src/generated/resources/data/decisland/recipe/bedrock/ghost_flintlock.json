@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:ghost_ingot"
+    },
+    "B": {
+      "item": "decisland:flintlock_pro"
+    },
+    "C": {
+      "item": "decisland:ice_heart"
+    },
+    "X": {
+      "item": "decisland:ice_rod"
+    }
+  },
+  "pattern": [
+    "  C",
+    "ABA",
+    "X  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ghost_flintlock"
+  }
+}

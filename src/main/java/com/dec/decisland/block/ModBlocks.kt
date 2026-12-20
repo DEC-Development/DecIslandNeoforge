@@ -15,6 +15,19 @@ import com.dec.decisland.block.custom.TallDecorationBlock
 import com.dec.decisland.block.custom.TrellisBlock
 import com.dec.decisland.block.custom.DirtGhostBlock
 import com.dec.decisland.block.custom.IceRopeBlock
+import com.dec.decisland.block.custom.LurkMushroomLitBlock
+import com.dec.decisland.block.custom.SummonerBlock
+import com.dec.decisland.block.custom.WeatherConsoleBlock
+import com.dec.decisland.block.custom.CrateBlock
+import com.dec.decisland.block.custom.FlowingBlock
+import com.dec.decisland.block.custom.MagicLetterBoxBlock
+import com.dec.decisland.block.custom.StepEffectBlock
+import com.dec.decisland.block.custom.GhostIceBlock
+import com.dec.decisland.block.custom.WatchingBlock
+import com.dec.decisland.block.custom.InteractiveMachineBlock
+import com.dec.decisland.block.custom.FleshBlock
+import com.dec.decisland.block.custom.RitualSummonerBlock
+import com.dec.decisland.block.custom.CageBlock
 import com.dec.decisland.datagen.ModBlockLootTablesProvider
 import com.dec.decisland.item.ModCreativeModeTabs
 import com.dec.decisland.item.ModItems
@@ -75,123 +88,6 @@ object ModBlocks {
     val BLOCKS: DeferredRegister.Blocks = DeferredRegister.createBlocks(DecIsland.MOD_ID)
 
     private val blockConfigs = mutableListOf<BlockConfig>()
-
-    private val BEDROCK_BLOCK_MODELS = setOf(
-        "red_lantern",
-        "christmas_gift_block",
-        "golden_chain",
-        "lampshade",
-        "stone_heap",
-        "stone_road",
-        "small_stone_block_entity",
-    )
-
-    private data class BlockModelSpec(
-        val kind: Kind,
-        val sideTexture: String? = null,
-        val topTexture: String? = null,
-        val bottomTexture: String? = null,
-        val texture: String? = null,
-        val customPath: String? = null,
-    ) {
-        enum class Kind {
-            CUBE_ALL,
-            CUBE_BOTTOM_TOP,
-            COLUMN,
-            CUSTOM,
-        }
-
-        companion object {
-            fun cubeAll(): BlockModelSpec = BlockModelSpec(Kind.CUBE_ALL)
-
-            fun cubeAll(texture: String): BlockModelSpec = BlockModelSpec(Kind.CUBE_ALL, texture = texture)
-
-            fun cubeBottomTop(
-                sideTexture: String,
-                topTexture: String,
-                bottomTexture: String,
-            ): BlockModelSpec = BlockModelSpec(Kind.CUBE_BOTTOM_TOP, sideTexture, topTexture, bottomTexture)
-
-            fun column(
-                sideTexture: String,
-                topTexture: String,
-            ): BlockModelSpec = BlockModelSpec(Kind.COLUMN, sideTexture, topTexture)
-
-            fun custom(path: String): BlockModelSpec = BlockModelSpec(Kind.CUSTOM, customPath = path)
-        }
-    }
-
-    private data class SimpleBlockSpec(
-        val name: String,
-        val destroyTime: Float,
-        val explosionResistance: Float,
-        val sound: SoundType,
-        val lightLevel: Int = 0,
-        val friction: Float? = null,
-        val requiresCorrectTool: Boolean = false,
-        val noOcclusion: Boolean = false,
-        val tags: List<TagKey<Block>> = emptyList(),
-        val model: BlockModelSpec = BlockModelSpec.cubeAll(),
-        val creativeTab: Supplier<CreativeModeTab> = ModCreativeModeTabs.DECISLAND_BLOCKS_TAB,
-        val factory: Function<BlockBehaviour.Properties, out Block> = Function(::Block),
-        val loot: LootSpec = LootSpec.self(),
-    )
-
-    private data class SimplePlantSpec(
-        val name: String,
-        val textureName: String = name,
-        val langMap: Map<String, String>,
-        val selectionWidth: Double,
-        val selectionHeight: Double,
-        val placement: (BlockState) -> Boolean,
-        val creativeTab: Supplier<CreativeModeTab> = ModCreativeModeTabs.DECISLAND_NATURE_TAB,
-        val lightLevel: Int = 0,
-    )
-
-    private data class SimpleCropSpec(
-        val name: String,
-        val factory: Function<BlockBehaviour.Properties, out SimpleCropBlock>,
-        val ageToModelStage: IntArray,
-        val seedItem: Supplier<out ItemLike>,
-        val cropItem: Supplier<out ItemLike>,
-        val crossModel: Boolean,
-    )
-
-    private data class WeightedDrop(
-        val item: Supplier<out ItemLike>,
-        val weight: Int,
-        val maxCount: Int = 1,
-    )
-
-    private data class LootSpec(
-        val dropItem: Supplier<out ItemLike>? = null,
-        val minCount: Float = 1.0f,
-        val maxCount: Float = 1.0f,
-        val silkTouch: Boolean = false,
-        val chance: Float? = null,
-        val weighted: List<WeightedDrop>? = null,
-        val noDrop: Boolean = false,
-    ) {
-        companion object {
-            fun self(): LootSpec = LootSpec()
-
-            fun none(): LootSpec = LootSpec(noDrop = true)
-
-            fun drop(
-                item: Supplier<out ItemLike>,
-                minCount: Float = 1.0f,
-                maxCount: Float = 1.0f,
-                silkTouch: Boolean = false,
-            ): LootSpec = LootSpec(item, minCount, maxCount, silkTouch)
-
-            fun chance(
-                item: Supplier<out ItemLike>,
-                chance: Float,
-            ): LootSpec = LootSpec(item, chance = chance)
-
-            fun weighted(entries: List<WeightedDrop>): LootSpec = LootSpec(weighted = entries)
-        }
-    }
 
     @JvmField
     val ASH: DeferredBlock<Block> = registerBlock(
@@ -813,6 +709,7 @@ object ModBlocks {
     val ASH_CAGE: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "ash_cage",
+            factory = Function { CageBlock(it, CageBlock.Kind.ASH) },
             destroyTime = 3.2f, explosionResistance = 500.0f,
             sound = SoundType.METAL,
             requiresCorrectTool = true, noOcclusion = true,
@@ -824,6 +721,7 @@ object ModBlocks {
     val FROZEN_CAGE: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "frozen_cage",
+            factory = Function { CageBlock(it, CageBlock.Kind.FROZEN) },
             destroyTime = 3.2f, explosionResistance = 500.0f,
             sound = SoundType.GLASS, friction = 0.55f,
             requiresCorrectTool = true, noOcclusion = true,
@@ -895,6 +793,7 @@ object ModBlocks {
     val RADIATE_STONE: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "radiate_stone",
+            factory = Function { StepEffectBlock(it, StepEffectBlock.Effect.RADIATE) },
             destroyTime = 1.5f, explosionResistance = 15.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true, noOcclusion = true,
@@ -913,6 +812,7 @@ object ModBlocks {
     val RADIATE_DIRT: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "radiate_dirt",
+            factory = Function { StepEffectBlock(it, StepEffectBlock.Effect.RADIATE) },
             destroyTime = 1.0f, explosionResistance = 5.0f,
             sound = SoundType.GRAVEL, noOcclusion = true,
             loot = LootSpec.weighted(
@@ -928,6 +828,7 @@ object ModBlocks {
     val RADIATE_STONEBRICK: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "radiate_stonebrick",
+            factory = Function { StepEffectBlock(it, StepEffectBlock.Effect.RADIATE) },
             destroyTime = 1.5f, explosionResistance = 15.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true, noOcclusion = true,
@@ -959,13 +860,15 @@ object ModBlocks {
 
     @JvmField
     val BROKEN_DIRT: DeferredBlock<Block> = registerSimpleBedrockBlock(
-        SimpleBlockSpec("broken_dirt", 0.7f, 0.0f, SoundType.GRAVEL, noOcclusion = true),
+        SimpleBlockSpec("broken_dirt", 0.7f, 0.0f, SoundType.GRAVEL, noOcclusion = true,
+            factory = Function { StepEffectBlock(it, StepEffectBlock.Effect.BREAK) }),
     )
 
     @JvmField
     val FLESH_BLOCK: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "flesh_block",
+            factory = Function(::FleshBlock),
             destroyTime = 1.0f, explosionResistance = 0.0f,
             sound = SoundType.HONEY_BLOCK, noOcclusion = true,
             loot = LootSpec.none(),
@@ -1004,6 +907,7 @@ object ModBlocks {
     val GHOST_ICE: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "ghost_ice",
+            factory = Function(::GhostIceBlock),
             destroyTime = 1.0f, explosionResistance = 10.0f,
             sound = SoundType.GLASS, friction = 0.98f,
             noOcclusion = true,
@@ -1035,6 +939,7 @@ object ModBlocks {
     val EYE_OF_NATURE_LOG: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "eye_of_nature_log",
+            factory = Function { WatchingBlock(it, WatchingBlock.Kind.NATURE) },
             destroyTime = 3.0f, explosionResistance = 0.0f,
             sound = SoundType.WOOD, noOcclusion = true,
             tags = axeTags(),
@@ -1097,6 +1002,7 @@ object ModBlocks {
             sound = SoundType.WOOD,
             tags = axeTags(),
             model = BlockModelSpec.cubeAll("crate_locked"),
+            factory = Function(::CrateBlock),
         ),
     )
 
@@ -1108,6 +1014,7 @@ object ModBlocks {
             sound = SoundType.WOOD,
             tags = axeTags(),
             model = BlockModelSpec.cubeBottomTop("frozen_crate_locked", "frozen_crate_up", "crate_locked"),
+            factory = Function(::CrateBlock),
         ),
     )
 
@@ -1119,6 +1026,7 @@ object ModBlocks {
             sound = SoundType.WOOD,
             tags = axeTags(),
             model = BlockModelSpec.cubeAll("cave_crate_locked"),
+            factory = Function(::CrateBlock),
         ),
     )
 
@@ -1196,6 +1104,7 @@ object ModBlocks {
     val NUKE_BLOCK: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "nuke_block",
+            factory = Function { InteractiveMachineBlock(it, InteractiveMachineBlock.Kind.NUKE) },
             destroyTime = 1.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             model = BlockModelSpec.cubeBottomTop("nuke_side", "minecraft:tnt_top", "minecraft:tnt_bottom"),
@@ -1223,6 +1132,7 @@ object ModBlocks {
             destroyTime = 3.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             model = BlockModelSpec.cubeBottomTop("lightning_summoner", "weather_console_up", "weather_console_down"),
+            factory = Function { WeatherConsoleBlock(it, WeatherConsoleBlock.Weather.THUNDER) },
         ),
     )
 
@@ -1233,6 +1143,7 @@ object ModBlocks {
             destroyTime = 3.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             model = BlockModelSpec.cubeBottomTop("raining_summoner", "weather_console_up", "weather_console_down"),
+            factory = Function { WeatherConsoleBlock(it, WeatherConsoleBlock.Weather.RAIN) },
         ),
     )
 
@@ -1243,6 +1154,7 @@ object ModBlocks {
             destroyTime = 3.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             model = BlockModelSpec.cubeBottomTop("sunny_summoner", "weather_console_up", "weather_console_down"),
+            factory = Function { WeatherConsoleBlock(it, WeatherConsoleBlock.Weather.CLEAR) },
         ),
     )
 
@@ -1262,6 +1174,7 @@ object ModBlocks {
     val ENCHANTED_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "enchanted_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("enchanted_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1275,6 +1188,7 @@ object ModBlocks {
     val PLAIN_TOWER_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "plain_tower_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("plain_tower_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1288,6 +1202,7 @@ object ModBlocks {
     val ASH_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "ash_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("ash_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1300,6 +1215,7 @@ object ModBlocks {
     val ABYSSAL_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "abyssal_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("abyssal_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1312,6 +1228,7 @@ object ModBlocks {
     val BAT_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "bat_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("bat_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1324,6 +1241,7 @@ object ModBlocks {
     val DEEP_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "deep_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("deep_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1336,6 +1254,7 @@ object ModBlocks {
     val FOREST_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "forest_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("forest_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1348,6 +1267,7 @@ object ModBlocks {
     val SOUL_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "soul_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("soul_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1360,6 +1280,7 @@ object ModBlocks {
     val EVERLASTING_WINTER_SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "everlasting_winter_summoner",
+            factory = Function { RitualSummonerBlock(it, RitualSummonerBlock.RITUALS.getValue("everlasting_winter_summoner")) },
             destroyTime = 3.0f, explosionResistance = 100.0f,
             sound = SoundType.STONE,
             requiresCorrectTool = true,
@@ -1383,6 +1304,7 @@ object ModBlocks {
     val MONITOR_ACTIVATED: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "monitor_activated",
+            factory = Function { WatchingBlock(it, WatchingBlock.Kind.MONITOR) },
             destroyTime = 3.0f, explosionResistance = 50.0f,
             sound = SoundType.METAL,
             lightLevel = 1,
@@ -1398,6 +1320,7 @@ object ModBlocks {
     val ITEM_PICKER: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "item_picker",
+            factory = Function { InteractiveMachineBlock(it, InteractiveMachineBlock.Kind.ITEM_PICKER) },
             destroyTime = 3.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             requiresCorrectTool = true,
@@ -1410,6 +1333,7 @@ object ModBlocks {
     val MINING_MACHINE: DeferredBlock<Block> = registerSimpleBedrockBlock(
         SimpleBlockSpec(
             name = "mining_machine",
+            factory = Function { InteractiveMachineBlock(it, InteractiveMachineBlock.Kind.MINING_MACHINE) },
             destroyTime = 3.0f, explosionResistance = 10.0f,
             sound = SoundType.METAL,
             requiresCorrectTool = true,
@@ -1427,6 +1351,7 @@ object ModBlocks {
             requiresCorrectTool = true,
             tags = pickaxeTags(),
             model = BlockModelSpec.cubeBottomTop("mine", "mine_top", "mine"),
+            factory = Function { StepEffectBlock(it, StepEffectBlock.Effect.MINE) },
         ),
     )
 
@@ -1439,6 +1364,7 @@ object ModBlocks {
             tags = axeTags(),
             // 正面投信口与侧面不同，使用手写六面模型
             model = BlockModelSpec.custom("magic_letter_box"),
+            factory = Function(::MagicLetterBoxBlock),
         ),
     )
 
@@ -1451,6 +1377,7 @@ object ModBlocks {
             requiresCorrectTool = true,
             tags = pickaxeTags(),
             model = BlockModelSpec.cubeBottomTop("flowing_block_side_0", "flowing_block_up", "flowing_block_down"),
+            factory = Function(::FlowingBlock),
         ),
     )
 
@@ -1532,6 +1459,51 @@ object ModBlocks {
             factory = Function { properties -> ShapedBlock(properties, SMALL_STONE_SHAPE) },
             model = BlockModelSpec.custom("small_stone_block_entity"),
             loot = LootSpec.drop(Supplier { Material.SMALL_STONE.get() }),
+        ),
+    )
+
+    private val brackenSpec = SimplePlantSpec(
+        name = "bracken_crop", langMap = emptyMap(), selectionWidth = 12.0, selectionHeight = 13.0,
+        placement = placementOfPaths("grass_block"),
+    )
+
+    @JvmField
+    val BRACKEN_CROP: DeferredBlock<SimplePlantBlock> = registerBlock(
+        BlockConfig.Builder("bracken_crop")
+            .func { properties -> SimplePlantBlock(properties, brackenSpec.placement, 12.0, 13.0) }
+            .props { simplePlantProperties(brackenSpec) }
+            .shouldRegistryBlockItem(false)
+            .blockModelGenerator { models -> generateSimplePlantModel(brackenSpec, models) }
+            .blockLootTableGenerator { tables ->
+                tables.addRangeDrop(getBlockByName("block.${DecIsland.MOD_ID}.bracken_crop").value(), ModItems.BRACKEN.get(), 1.0f, 2.0f)
+            }
+            .build(),
+    )
+
+    private val litMushroomSpec = SimplePlantSpec(
+        name = "lurk_mushroom_lit", langMap = emptyMap(), selectionWidth = 10.0, selectionHeight = 9.0,
+        placement = placementOfPaths("end_stone", "lurk_end_stone"),
+    )
+
+    @JvmField
+    val LURK_MUSHROOM_LIT: DeferredBlock<LurkMushroomLitBlock> = registerBlock(
+        BlockConfig.Builder("lurk_mushroom_lit")
+            .func(::LurkMushroomLitBlock)
+            .props { simplePlantProperties(litMushroomSpec).lightLevel { 6 } }
+            .shouldRegistryBlockItem(false)
+            .blockModelGenerator { models -> generateSimplePlantModel(litMushroomSpec, models) }
+            .blockLootTableGenerator { tables ->
+                tables.addSingleItemDrop(getBlockByName("block.${DecIsland.MOD_ID}.lurk_mushroom_lit").value(), SimplePlant.LURK_MUSHROOM.get().asItem())
+            }
+            .build(),
+    )
+
+    @JvmField
+    val SUMMONER: DeferredBlock<Block> = registerSimpleBedrockBlock(
+        SimpleBlockSpec(
+            name = "summoner", destroyTime = 1.0f, explosionResistance = 5.0f,
+            sound = SoundType.STONE, factory = Function(::SummonerBlock),
+            model = BlockModelSpec.cubeAll(),
         ),
     )
 
@@ -1680,6 +1652,18 @@ object ModBlocks {
         if (spec.name == "ice_rope_block") {
             properties.lightLevel { state -> 7 - state.getValue(IceRopeBlock.STAGE) * 2 }
         }
+        if (spec.name == "flowing_block") {
+            properties.lightLevel { state -> state.getValue(FlowingBlock.ENERGY) * 2 }
+        }
+        if (spec.name in RitualSummonerBlock.RITUALS) {
+            properties.lightLevel { state -> if (state.getValue(RitualSummonerBlock.PHASE) == 2) 7 else 0 }
+        }
+        if (spec.name == "magic_letter_box") {
+            properties.randomTicks()
+        }
+        if (spec.name == "flesh_block") {
+            properties.randomTicks()
+        }
         if (spec.friction != null) {
             properties.friction(spec.friction)
         }
@@ -1708,389 +1692,6 @@ object ModBlocks {
     private fun simpleCropProperties(): BlockBehaviour.Properties =
         BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
             .pushReaction(PushReaction.DESTROY)
-
-    private fun generateSimpleBlockModel(
-        spec: SimpleBlockSpec,
-        blockModels: BlockModelGenerators,
-    ) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
-        if (block is IceRopeBlock) {
-            val variants = (0..2).associateWith { stage ->
-                ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/ice_rope_block_$stage")
-            }
-            variants.forEach { (stage, location) ->
-                blockModels.modelOutput.accept(location) {
-                    JsonObject().apply {
-                        addProperty("parent", "minecraft:block/cube_all")
-                        add("textures", JsonObject().apply { addProperty("all", "${DecIsland.MOD_ID}:block/ice_rope_block_$stage") })
-                    }
-                }
-            }
-            blockModels.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(block).with(
-                    PropertyDispatch.property(IceRopeBlock.STAGE).generate { stage ->
-                        Variant.variant().with(VariantProperties.MODEL, variants.getValue(stage))
-                    },
-                ),
-            )
-            delegateItemModel(blockModels, block, variants.getValue(0))
-            return
-        }
-        if (block is TallDecorationBlock) {
-            val lower = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/${spec.name}_lower")
-            val upper = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/${spec.name}_upper")
-            val geometryName = if (spec.name == "patterned_vase_red_block") "patterned_vase_red" else spec.name
-            val geometry = "${DecIsland.MOD_ID}:bedrock/models/blocks/$geometryName.geo.json"
-            val texture = "${DecIsland.MOD_ID}:block/${spec.name}"
-            blockModels.modelOutput.accept(lower) {
-                JsonObject().apply {
-                    addProperty("loader", "${DecIsland.MOD_ID}:bedrock_block")
-                    addProperty("geometry", geometry)
-                    add("textures", JsonObject().apply {
-                        addProperty("texture", texture)
-                        addProperty("particle", texture)
-                    })
-                }
-            }
-            blockModels.modelOutput.accept(upper) {
-                if (spec.name == "patterned_vase_red_block") {
-                    JsonObject().apply {
-                        addProperty("loader", "${DecIsland.MOD_ID}:bedrock_block")
-                        addProperty("geometry", geometry)
-                        addProperty("geometry_identifier", "geometry.patterned_vase_red_up")
-                        add("textures", JsonObject().apply {
-                            addProperty("texture", texture)
-                            addProperty("particle", texture)
-                        })
-                    }
-                } else {
-                    JsonObject().apply {
-                        addProperty("parent", "minecraft:block/block")
-                        add("textures", JsonObject().apply { addProperty("particle", texture) })
-                    }
-                }
-            }
-            blockModels.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(block).with(
-                    PropertyDispatch.properties(DoublePlantBlock.HALF, TallDecorationBlock.FACING).generate { half, facing ->
-                        val variant = Variant.variant().with(VariantProperties.MODEL, if (half == DoubleBlockHalf.UPPER) upper else lower)
-                        val rotation = when (facing) {
-                            Direction.SOUTH -> VariantProperties.Rotation.R180
-                            Direction.WEST -> VariantProperties.Rotation.R90
-                            Direction.EAST -> VariantProperties.Rotation.R270
-                            else -> VariantProperties.Rotation.R0
-                        }
-                        variant.with(VariantProperties.Y_ROT, rotation)
-                    },
-                ),
-            )
-            if (block.asItem() != Items.AIR) delegateItemModel(blockModels, block, lower)
-            return
-        }
-        when (spec.model.kind) {
-            BlockModelSpec.Kind.CUBE_ALL -> {
-                val texture = spec.model.texture
-                if (texture != null) {
-                    val model = ModelTemplates.CUBE_ALL.create(
-                        block,
-                        TextureMapping.cube(blockTexture(texture)),
-                        blockModels.modelOutput,
-                    )
-                    blockModels.blockStateOutput.accept(simpleBlock(block, model))
-                    delegateItemModel(blockModels, block, model)
-                } else {
-                    blockModels.createTrivialCube(block)
-                    // createTrivialCube 只生成方块模型与 blockstate，需要为 BlockItem 补一个委托物品模型
-                    if (block.asItem() != Items.AIR) {
-                        delegateItemModel(blockModels, block, ModelLocationUtils.getModelLocation(block))
-                    }
-                }
-            }
-
-            BlockModelSpec.Kind.CUSTOM -> {
-                val customPath = spec.model.customPath!!
-                if (customPath !in BEDROCK_BLOCK_MODELS) {
-                    delegateItemModel(
-                        blockModels,
-                        block,
-                        ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/$customPath"),
-                    )
-                } else {
-                val geometryPath = when (customPath) {
-                    "stone_heap" -> "bedrock/models/entity/stone_heap.geo.json"
-                    "stone_road" -> "bedrock/models/entity/stone_road.json"
-                    "small_stone_block_entity" -> "bedrock/models/entity/small_stone.geo.json"
-                    else -> "bedrock/models/blocks/$customPath.geo.json"
-                }
-                val texturePath = when (customPath) {
-                    "stone_heap", "stone_road", "small_stone_block_entity" -> "small_stone"
-                    else -> customPath
-                }
-                val modelLocation = ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/$customPath")
-                blockModels.modelOutput.accept(modelLocation) {
-                    JsonObject().apply {
-                        addProperty("loader", "${DecIsland.MOD_ID}:bedrock_block")
-                        addProperty("geometry", "${DecIsland.MOD_ID}:$geometryPath")
-                        add("textures", JsonObject().apply {
-                            addProperty("texture", "${DecIsland.MOD_ID}:block/$texturePath")
-                            addProperty("particle", "${DecIsland.MOD_ID}:block/$texturePath")
-                        })
-                        // Keep the vanilla block-item GUI presentation. A
-                        // custom geometry has no inherited display transform,
-                        // so without this it is rendered front-on in the
-                        // inventory instead of with Minecraft's isometric tilt.
-                        add("display", JsonObject().apply {
-                            add("gui", JsonObject().apply {
-                                add("rotation", JsonArray().apply {
-                                    add(30)
-                                    add(225)
-                                    add(0)
-                                })
-                                add("translation", JsonArray().apply {
-                                    add(0)
-                                    add(0)
-                                    add(0)
-                                })
-                                add("scale", JsonArray().apply {
-                                    add(0.625)
-                                    add(0.625)
-                                    add(0.625)
-                                })
-                            })
-                        })
-                    }
-                }
-                val stateGenerator = if (customPath == "lampshade") {
-                    MultiVariantGenerator.multiVariant(block, Variant.variant().with(VariantProperties.MODEL, modelLocation))
-                        .with(
-                            PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
-                                .select(Direction.NORTH, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                                .select(Direction.EAST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                                .select(Direction.SOUTH, Variant.variant())
-                                .select(Direction.WEST, Variant.variant().with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)),
-                        )
-                } else {
-                    simpleBlock(block, modelLocation)
-                }
-                blockModels.blockStateOutput.accept(stateGenerator)
-                delegateItemModel(blockModels, block, modelLocation)
-                /*
-                // 手写模型放在 assets/decisland/models/block/ 与 blockstates/ 下，这里仅委托物品模型
-                delegateItemModel(
-                    blockModels,
-                    block,
-                    ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/" + spec.model.customPath),
-                )
-            }
-
-                */
-                }
-            }
-
-            BlockModelSpec.Kind.CUBE_BOTTOM_TOP -> {
-                val model = ModelTemplates.CUBE_BOTTOM_TOP.create(
-                    block,
-                    TextureMapping()
-                        .put(TextureSlot.SIDE, blockTexture(spec.model.sideTexture!!))
-                        .put(TextureSlot.TOP, blockTexture(spec.model.topTexture!!))
-                        .put(TextureSlot.BOTTOM, blockTexture(spec.model.bottomTexture!!)),
-                    blockModels.modelOutput,
-                )
-                blockModels.blockStateOutput.accept(simpleBlock(block, model))
-                delegateItemModel(blockModels, block, model)
-            }
-
-            BlockModelSpec.Kind.COLUMN -> {
-                val model = ModelTemplates.CUBE_COLUMN.create(
-                    block,
-                    TextureMapping.column(
-                        blockTexture(spec.model.sideTexture!!),
-                        blockTexture(spec.model.topTexture!!),
-                    ),
-                    blockModels.modelOutput,
-                )
-                blockModels.blockStateOutput.accept(axisAlignedPillarBlock(block, model))
-                delegateItemModel(blockModels, block, model)
-            }
-        }
-    }
-
-    private fun generateSimplePlantModel(
-        spec: SimplePlantSpec,
-        blockModels: BlockModelGenerators,
-    ) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
-        val model = ModelTemplates.CROSS.create(
-            block,
-            TextureMapping.cross(blockTexture(spec.textureName)),
-            blockModels.modelOutput,
-        )
-        blockModels.blockStateOutput.accept(simpleBlock(block, model))
-        if (block.asItem() != Items.AIR) {
-            ModelTemplates.FLAT_ITEM.create(
-                ModelLocationUtils.getModelLocation(block.asItem()),
-                TextureMapping.layer0(blockTexture(spec.textureName)),
-                blockModels.modelOutput,
-            )
-        }
-    }
-
-    private fun generateSimpleCropModel(
-        spec: SimpleCropSpec,
-        blockModels: BlockModelGenerators,
-    ) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
-        if (spec.crossModel) {
-            createSimpleFlatItemModel(blockModels, spec.seedItem.get().asItem())
-            val stageModels = mutableMapOf<Int, ResourceLocation>()
-            blockModels.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(block).with(
-                    PropertyDispatch.property(CropBlock.AGE).generate { age ->
-                        val stage = spec.ageToModelStage[age.toInt()]
-                        val model = stageModels.getOrPut(stage) {
-                            val suffix = "_stage$stage"
-                            ModelTemplates.CROSS.createWithSuffix(
-                                block,
-                                suffix,
-                                TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix)),
-                                blockModels.modelOutput,
-                            )
-                        }
-                        Variant.variant().with(VariantProperties.MODEL, model)
-                    },
-                ),
-            )
-        } else {
-            createCropBlockModel(blockModels, block, CropBlock.AGE, spec.ageToModelStage)
-        }
-    }
-
-    private fun blockTexture(name: String): ResourceLocation =
-        if (':' in name) {
-            val (namespace, path) = name.split(':', limit = 2)
-            ResourceLocation.fromNamespaceAndPath(namespace, "block/$path")
-        } else {
-            ResourceLocation.fromNamespaceAndPath(DecIsland.MOD_ID, "block/$name")
-        }
-
-    private fun generateSimpleBlockLoot(
-        spec: SimpleBlockSpec,
-        lootTables: ModBlockLootTablesProvider,
-    ) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
-        val dropItem = spec.loot.dropItem?.get()
-        when {
-            spec.loot.noDrop -> lootTables.addNoDrop(block)
-            spec.loot.weighted != null ->
-                lootTables.addWeightedDrop(
-                    block,
-                    spec.loot.weighted.map { Triple(it.item.get(), it.weight, it.maxCount) },
-                )
-            spec.loot.chance != null && dropItem != null -> lootTables.addChanceDrop(block, dropItem, spec.loot.chance)
-            dropItem == null -> lootTables.addDropSelf(block)
-            spec.loot.silkTouch -> lootTables.addSilkTouchRangeDrop(block, dropItem, spec.loot.minCount, spec.loot.maxCount)
-            spec.loot.minCount == 1.0f && spec.loot.maxCount == 1.0f -> lootTables.addSingleItemDrop(block, dropItem)
-            else -> lootTables.addRangeDrop(block, dropItem, spec.loot.minCount, spec.loot.maxCount)
-        }
-    }
-
-    private fun generateSimpleCropLoot(
-        spec: SimpleCropSpec,
-        lootTables: ModBlockLootTablesProvider,
-    ) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.${spec.name}").value()
-        lootTables.addCropDrop(
-            block,
-            spec.cropItem.get().asItem(),
-            spec.seedItem.get().asItem(),
-            LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                .setProperties(
-                    StatePropertiesPredicate.Builder.properties()
-                        .hasProperty(CropBlock.AGE, CropBlock.MAX_AGE),
-                ),
-        )
-    }
-
-    private fun generateCornCropModel(blockModels: BlockModelGenerators) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.corn_crop").value()
-        createSimpleFlatItemModel(blockModels, Crop.CORN_SEEDS.get().asItem())
-        val stageModels = mutableMapOf<String, ResourceLocation>()
-        blockModels.blockStateOutput.accept(
-            MultiVariantGenerator.multiVariant(block).with(
-                PropertyDispatch.properties(CornCropBlock.AGE, DoublePlantBlock.HALF).generate { age, half ->
-                    val stage =
-                        if (half == DoubleBlockHalf.UPPER) {
-                            age.toInt().coerceAtMost(CornCropBlock.UPPER_MAX_AGE)
-                        } else {
-                            age.toInt()
-                        }
-                    val halfName = if (half == DoubleBlockHalf.UPPER) "upper" else "lower"
-                    val suffix = "_${halfName}_stage$stage"
-                    val model = stageModels.getOrPut(suffix) {
-                        val textureMapping = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix))
-                        ModelTemplates.CROSS.createWithSuffix(block, suffix, textureMapping, blockModels.modelOutput)
-                    }
-                    Variant.variant().with(VariantProperties.MODEL, model)
-                },
-            ),
-        )
-    }
-
-    // 1.21.1 ports of BlockModelGenerators' private/package-private helpers built on the public data-model classes.
-    private fun simpleBlock(block: Block, modelLocation: ResourceLocation): MultiVariantGenerator =
-        MultiVariantGenerator.multiVariant(block, Variant.variant().with(VariantProperties.MODEL, modelLocation))
-
-    private fun axisAlignedPillarBlock(block: Block, modelLocation: ResourceLocation): MultiVariantGenerator =
-        MultiVariantGenerator.multiVariant(block, Variant.variant().with(VariantProperties.MODEL, modelLocation))
-            .with(
-                PropertyDispatch.property(BlockStateProperties.AXIS)
-                    .select(Direction.Axis.Y, Variant.variant())
-                    .select(Direction.Axis.Z, Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
-                    .select(
-                        Direction.Axis.X,
-                        Variant.variant()
-                            .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
-                            .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90),
-                    ),
-            )
-
-    private fun delegateItemModel(blockModels: BlockModelGenerators, block: Block, modelLocation: ResourceLocation) {
-        blockModels.modelOutput.accept(ModelLocationUtils.getModelLocation(block.asItem()), DelegatedModel(modelLocation))
-    }
-
-    private fun createSimpleFlatItemModel(blockModels: BlockModelGenerators, item: Item) {
-        ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(item), TextureMapping.layer0(item), blockModels.modelOutput)
-    }
-
-    private fun createCropBlockModel(
-        blockModels: BlockModelGenerators,
-        cropBlock: Block,
-        ageProperty: IntegerProperty,
-        ageToVisualStageMapping: IntArray,
-    ) {
-        require(ageProperty.possibleValues.size == ageToVisualStageMapping.size)
-        val stageModels = mutableMapOf<Int, ResourceLocation>()
-        val propertyDispatch = PropertyDispatch.property(ageProperty).generate { age ->
-            val stage = ageToVisualStageMapping[age.toInt()]
-            val model = stageModels.getOrPut(stage) {
-                val suffix = "_stage$stage"
-                ModelTemplates.CROP.createWithSuffix(
-                    cropBlock,
-                    suffix,
-                    TextureMapping.crop(TextureMapping.getBlockTexture(cropBlock, suffix)),
-                    blockModels.modelOutput,
-                )
-            }
-            Variant.variant().with(VariantProperties.MODEL, model)
-        }
-        createSimpleFlatItemModel(blockModels, cropBlock.asItem())
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.multiVariant(cropBlock).with(propertyDispatch))
-    }
-
-    private fun generateCornCropLoot(lootTables: ModBlockLootTablesProvider) {
-        val block = getBlockByName("block.${DecIsland.MOD_ID}.corn_crop").value()
-        lootTables.addCornCropDrop(block, Food.CORN.get())
-    }
 
     private fun oreSpec(
         name: String,

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:smoker"
+    },
+    "A": {
+      "item": "decisland:ender_core"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    },
+    "X": {
+      "item": "decisland:ender_breath"
+    }
+  },
+  "pattern": [
+    "XBX",
+    "A#A",
+    "XAX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:item_picker"
+  }
+}

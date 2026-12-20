@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "minecraft:torch"
+    },
+    "X": {
+      "item": "decisland:smooth_amethyst_block"
+    }
+  },
+  "pattern": [
+    "A",
+    "X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:amethyst_lantern"
+  }
+}

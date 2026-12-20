@@ -1,6 +1,51 @@
 {
   "variants": {
-    "": {
+    "age=0": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=1": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=10": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=11": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=12": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=13": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=14": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=15": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=2": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=3": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=4": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=5": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=6": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=7": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=8": {
+      "model": "decisland:block/flesh_block"
+    },
+    "age=9": {
       "model": "decisland:block/flesh_block"
     }
   }

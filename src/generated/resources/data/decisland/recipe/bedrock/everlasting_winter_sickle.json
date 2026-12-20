@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:diamond_sickle"
+    },
+    "B": {
+      "item": "decisland:everlasting_winter_stick"
+    },
+    "X": {
+      "item": "decisland:everlasting_winter_ingot"
+    }
+  },
+  "pattern": [
+    " XX",
+    " AX",
+    "B X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:everlasting_winter_sickle"
+  }
+}

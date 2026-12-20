@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_frozen_ray_staff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:frozen_ray_staff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/blizzard_staff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_frozen_ray_staff"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/blizzard_staff"
+    ]
+  }
+}

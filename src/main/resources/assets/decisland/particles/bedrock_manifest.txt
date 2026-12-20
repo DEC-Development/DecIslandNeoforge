@@ -7,6 +7,15 @@ everlasting_winter_spurt.particle.json
 everlasting_winter_seep.particle.json
 snowflake.particle.json
 ghost_spurt.particle.json
+ghost_spurt_big.particle.json
+ash_cage_huge.particle.json
+ash_cage_small.particle.json
+frozen_cage_huge.particle.json
+frozen_cage_small.particle.json
+ash_spawn.particle.json
+bat_dust_rising.particle.json
+bat_dust_spurt_big.particle.json
+host_of_deep_spawn.particle.json
 soul.particle.json
 magic_increase.particle.json
 magic_decrease.particle.json

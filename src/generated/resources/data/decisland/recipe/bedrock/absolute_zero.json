@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:blizzard_sword"
+    },
+    "A": {
+      "item": "decisland:ancient_ice"
+    },
+    "X": {
+      "item": "decisland:ice_heart"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "A#A",
+    "XAX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:absolute_zero"
+  }
+}

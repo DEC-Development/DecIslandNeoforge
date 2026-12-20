@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "A": {
+      "item": "decisland:copper_nugget"
+    },
+    "X": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    " AX",
+    " #A",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:wooden_staff"
+  }
+}

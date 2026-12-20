@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_substance": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:ender_substance"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/wither_substance"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_substance"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/wither_substance"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/skull1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wither_substance": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:wither_substance"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wither_substance"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/skull1"
+    ]
+  }
+}

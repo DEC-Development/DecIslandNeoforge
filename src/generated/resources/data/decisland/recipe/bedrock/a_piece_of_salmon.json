@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:salmon"
+    }
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "decisland:a_piece_of_salmon"
+  }
+}

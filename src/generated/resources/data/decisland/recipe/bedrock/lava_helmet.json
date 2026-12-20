@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:lava_ingot"
+    },
+    "X": {
+      "item": "minecraft:magma_block"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "X X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:lava_helmet"
+  }
+}

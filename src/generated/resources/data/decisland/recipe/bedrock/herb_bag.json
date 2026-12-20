@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "decisland:hemp_rope"
+    },
+    "B": {
+      "item": "decisland:bizarre_chilli"
+    },
+    "C": {
+      "item": "decisland:experience_flower_seeds"
+    },
+    "D": {
+      "item": "minecraft:nether_wart"
+    },
+    "X": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCD",
+    "XXX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:herb_bag"
+  }
+}

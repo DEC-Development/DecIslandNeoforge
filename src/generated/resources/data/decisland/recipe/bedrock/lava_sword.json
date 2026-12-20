@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:iron_stick"
+    },
+    "A": {
+      "item": "minecraft:lava_bucket"
+    },
+    "B": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    },
+    "X": {
+      "item": "decisland:lava_ingot"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "BXB",
+    "A#A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:lava_sword"
+  }
+}

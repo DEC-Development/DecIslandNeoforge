@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ender_bone"
+    },
+    "A": {
+      "item": "decisland:ender_powder"
+    },
+    "C": {
+      "item": "decisland:ender_breath"
+    },
+    "X": {
+      "item": "decisland:ender_core"
+    }
+  },
+  "pattern": [
+    "AXA",
+    "#C#",
+    "A#A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:ender_ring"
+  }
+}

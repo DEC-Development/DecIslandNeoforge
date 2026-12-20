@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "A": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "X": {
+      "item": "decisland:infinite_crystal_nucleus_1"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:infinite_crystal_nucleus_2"
+  }
+}

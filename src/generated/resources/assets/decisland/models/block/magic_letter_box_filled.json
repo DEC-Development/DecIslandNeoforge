@@ -1,0 +1,6 @@
+{
+  "parent": "decisland:block/magic_letter_box",
+  "textures": {
+    "front": "decisland:block/magic_letter_box_front_with_magic_scroll_blue"
+  }
+}

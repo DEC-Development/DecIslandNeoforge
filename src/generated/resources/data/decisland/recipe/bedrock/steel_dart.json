@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:steel_ingot"
+    },
+    "X": {
+      "item": "decisland:steel_nugget"
+    }
+  },
+  "pattern": [
+    " X ",
+    "XAX",
+    " X "
+  ],
+  "result": {
+    "count": 16,
+    "id": "decisland:steel_dart"
+  }
+}

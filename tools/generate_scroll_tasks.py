@@ -1,13 +1,23 @@
+import argparse
 import json, re
 from pathlib import Path
 
-root = Path('E:/MCPEAddons/Dec/DecIslandB')
+project = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description='Generate blue scroll rules and localized task text')
+parser.add_argument('--behavior-pack', type=Path, required=True, help='Bedrock behavior pack directory')
+args = parser.parse_args()
+root = args.behavior_pack.resolve()
 script = (root/'scripts/out/dec/server/data/Task.js').read_text(encoding='utf-8')
-lang = {}
-for line in Path('src/main/resources/bedrock_lang/zh_CN.lang').read_text(encoding='utf-8').splitlines():
-    if '=' in line:
-        k, v = line.split('=', 1)
-        lang[k] = v
+def read_lang(locale):
+    entries = {}
+    for line in (project/f'src/main/resources/bedrock_lang/{locale}.lang').read_text(encoding='utf-8').splitlines():
+        if '=' in line:
+            k, v = line.split('=', 1)
+            entries[k] = v
+    return entries
+
+languages = {'zh_cn': read_lang('zh_CN'), 'en_us': read_lang('en_US')}
+texts = {locale: {} for locale in languages}
 
 out = []
 seen_ids = set()
@@ -40,7 +50,16 @@ for tid, xp, body in re.findall(r'new DecTask\("(\d+)",\s*(\d+),\s*\[(.*?)\]\s*\
                     elif 'pools' in entry: collect(entry)
         collect(json.loads(loot.read_text(encoding='utf-8')))
     prefix = f'text.dec:task_{tid}_'
-    out.append({'id': tid, 'xp': int(xp), 'title': lang.get(prefix+'title.name', tid), 'body': lang.get(prefix+'body.name',''), 'complete': lang.get(prefix+'complete.name','任务完成！'), 'requirements':req, 'cost':cost, 'reward':reward, 'minLevel':40 if '[lm=40]' in body else 0})
-path = Path('src/main/resources/assets/decisland/scroll_tasks.json')
+    for locale, lang in languages.items():
+        key = f'task.decisland.{tid}'
+        texts[locale][key+'.title'] = lang.get(prefix+'title.name', tid)
+        texts[locale][key+'.body'] = lang.get(prefix+'body.name', '')
+        texts[locale][key+'.complete'] = lang.get(prefix+'complete.name', '任务完成！' if locale == 'zh_cn' else 'Task complete!')
+    out.append({'id': tid, 'xp': int(xp), 'requirements':req, 'cost':cost, 'reward':reward, 'minLevel':40 if '[lm=40]' in body else 0})
+path = project/'src/main/resources/assets/decisland/scroll_tasks.json'
 path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
+for locale, entries in texts.items():
+    text_path = project/f'src/main/resources/scroll_lang/{locale}.json'
+    text_path.parent.mkdir(parents=True, exist_ok=True)
+    text_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f'Wrote {len(out)} tasks to {path}')

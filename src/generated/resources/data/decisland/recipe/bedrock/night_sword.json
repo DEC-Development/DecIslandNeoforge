@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:star_sword"
+    },
+    "B": {
+      "item": "decisland:complete_bat_wing"
+    },
+    "C": {
+      "item": "decisland:leaves_dagger"
+    },
+    "D": {
+      "item": "decisland:bat_staff"
+    },
+    "E": {
+      "item": "decisland:illager_sword"
+    },
+    "X": {
+      "item": "decisland:dark_debris"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "BAB",
+    "CDE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:night_sword"
+  }
+}

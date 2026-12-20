@@ -1,6 +1,13 @@
 package com.dec.decisland.datagen
 
 import com.dec.decisland.datagen.RecipeProvider.RecipeContext
+import com.dec.decisland.datagen.RecipeProvider.recipe.AccessoryRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.ArmorRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.BlockRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.CropRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.GiftRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.MiscRecipes
+import com.dec.decisland.datagen.RecipeProvider.recipe.VanillaRecipes
 import com.dec.decisland.datagen.RecipeProvider.recipe.CookingRecipes
 import com.dec.decisland.datagen.RecipeProvider.recipe.FishRecipes
 import com.dec.decisland.datagen.RecipeProvider.recipe.FoodRecipes
@@ -30,5 +37,12 @@ class ModRecipeProvider(
         ToolRecipes.build(context)
         SummonItemRecipes.build(context)
         CookingRecipes.build(context)
+        AccessoryRecipes.build(context)
+        ArmorRecipes.build(context)
+        BlockRecipes.build(context)
+        CropRecipes.build(context)
+        GiftRecipes.build(context)
+        MiscRecipes.build(context)
+        VanillaRecipes.build(context)
     }
 }

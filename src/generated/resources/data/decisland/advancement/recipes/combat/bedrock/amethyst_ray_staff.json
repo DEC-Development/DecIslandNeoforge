@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_staff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:iron_staff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/amethyst_ray_staff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_staff"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/amethyst_ray_staff"
+    ]
+  }
+}

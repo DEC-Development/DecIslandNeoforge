@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:red_dye"
+    },
+    "X": {
+      "item": "minecraft:crimson_planks"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "X#X",
+    "XAX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "decisland:golden_bookshelf_frame"
+  }
+}

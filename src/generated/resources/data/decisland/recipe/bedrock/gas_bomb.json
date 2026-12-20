@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:poison_gland"
+    },
+    "X": {
+      "item": "decisland:smoke_bomb"
+    }
+  },
+  "pattern": [
+    " X ",
+    "XAX",
+    " X "
+  ],
+  "result": {
+    "count": 4,
+    "id": "decisland:gas_bomb"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ice_brick_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:ice_brick_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/ice_mixed_brick"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ice_brick_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/ice_mixed_brick"
+    ]
+  }
+}

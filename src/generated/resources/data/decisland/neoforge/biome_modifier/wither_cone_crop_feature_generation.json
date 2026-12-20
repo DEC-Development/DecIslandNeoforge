@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_desert",
+  "features": "decisland:wither_cone_crop_feature",
+  "step": "vegetal_decoration"
+}

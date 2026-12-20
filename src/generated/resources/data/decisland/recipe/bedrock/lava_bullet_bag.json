@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:lava_ingot"
+    },
+    "B": {
+      "item": "decisland:hunter_bullet_bag"
+    },
+    "C": {
+      "item": "minecraft:magma_block"
+    },
+    "D": {
+      "item": "minecraft:blaze_rod"
+    },
+    "X": {
+      "item": "minecraft:lava_bucket"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "#B#",
+    "DXD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:lava_bullet_bag"
+  }
+}

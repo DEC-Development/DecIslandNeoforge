@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_a_bowl_of_rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:a_bowl_of_rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/brain_rice"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_a_bowl_of_rice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/brain_rice"
+    ]
+  }
+}

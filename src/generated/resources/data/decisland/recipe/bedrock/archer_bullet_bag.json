@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ghost_ingot"
+    },
+    "B": {
+      "item": "decisland:lava_bullet_bag"
+    },
+    "C": {
+      "item": "decisland:ender_core"
+    },
+    "D": {
+      "item": "decisland:soul_blaze_rod"
+    },
+    "X": {
+      "item": "decisland:ice_heart"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "#B#",
+    "DXD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:archer_bullet_bag"
+  }
+}

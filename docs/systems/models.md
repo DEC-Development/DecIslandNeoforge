@@ -9,7 +9,7 @@
 
 `DecIslandClient.registerGeometryLoaders` 注册方块 loader。实体 geometry 和动画由 `BedrockEntityAssets` 读取、解析并缓存；它支持 `minecraft:geometry` 数组，也兼容旧 `geometry.*` 格式。若同一文件有多个 geometry，可指定 `geometry_identifier`。动画从 `animations` 对象读取，`BedrockAnimationClip` 在关键帧之间插值；`BedrockAnimatedEntityModel` 应用骨骼旋转和缩放。静态实体可以没有动画。
 
-实体的贴图及渲染器选择在 `client/renderer/`，例如 `BedrockMobRenderer`。`GeneratedMobClient.kt` 是 `tools/entity_port/generate.mjs` 的生成结果；批量实体应先核对该生成链，再修改生成文件。
+实体的贴图及渲染器选择在 `client/renderer/`，例如 `BedrockMobRenderer`。`BedrockEntityAssets` 缓存解析后的 geometry 和 animation；客户端资源重载事件会清空三个缓存，使资源包更改生效。`GeneratedMobClient.kt` 是 `tools/entity_port/generate.mjs` 的生成结果；批量实体应先核对该生成链，再修改生成文件。生成器运行示例：`node tools/entity_port/generate.mjs --behavior-pack <行为包目录> --resource-pack <资源包目录> [--categories <分类文件>]`。
 
 ## 方块模型写法
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:flintlock_pro"
+    },
+    "A": {
+      "item": "minecraft:lava_bucket"
+    },
+    "B": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    },
+    "X": {
+      "item": "decisland:lava_ingot"
+    }
+  },
+  "pattern": [
+    "CCA",
+    "X#X",
+    "BCA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:lava_flintlock"
+  }
+}

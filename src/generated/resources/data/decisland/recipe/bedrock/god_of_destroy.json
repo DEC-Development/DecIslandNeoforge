@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:blaze_rod"
+    },
+    "A": {
+      "item": "decisland:ender_core"
+    },
+    "B": {
+      "item": "decisland:destroy_staff"
+    },
+    "C": {
+      "item": "minecraft:diamond_block"
+    },
+    "X": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "pattern": [
+    "AXA",
+    "ABA",
+    "C#C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:god_of_destroy"
+  }
+}

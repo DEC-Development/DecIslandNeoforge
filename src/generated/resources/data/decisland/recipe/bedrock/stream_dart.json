@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:stream_stone"
+    },
+    "X": {
+      "item": "decisland:iron_dart"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XAX",
+    "XXX"
+  ],
+  "result": {
+    "count": 16,
+    "id": "decisland:stream_dart"
+  }
+}

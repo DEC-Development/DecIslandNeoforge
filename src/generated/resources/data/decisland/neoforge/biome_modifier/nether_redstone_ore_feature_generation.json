@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_nether",
+  "features": "decisland:nether_redstone_ore_feature",
+  "step": "underground_ores"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:soul_sand_valley",
+  "features": "decisland:nether_soul_soil_diamond_ore_underground_feature",
+  "step": "underground_ores"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "C": {
+      "item": "decisland:ender_bone"
+    },
+    "X": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    " X ",
+    "A A",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:crying_boots"
+  }
+}

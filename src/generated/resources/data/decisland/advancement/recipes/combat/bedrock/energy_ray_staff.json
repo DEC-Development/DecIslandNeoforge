@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/energy_ray_staff"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wooden_staff": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:wooden_staff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wooden_staff"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/energy_ray_staff"
+    ]
+  }
+}

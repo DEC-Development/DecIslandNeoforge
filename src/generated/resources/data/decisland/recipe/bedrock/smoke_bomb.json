@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:dirt"
+    },
+    "A": {
+      "item": "decisland:hemp_rope"
+    },
+    "B": {
+      "item": "minecraft:gravel"
+    },
+    "C": {
+      "item": "minecraft:coarse_dirt"
+    },
+    "X": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    "BCA",
+    "#XC",
+    "B#B"
+  ],
+  "result": {
+    "count": 4,
+    "id": "decisland:smoke_bomb"
+  }
+}

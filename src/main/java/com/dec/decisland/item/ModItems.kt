@@ -11,6 +11,8 @@ import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.SwordItem
+import net.minecraft.world.item.Tiers
 import net.minecraft.world.item.Items.*
 import net.minecraft.world.level.ItemLike
 import net.neoforged.bus.api.IEventBus
@@ -24,6 +26,21 @@ object ModItems {
         DeferredRegister.createItems(DecIsland.MOD_ID)
     private val ITEM_CONFIGS = mutableListOf<ItemConfig>()
     private val ITEM_CONFIGS_BY_NAME = linkedMapOf<String, ItemConfig>()
+    // Bedrock has these vanilla copper items, but Java 1.21.1 does not.
+    @JvmField
+    val COPPER_NUGGET: DeferredItem<Item> = registerItem(
+        ItemConfig.Builder("copper_nugget", mapOf("en_us" to "Copper Nugget", "zh_cn" to "铜粒"))
+            .creativeTab(ModCreativeModeTabs.DECISLAND_MATERIALS_TAB).build()
+    )
+
+    @JvmField
+    val COPPER_SWORD: DeferredItem<Item> = registerItem(
+        ItemConfig.Builder("copper_sword", mapOf("en_us" to "Copper Sword", "zh_cn" to "铜剑"))
+            .props { Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f)).durability(250) }
+            .func { properties -> SwordItem(Tiers.IRON, properties) }
+            .modelTemplate(ModelTemplates.FLAT_HANDHELD_ITEM)
+            .creativeTab(ModCreativeModeTabs.DECISLAND_WEAPONS_TAB).build()
+    )
     //    public static final DeferredItem<Item> A_BOWL_OF_RICE =
 //            ITEMS.registerSimpleItem("a_bowl_of_rice", props -> props.food(
 //                    FoodProperties(10, 10, true),

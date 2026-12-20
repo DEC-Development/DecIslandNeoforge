@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ice_heart"
+    },
+    "X": {
+      "item": "decisland:soul"
+    }
+  },
+  "pattern": [
+    " X ",
+    "X#X",
+    " X "
+  ],
+  "result": {
+    "count": 10,
+    "id": "decisland:entity_soul"
+  }
+}

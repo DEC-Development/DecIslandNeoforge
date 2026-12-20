@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_bone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:ender_bone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/ender_bone_smoker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_bone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/ender_bone_smoker"
+    ]
+  }
+}

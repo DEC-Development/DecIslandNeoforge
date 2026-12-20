@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_flintlock_bullet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:flintlock_bullet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/bullet_bag"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_flintlock_bullet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/bullet_bag"
+    ]
+  }
+}

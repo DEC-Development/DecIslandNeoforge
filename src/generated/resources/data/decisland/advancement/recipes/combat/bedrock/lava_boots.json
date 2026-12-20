@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lava_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:lava_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/lava_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lava_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/lava_boots"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_key": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:iron_key"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/furnace_iron_key_blast_furnace"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_key"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/furnace_iron_key_blast_furnace"
+    ]
+  }
+}

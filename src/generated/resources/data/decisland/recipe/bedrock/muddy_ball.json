@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:mud"
+    }
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "decisland:muddy_ball"
+  }
+}

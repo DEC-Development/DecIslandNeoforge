@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:stream_stone"
+    },
+    "A": {
+      "item": "minecraft:conduit"
+    },
+    "X": {
+      "item": "decisland:magic_powder"
+    }
+  },
+  "pattern": [
+    "X#X",
+    "#A#",
+    "X#X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:magic_surge_core"
+  }
+}

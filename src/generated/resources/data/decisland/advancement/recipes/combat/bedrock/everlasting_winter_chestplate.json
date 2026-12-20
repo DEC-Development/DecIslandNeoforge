@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_everlasting_winter_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:everlasting_winter_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/everlasting_winter_chestplate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_everlasting_winter_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/everlasting_winter_chestplate"
+    ]
+  }
+}

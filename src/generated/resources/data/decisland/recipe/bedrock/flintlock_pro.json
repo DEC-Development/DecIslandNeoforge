@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:steel_ingot"
+    },
+    "A": {
+      "tag": "minecraft:logs"
+    },
+    "B": {
+      "item": "decisland:flintlock"
+    },
+    "X": {
+      "item": "minecraft:spyglass"
+    }
+  },
+  "pattern": [
+    " X ",
+    "#BA",
+    "## "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:flintlock_pro"
+  }
+}

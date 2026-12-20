@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    },
+    "X": {
+      "item": "decisland:empty_totem"
+    }
+  },
+  "pattern": [
+    "B#B",
+    "AXA",
+    "C#C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:fire_totem"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:golden_leggings"
+    },
+    "B": {
+      "item": "decisland:ice_ingot"
+    },
+    "X": {
+      "item": "decisland:ice_brick"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "XBX",
+    "X X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:frozen_leggings"
+  }
+}

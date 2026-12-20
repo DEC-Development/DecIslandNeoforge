@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pollution_algae": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:pollution_algae"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/dark_pearl"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pollution_algae"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/dark_pearl"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:melon_seeds"
+  },
+  "result": {
+    "count": 1,
+    "id": "decisland:fried_melon_seed"
+  }
+}

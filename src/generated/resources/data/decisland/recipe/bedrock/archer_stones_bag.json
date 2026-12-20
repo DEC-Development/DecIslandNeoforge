@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ghost_ingot"
+    },
+    "B": {
+      "item": "decisland:stones_bag"
+    },
+    "X": {
+      "item": "decisland:ice_heart"
+    }
+  },
+  "pattern": [
+    " X ",
+    "#B#",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:archer_stones_bag"
+  }
+}

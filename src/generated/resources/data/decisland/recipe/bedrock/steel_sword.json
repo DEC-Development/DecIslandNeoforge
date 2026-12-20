@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:steel_ingot"
+    },
+    "X": {
+      "item": "decisland:iron_stick"
+    }
+  },
+  "pattern": [
+    "A",
+    "A",
+    "X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:steel_sword"
+  }
+}

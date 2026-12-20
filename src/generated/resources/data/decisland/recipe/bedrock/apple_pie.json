@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:apple"
+    },
+    "X": {
+      "item": "minecraft:pumpkin_pie"
+    }
+  },
+  "pattern": [
+    "# ",
+    "X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:apple_pie"
+  }
+}

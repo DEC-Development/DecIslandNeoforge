@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:feather"
+    },
+    "G": {
+      "item": "decisland:ender_powder"
+    },
+    "T": {
+      "item": "decisland:ender_breath"
+    }
+  },
+  "pattern": [
+    "GTG",
+    "TET",
+    "GTG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:shadow_feather"
+  }
+}

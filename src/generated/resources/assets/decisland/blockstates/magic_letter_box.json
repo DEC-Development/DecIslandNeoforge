@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=east,has_letter=false": {
+      "model": "decisland:block/magic_letter_box",
+      "y": 90
+    },
+    "facing=east,has_letter=true": {
+      "model": "decisland:block/magic_letter_box_filled",
+      "y": 90
+    },
+    "facing=north,has_letter=false": {
+      "model": "decisland:block/magic_letter_box",
+      "y": 0
+    },
+    "facing=north,has_letter=true": {
+      "model": "decisland:block/magic_letter_box_filled",
+      "y": 0
+    },
+    "facing=south,has_letter=false": {
+      "model": "decisland:block/magic_letter_box",
+      "y": 180
+    },
+    "facing=south,has_letter=true": {
+      "model": "decisland:block/magic_letter_box_filled",
+      "y": 180
+    },
+    "facing=west,has_letter=false": {
+      "model": "decisland:block/magic_letter_box",
+      "y": 270
+    },
+    "facing=west,has_letter=true": {
+      "model": "decisland:block/magic_letter_box_filled",
+      "y": 270
+    }
+  }
+}

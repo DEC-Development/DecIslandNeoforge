@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "decisland:block/cave_crate"
+    "unlocked=false": {
+      "model": "decisland:block/cave_crate_locked"
+    },
+    "unlocked=true": {
+      "model": "decisland:block/cave_crate_unlocked"
     }
   }
 }

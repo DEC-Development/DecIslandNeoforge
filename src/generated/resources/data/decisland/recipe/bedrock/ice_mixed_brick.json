@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "decisland:snow_brick_block"
+    },
+    "X": {
+      "item": "decisland:ice_brick_block"
+    }
+  },
+  "pattern": [
+    "XA",
+    "AX"
+  ],
+  "result": {
+    "count": 4,
+    "id": "decisland:ice_mixed_brick"
+  }
+}

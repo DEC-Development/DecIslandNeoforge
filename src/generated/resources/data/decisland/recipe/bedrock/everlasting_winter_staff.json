@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:frozen_ray_staff"
+    },
+    "X": {
+      "item": "decisland:everlasting_winter_ingot"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XAX",
+    "XXX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:everlasting_winter_staff"
+  }
+}

@@ -3,10 +3,20 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
+import { fileURLToPath } from 'url';
 
-const BP = 'C:/Users/Administrator/Desktop/bedrock/DecIslandB';
-const RP = 'C:/Users/Administrator/Desktop/bedrock/DecIslandR';
-const PROJ = 'f:/DecIslandNeoforge-main';
+const args = process.argv.slice(2);
+const option = (name) => { const i = args.indexOf(name); return i < 0 ? undefined : args[i + 1]; };
+if (args.includes('--help')) {
+  console.log('Usage: node tools/entity_port/generate.mjs --behavior-pack <dir> --resource-pack <dir> [--categories <file>]');
+  process.exit(0);
+}
+const BP = option('--behavior-pack');
+const RP = option('--resource-pack');
+if (!BP || !RP || !fs.existsSync(BP) || !fs.existsSync(RP)) {
+  throw new Error('Provide existing --behavior-pack and --resource-pack directories');
+}
+const PROJ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const RES = `${PROJ}/src/main/resources`;
 const SRC = `${PROJ}/src/main/java/com/dec/decisland`;
 
@@ -861,8 +871,9 @@ log.info.push(`贴图ID池: dec ${[...ITEM_IDS].filter((i) => !i.startsWith('mc:
 const results = [];
 const texOverrideMap = {}; // name → 原版基类实体是否有自定义贴图（决定是否覆写 getTextureLocation）
 const eggColors = {};     // name → { bg, hi } 刷怪蛋颜色（贴图平均色/名字哈希兜底）
-const categorized = fs.existsSync('C:/Users/Administrator/AppData/Local/Temp/bedrock_entity_cats.txt')
-  ? fs.readFileSync('C:/Users/Administrator/AppData/Local/Temp/bedrock_entity_cats.txt', 'utf8') : '';
+const categoriesPath = option('--categories');
+const categorized = categoriesPath && fs.existsSync(categoriesPath)
+  ? fs.readFileSync(categoriesPath, 'utf8') : '';
 
 for (const name of PORT_LIST) {
   const bh = parseBehavior(name);
@@ -1173,7 +1184,7 @@ ${spawnEntries.join(',\n')}
 }
 `;
 fs.writeFileSync(`${SRC}/entity/GeneratedMobs.kt`, g);
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/client_spec.json', JSON.stringify(clientSpec, null, 1));
+fs.writeFileSync(`${PROJ}/tools/entity_port/client_spec.json`, JSON.stringify(clientSpec, null, 1));
 
 // --- 客户端渲染器 GeneratedMobClient.kt ---
 const vanillaRens = clientSpec.filter((c) => c.kind === 'vanilla');
@@ -1237,6 +1248,6 @@ fs.writeFileSync(`${SRC}/client/renderer/GeneratedMobClient.kt`, rc);
 console.log(`\n=== 完成 ${results.length} 个实体 ===`);
 console.log(`原版基类: ${results.filter((r) => r.impl.kind === 'vanilla').length}, 自定义模型: ${results.filter((r) => r.impl.kind === 'custom').length}`);
 console.log(`战利品表: ${results.filter((r) => r.loot.written).length}, 生成条件: ${results.filter((r) => r.spawn).length}`);
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/gen_report.txt',
+fs.writeFileSync(`${PROJ}/tools/entity_port/gen_report.txt`,
   `WARN (${log.warn.length}):\n${log.warn.map((w) => '  ' + w).join('\n')}\n\nINFO:\n${log.info.map((w) => '  ' + w).join('\n')}\n`);
 console.log(`警告 ${log.warn.length} 条 → tools/entity_port/gen_report.txt`);

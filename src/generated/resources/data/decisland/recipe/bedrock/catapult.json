@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:hemp_rope"
+    },
+    "X": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "XAX",
+    " X ",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:catapult"
+  }
+}

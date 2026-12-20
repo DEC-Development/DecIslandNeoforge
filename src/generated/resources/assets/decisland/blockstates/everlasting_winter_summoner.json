@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "decisland:block/everlasting_winter_summoner"
+    "phase=0": {
+      "model": "decisland:block/everlasting_winter_summoner_phase0"
+    },
+    "phase=1": {
+      "model": "decisland:block/everlasting_winter_summoner_phase1"
+    },
+    "phase=2": {
+      "model": "decisland:block/everlasting_winter_summoner_phase2"
     }
   }
 }

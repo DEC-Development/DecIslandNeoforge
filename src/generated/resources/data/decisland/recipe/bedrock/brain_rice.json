@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:a_bowl_of_rice"
+    },
+    "A": {
+      "item": "decisland:tofu"
+    },
+    "X": {
+      "item": "decisland:cooked_brain"
+    }
+  },
+  "pattern": [
+    "AXA",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:brain_rice"
+  }
+}

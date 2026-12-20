@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:health_nugget"
+    },
+    "B": {
+      "item": "decisland:bullet_bag"
+    },
+    "C": {
+      "item": "decisland:intestine"
+    },
+    "X": {
+      "item": "decisland:zombie_brain"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "#B#",
+    "CXC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:blood_bullet_bag"
+  }
+}

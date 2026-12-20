@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "decisland:ice_rod"
+    },
+    "A": {
+      "item": "decisland:frozen_ray_staff"
+    },
+    "B": {
+      "item": "decisland:ice_heart"
+    },
+    "X": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "pattern": [
+    " BX",
+    " AB",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:blizzard_staff"
+  }
+}

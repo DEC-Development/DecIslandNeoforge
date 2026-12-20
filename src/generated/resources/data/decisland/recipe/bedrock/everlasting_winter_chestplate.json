@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:frozen_chestplate"
+    },
+    "B": {
+      "item": "decisland:everlasting_winter_stick"
+    },
+    "X": {
+      "item": "decisland:everlasting_winter_ingot"
+    }
+  },
+  "pattern": [
+    " X ",
+    "XAX",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:everlasting_winter_chestplate"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "A": {
+      "item": "decisland:wooden_staff"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    },
+    "X": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "pattern": [
+    " BX",
+    " AB",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:energy_ray_staff"
+  }
+}

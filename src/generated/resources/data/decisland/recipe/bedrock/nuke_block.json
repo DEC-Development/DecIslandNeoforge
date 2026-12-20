@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "decisland:uranium_block"
+    },
+    "A": {
+      "item": "minecraft:tnt"
+    },
+    "X": {
+      "item": "decisland:enriched_uranium"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:nuke_block"
+  }
+}

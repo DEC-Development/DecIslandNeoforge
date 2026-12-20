@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "pattern": [
+    " X ",
+    "# #",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:emerald_ring"
+  }
+}

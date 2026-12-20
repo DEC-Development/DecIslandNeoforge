@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "decisland:crab_leg"
+  },
+  "result": {
+    "count": 1,
+    "id": "decisland:crab_leg_cooked"
+  }
+}

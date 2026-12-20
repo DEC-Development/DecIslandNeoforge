@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    " X",
+    "#A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:short_flintlock"
+  }
+}

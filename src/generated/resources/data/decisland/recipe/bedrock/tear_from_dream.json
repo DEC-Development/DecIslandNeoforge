@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "decisland:ghost_ingot"
+    },
+    "B": {
+      "item": "decisland:ice_heart"
+    },
+    "C": {
+      "item": "decisland:soul"
+    },
+    "X": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "pattern": [
+    " A ",
+    "CXC",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:tear_from_dream"
+  }
+}

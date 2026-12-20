@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "B": {
+      "item": "decisland:steel_ingot"
+    },
+    "C": {
+      "item": "decisland:ender_bone"
+    },
+    "X": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "AXA",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:crying_helmet"
+  }
+}

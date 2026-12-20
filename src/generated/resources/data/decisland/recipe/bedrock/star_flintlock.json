@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:lava_flintlock"
+    },
+    "B": {
+      "item": "decisland:lava_ingot"
+    },
+    "X": {
+      "item": "decisland:star_debris"
+    }
+  },
+  "pattern": [
+    " XB",
+    "XAX",
+    "BX "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:star_flintlock"
+  }
+}

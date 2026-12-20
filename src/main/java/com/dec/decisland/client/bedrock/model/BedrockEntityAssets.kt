@@ -16,6 +16,12 @@ object BedrockEntityAssets {
     private val namedGeometryCache = ConcurrentHashMap<Pair<ResourceLocation, String>, BedrockGeometry>()
     private val animationCache = ConcurrentHashMap<ResourceLocation, Map<String, BedrockAnimationClip>>()
 
+    fun clearCaches() {
+        geometryCache.clear()
+        namedGeometryCache.clear()
+        animationCache.clear()
+    }
+
     fun geometry(resourceId: ResourceLocation): BedrockGeometry =
         geometryCache.computeIfAbsent(resourceId) { loadGeometry(it) }
 

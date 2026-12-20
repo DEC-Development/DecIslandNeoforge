@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:gold_nugget"
+    },
+    "A": {
+      "item": "minecraft:red_dye"
+    },
+    "X": {
+      "item": "decisland:red_stonebrick"
+    }
+  },
+  "pattern": [
+    "XAX",
+    "X#X",
+    "XAX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "decisland:red_patterned_stonebrick"
+  }
+}

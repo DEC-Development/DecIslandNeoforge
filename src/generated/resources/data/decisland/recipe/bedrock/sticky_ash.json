@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "decisland:ash"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:sticky_ash"
+  }
+}

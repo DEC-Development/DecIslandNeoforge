@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "decisland:compressed_ice"
+  },
+  "result": {
+    "count": 1,
+    "id": "decisland:ice_brick"
+  }
+}

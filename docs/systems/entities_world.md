@@ -11,3 +11,5 @@
 `ModWorldgen` 注册 `VoidBiomeSource` 与 `FractalSurfaceChunkGenerator` 的 codec。相关地形参数在 `worldgen/` 的设置与 Perlin 实现中；维度配置见 `ModDimensions.kt`，传送门实现见 `world/portal/`。世界生成规则与方块/物品迁移分开核对，数据生成成功不等于新世界地形符合预期。
 
 更改生成器 codec 或维度数据时，应使用新世界验证地形和传送；旧存档可能保留既有区块，不能用它判断新地形是否生效。
+
+19 条矿石、36 条装饰植物及 4 条地表装饰/箱子自然生成规则已由 `NaturalFeaturesProvider` 接入现有 `runData`，配置特征、放置特征和群系注入都从基岩规则快照生成。来源、映射与限制见[迁移记录](../migration/worldgen_ore_plants_plan.md)。这些规则独立于自定义区块生成器。

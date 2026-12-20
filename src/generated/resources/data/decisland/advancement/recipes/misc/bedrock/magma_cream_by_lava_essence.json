@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lava_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:lava_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/magma_cream_by_lava_essence"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lava_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/magma_cream_by_lava_essence"
+    ]
+  }
+}

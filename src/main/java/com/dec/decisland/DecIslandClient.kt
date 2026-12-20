@@ -20,6 +20,9 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.client.event.ModelEvent
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader
 import com.dec.decisland.client.bedrock.model.BedrockBlockGeometry
+import com.dec.decisland.client.bedrock.model.BedrockEntityAssets
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent
 import net.minecraft.resources.ResourceLocation
 
 @Mod(value = DecIsland.MOD_ID, dist = [Dist.CLIENT])
@@ -35,6 +38,12 @@ class DecIslandClient(container: ModContainer) {
 
 @EventBusSubscriber(modid = DecIsland.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = [Dist.CLIENT])
 object DecIslandClientEvents {
+    @SubscribeEvent
+    @JvmStatic
+    fun registerReloadListeners(event: RegisterClientReloadListenersEvent) {
+        event.registerReloadListener(ResourceManagerReloadListener { BedrockEntityAssets.clearCaches() })
+    }
+
     @SubscribeEvent
     @JvmStatic
     fun registerGeometryLoaders(event: ModelEvent.RegisterGeometryLoaders) {
@@ -123,6 +132,8 @@ object DecIslandClientEvents {
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.STONE_HEAP.get(), RenderType.cutout())
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.STONE_ROAD.get(), RenderType.cutout())
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.SMALL_STONE_BLOCK_ENTITY.get(), RenderType.cutout())
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.BRACKEN_CROP.get(), RenderType.cutout())
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.LURK_MUSHROOM_LIT.get(), RenderType.cutout())
 
             // blend → translucent
             ItemBlockRenderTypes.setRenderLayer(ModBlocks.GHOST_ICE.get(), RenderType.translucent())

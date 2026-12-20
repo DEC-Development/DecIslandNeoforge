@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ender_breath"
+    },
+    "A": {
+      "item": "decisland:ender_core"
+    },
+    "X": {
+      "item": "decisland:infinite_crystal_nucleus_3"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:final_crystal_nucleus"
+  }
+}

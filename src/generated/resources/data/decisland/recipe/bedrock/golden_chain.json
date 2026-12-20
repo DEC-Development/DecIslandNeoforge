@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "decisland:lace_block_black"
+    },
+    "A": {
+      "item": "minecraft:red_dye"
+    },
+    "B": {
+      "item": "minecraft:gold_nugget"
+    },
+    "X": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "XBX",
+    "X#X",
+    "XAX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "decisland:golden_chain"
+  }
+}

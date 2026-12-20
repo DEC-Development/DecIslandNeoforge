@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:blaze_rod"
+    },
+    "A": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "decisland:lava_ingot"
+    },
+    "X": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "pattern": [
+    " BX",
+    " AB",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:god_of_sun"
+  }
+}

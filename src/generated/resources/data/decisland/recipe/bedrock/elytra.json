@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:hemp_rope"
+    },
+    "A": {
+      "item": "decisland:complete_bat_wing"
+    },
+    "C": {
+      "item": "decisland:ender_breath"
+    },
+    "D": {
+      "item": "decisland:ender_core"
+    },
+    "E": {
+      "item": "decisland:ender_substance"
+    },
+    "X": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "CEC",
+    "A#A",
+    "XDX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:elytra"
+  }
+}

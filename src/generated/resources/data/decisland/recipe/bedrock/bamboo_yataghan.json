@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "minecraft:bamboo"
+    }
+  },
+  "pattern": [
+    "X",
+    "X",
+    "A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:bamboo_yataghan"
+  }
+}

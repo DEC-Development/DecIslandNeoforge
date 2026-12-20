@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ghost_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "decisland:ghost_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "decisland:bedrock/archer_stones_bag"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ghost_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "decisland:bedrock/archer_stones_bag"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:crimson_fungus"
+    },
+    "B": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "X": {
+      "item": "minecraft:book"
+    }
+  },
+  "pattern": [
+    " B ",
+    "AXA"
+  ],
+  "result": {
+    "count": 10,
+    "id": "decisland:book_of_deep"
+  }
+}

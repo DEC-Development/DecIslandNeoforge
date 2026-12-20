@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:flintlock_pro"
+    },
+    "B": {
+      "item": "decisland:ice_rod"
+    },
+    "C": {
+      "item": "decisland:ice_heart"
+    },
+    "X": {
+      "item": "decisland:everlasting_winter_ingot"
+    }
+  },
+  "pattern": [
+    " CX",
+    "XAX",
+    "B  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:everlasting_winter_flintlock"
+  }
+}

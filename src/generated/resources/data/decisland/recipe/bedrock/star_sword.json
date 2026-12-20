@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "decisland:lava_sword"
+    },
+    "B": {
+      "item": "decisland:lava_ingot"
+    },
+    "C": {
+      "item": "minecraft:blaze_rod"
+    },
+    "X": {
+      "item": "decisland:star_debris"
+    }
+  },
+  "pattern": [
+    "BXB",
+    "XAX",
+    "CXC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "decisland:star_sword"
+  }
+}

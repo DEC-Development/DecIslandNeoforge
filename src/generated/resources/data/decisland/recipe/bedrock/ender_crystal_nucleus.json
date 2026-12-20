@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "decisland:ender_powder"
+    },
+    "A": {
+      "item": "decisland:diamond_crystal_nucleus"
+    },
+    "X": {
+      "item": "decisland:ender_core"
+    }
+  },
+  "pattern": [
+    "#A#",
+    "AXA",
+    "#A#"
+  ],
+  "result": {
+    "count": 6,
+    "id": "decisland:ender_crystal_nucleus"
+  }
+}

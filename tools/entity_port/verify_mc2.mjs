@@ -1,7 +1,12 @@
 // 补充验证：属性方法名 / Blocks.java 物品 / references Items.java / 客户端 jar
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const MC = 'f:/DecIslandNeoforge-main/mc_sources';
+const OUT = path.dirname(fileURLToPath(import.meta.url));
+const MC = process.argv[2];
+const vDir = process.argv[3];
+if (!MC || !fs.existsSync(MC)) throw new Error('Usage: node verify_mc2.mjs <mc_sources_dir> [minecraft_versions_dir]');
 const out = {};
 
 // 属性 builder 方法（宽匹配）
@@ -32,8 +37,7 @@ out.blocksCount = blocks.size;
 out.blocksSample = ['netherrack', 'snow', 'ice', 'tnt', 'sponge', 'lily_pad', 'nether_quartz_ore', 'poppy', 'end_stone', 'coal_ore', 'water', 'lava'].map((b) => [b, blocks.has(b)]);
 
 // 客户端 jar 探测
-const vDir = 'E:/.minecraft/versions/1.21.1-NeoForge_21.1.247';
-out.jars = fs.existsSync(vDir) ? fs.readdirSync(vDir).filter((f) => f.endsWith('.jar')).map((f) => `${f} ${Math.round(fs.statSync(`${vDir}/${f}`).size / 1e6)}MB`) : [];
+out.jars = vDir && fs.existsSync(vDir) ? fs.readdirSync(vDir).filter((f) => f.endsWith('.jar')).map((f) => `${f} ${Math.round(fs.statSync(`${vDir}/${f}`).size / 1e6)}MB`) : [];
 
-fs.writeFileSync('f:/DecIslandNeoforge-main/tools/entity_port/verify_mc2.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(OUT, 'verify_mc2.json'), JSON.stringify(out, null, 1));
 console.log(JSON.stringify(out, null, 1));
